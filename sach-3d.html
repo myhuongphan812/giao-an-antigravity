@@ -62,6 +62,12 @@ body.night #lines p.now{background:#4a3517}body.night .catrow span{background:#3
 body.night .owner small,body.night .sub,body.night .author{color:#c9b896}
 .mcard.thay{cursor:default}.mcard.thay:hover{box-shadow:none}
 button:disabled{opacity:.45;cursor:default}
+#lines p{cursor:pointer}#lines p:hover{background:#fff8ec}.trans{display:none;margin-top:8px;padding:9px 12px;background:#eef7ff;border-left:4px solid #0ea5e9;border-radius:10px;font-size:.92em;color:#174a63}
+#lines p.showtrans .trans{display:block}.hint{font-size:.82rem;color:var(--mut)}
+.histitem{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff8ec;border:1px solid #f3e2bd;border-radius:12px;padding:8px 10px;margin-bottom:7px;cursor:pointer;font-size:.93rem}
+.histitem:hover{box-shadow:0 6px 16px rgba(180,120,40,.16)}body.night .histitem{background:#33281e;border-color:#5a4632}
+body.night .trans{background:#17303d;color:#cfeaff}body.night #lines p:hover{background:#3a2c1e}
+#summaryText{white-space:pre-line}
 </style></head><body>
 <header class="top"><h1>📚 Thư Viện Sách Myhuong Phan</h1><span class="sub2">Sách hay mỗi tuần • Nghe đọc • Song ngữ Việt – Anh</span>
 <div class="chips"><span class="chip">🎧 <span id="count"></span> nghe đọc</span><span class="chip">🌿 <span id="thaycount2"></span> cuốn mục lục Thầy</span><span class="chip">💛 Câu tâm đắc</span></div></header>
@@ -76,18 +82,19 @@ button:disabled{opacity:.45;cursor:default}
 <select id="voiceSel" onchange="setVoice(this.value)"><option value="">✨ Giọng nữ mới dễ thương (Jenny/Ana)</option></select>
 <button class="ghost" onclick="previewVoice()">🔔 Nghe thử giọng</button>
 <button class="ghost" id="nightBtn" onclick="toggleNight()">🌙 Chế độ đêm</button>
+<div id="historybox" style="margin-top:12px"></div>
 <div id="catalog" style="margin-top:10px"></div>
 </aside>
 <section class="col center" id="centercol">
 <div id="welcome" class="welcome"><div class="big">📖</div><h2>Chị chọn một cuốn bên trái để đọc</h2>
-<div class="catrow"><span>🌱 Phát triển bản thân</span><span>💛 Biết ơn</span><span>🧭 Lẽ sống</span><span>💰 Tư duy thịnh vượng</span></div><p class="sub">Bấm tên sách là nội dung hiện ngay ở giữa này — không cần kéo xuống dài.<br>Nghe đọc thành tiếng, song ngữ Việt – Anh, chạm ♡ để lưu câu tâm đắc.</p></div>
+<div class="catrow"><span>🌱 Phát triển bản thân</span><span>💛 Biết ơn</span><span>🧭 Lẽ sống</span><span>💰 Tư duy thịnh vượng</span></div><div id="continueWelcome"></div><p class="sub">Bấm tên sách là nội dung hiện ngay ở giữa này — không cần kéo xuống dài.<br>Nghe đọc thành tiếng, song ngữ Việt – Anh, chạm ♡ để lưu câu tâm đắc.</p></div>
 <div id="reader">
 <button class="ghost" onclick="closeReader()">← Bỏ chọn</button>
 <h2 id="rtitle" style="font-size:1.5rem"></h2><p class="author" id="rauthor"></p>
 <div class="ctrl"><button onclick="speakAll()">🔊 Nghe đọc</button><button onclick="stopSpeak()">⏹ Dừng</button>
 <button class="ghost" onclick="fontSize(1)">A+</button><button class="ghost" onclick="fontSize(-1)">A−</button>
-<select id="speed" onchange="document.getElementById('speed2').value=this.value"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
-<div id="lines"></div>
+<button class="ghost" onclick="speakSummary()">🪷 Tóm tắt 1 phút</button><select id="speed" onchange="document.getElementById('speed2').value=this.value"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
+<p class="hint">🌐 Bấm vào từng câu để xem bản dịch của câu đó.</p><div id="lines"></div>
 <div class="ctrl"><button class="ghost" onclick="nav(-1)">← Tập trước</button><button class="ghost" onclick="nav(1)">Tập sau →</button></div>
 </div>
 </section>
@@ -95,7 +102,7 @@ button:disabled{opacity:.45;cursor:default}
 <div class="tabs"><button id="tabbtn-ttt" class="on" onclick="showTab('ttt')">🌿 Thân–Tâm–Trí</button><button id="tabbtn-ask" onclick="showTab('ask')">💬 Hỏi sách</button><button id="tabbtn-fav" onclick="showTab('fav')">💛 Tâm đắc</button></div>
 <section id="pane-ttt" class="tabpane on">
 <div class="reflect"><b>🌿 Một câu cho hôm nay</b><p id="dailyline">Bấm nút dưới để nhận một câu hay từ kệ sách.</p><button onclick="dailyLine()">✨ Câu hôm nay</button></div>
-<div class="reflect"><b>🪷 Nghe tóm tắt 1 phút</b><p class="sub">Chọn một cuốn bên trái rồi bấm nghe — em đọc chậm rãi cho chị.</p><button class="ghost" onclick="speakAll()">🔊 Nghe cuốn đang chọn</button></div>
+<div class="reflect"><b>🪷 Tóm tắt 1 phút</b><p id="summaryText" class="sub">Chọn một cuốn bên trái, em tóm tắt ý chính trong khoảng 1 phút cho chị.</p><button class="ghost" onclick="speakSummary()">🔊 Nghe tóm tắt</button></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
 <section id="thay">
 <h2>🌿 Kho Sách Của Thầy (<span id="thaycount"></span> cuốn)</h2>
@@ -154,7 +161,7 @@ function render(){
  renderFavs();
 }
 function setLang(){lang=document.getElementById('lang').value;try{localStorage.setItem('mp_lang',lang)}catch(e){}render();if(cur>=0)openBook(cur,true)}
-function openBook(i,keepScroll){
+function openBook(i,keepScroll,restoreScroll){
  if(!BOOKS[i])return;
  const prevScroll=document.getElementById('centercol').scrollTop;
  cur=i;const b=BOOKS[i];
@@ -170,11 +177,54 @@ function openBook(i,keepScroll){
    if(lang==='en'&&!b.elines[k]&&b.vlines[k])parts.push(b.vlines[k]);
    if(!parts.length)continue;
    const plain=parts.join(' '),saved=favs.some(f=>f.t===plain);
-   html+=`<p style="font-size:${fs}rem" data-k="${k}"><button class="fav" title="Lưu câu tâm đắc" onclick="toggleFav(this)" data-t="${esc(plain)}">${saved?'💛':'♡'}</button>${parts.map(esc).join('<br>')}</p>`;
+    const other=lang==='en'?b.vlines[k]:b.elines[k];
+    const trans=(lang!=='both'&&other)?`<span class="trans">🌐 ${esc(other)}</span>`:'';
+    html+=`<p style="font-size:${fs}rem" data-k="${k}" title="Bấm để xem dịch" onclick="toggleTrans(this)"><button class="fav" title="Lưu câu tâm đắc" onclick="event.stopPropagation();toggleFav(this)" data-t="${esc(plain)}">${saved?'💛':'♡'}</button>${parts.map(esc).join('<br>')}${trans}</p>`;
  }
  document.getElementById('lines').innerHTML=html;
- document.getElementById('centercol').scrollTop=keepScroll?prevScroll:0;render();
+ document.getElementById('centercol').scrollTop=(restoreScroll!=null?restoreScroll:(keepScroll?prevScroll:0));render();saveHistory(i);renderSummary();
  const act=document.querySelector&&document.querySelector('.book.active');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest'});
+}
+
+function toggleTrans(el){el.classList.toggle('showtrans')}
+function makeSummary(b,useEn){
+ const arr=(useEn&&b.elines.length?b.elines:b.vlines).filter(Boolean);
+ const keys=[];const pat=useEn?/^(lesson|rule|principle|point|step)\b/i:/^(ý thứ|điều|bài học|nguyên tắc|bước)\b/i;
+ arr.forEach((t,k)=>{if(pat.test(t.trim())){keys.push(t);if(arr[k+1]&&arr[k+1].trim().startsWith('…'))keys.push(arr[k+1])}});
+ let body=keys.slice(0,8);
+ if(body.length<3){body=arr.filter(t=>t.length>35).slice(1,6)}
+ const titleLine=useEn?('One-minute summary of '+b.en+' by '+b.author+'.'):('Tóm tắt 1 phút cuốn '+b.vn+' của '+b.author+'.');
+ const close=useEn?'Remember the main idea, then take one small step today.':'Chị nhớ ý chính này, rồi hôm nay làm một bước nhỏ thôi.';
+ return [titleLine].concat(body,[close]).join(' ');
+}
+function summaryText(){if(cur<0||!BOOKS[cur])return '';const b=BOOKS[cur];if(lang==='both')return makeSummary(b,false)+'\n\n'+makeSummary(b,true);return makeSummary(b,lang==='en')}
+function renderSummary(){const el=document.getElementById('summaryText');if(!el)return;el.textContent=cur>=0?summaryText():'Chọn một cuốn bên trái, em tóm tắt ý chính trong khoảng 1 phút cho chị.'}
+function speakSummary(){
+ if(!('speechSynthesis' in window)){alert('Máy này chưa hỗ trợ đọc thành tiếng chị nhé.');return}
+ if(cur<0||!BOOKS[cur])openBook(0);
+ speechSynthesis.cancel();renderSummary();
+ const rate=parseFloat(document.getElementById('speed').value)||0.9;
+ const parts=lang==='both'?[[makeSummary(BOOKS[cur],false),'vi-VN'],[makeSummary(BOOKS[cur],true),'en-US']]:[[summaryText(),lang==='en'?'en-US':'vi-VN']];
+ parts.forEach(([t,lc])=>{const u=new SpeechSynthesisUtterance(t);u.lang=lc;const v=pickVoice(lc);if(v)u.voice=v;u.pitch=voicePitch(lc);u.rate=rate;speechSynthesis.speak(u)});
+}
+let history=[];try{history=JSON.parse(localStorage.getItem('mp_history')||'[]')}catch(e){history=[]}
+let progress=null;try{progress=JSON.parse(localStorage.getItem('mp_progress')||'null')}catch(e){progress=null}
+function saveHistory(i){
+ const b=BOOKS[i];if(!b)return;
+ history=history.filter(h=>h.i!==i);history.unshift({i:i,title:b.vn,ep:b.ep||0,at:Date.now()});history=history.slice(0,8);
+ const sc=document.getElementById('centercol').scrollTop||0;
+ progress={i:i,scroll:sc,at:Date.now()};
+ try{localStorage.setItem('mp_history',JSON.stringify(history));localStorage.setItem('mp_progress',JSON.stringify(progress))}catch(e){}
+ renderHistory();
+}
+function saveProgress(){if(cur<0)return;progress={i:cur,scroll:document.getElementById('centercol').scrollTop||0,at:Date.now()};try{localStorage.setItem('mp_progress',JSON.stringify(progress))}catch(e){}}
+function continueReading(){if(progress&&BOOKS[progress.i])openBook(progress.i,false,progress.scroll||0);else openBook(0)}
+function renderHistory(){
+ const box=document.getElementById('historybox');if(!box)return;
+ const cont=(progress&&BOOKS[progress.i])?`<button style="width:100%" onclick="continueReading()">▶ Tiếp tục đọc: ${esc(BOOKS[progress.i].vn)}</button>`:'';
+ const list=history.length?('<h2 style="margin-top:12px">🕘 Đọc gần đây</h2>'+history.map(h=>`<div class="histitem" onclick="openBook(${h.i})"><span>${h.ep?'Tập '+h.ep+' — ':''}${esc(h.title)}</span><span>›</span></div>`).join('')):'';
+ box.innerHTML=cont+list;
+ const w=document.getElementById('continueWelcome');if(w)w.innerHTML=cont;
 }
 function closeReader(){stopSpeak();cur=-1;document.getElementById('nowbook').textContent='📖 Chưa chọn sách — bấm một cuốn bên trái';document.getElementById('reader').style.display='none';document.getElementById('welcome').style.display='block';render()}
 function nav(d){if(cur<0){openBook(0);return}const n=cur+d;if(n>=0&&n<BOOKS.length)openBook(n)}
@@ -269,5 +319,6 @@ function renderModal(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 try{const savedLang=localStorage.getItem('mp_lang');if(savedLang&&['vn','en','both'].includes(savedLang)){lang=savedLang;document.getElementById('lang').value=savedLang}
 if(localStorage.getItem('mp_night')==='1'){document.body.classList.add('night');document.getElementById('nightBtn').textContent='☀️ Chế độ sáng'}}catch(e){}
-renderThay();render();
+document.getElementById('centercol').addEventListener('scroll',()=>{clearTimeout(window.__mpScrollT);window.__mpScrollT=setTimeout(saveProgress,350)});
+renderThay();render();renderHistory();renderSummary();
 </script></body></html>
