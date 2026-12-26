@@ -1,65 +1,70 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Thư Viện Sách — Myhuong Phan</title>
-<style>
-*{box-sizing:border-box}:root{--ink:#2b2118;--mut:#7a5a3a;--line:#f0d9ae;--card:#fffdf8;--acc:#d97706}
-body{margin:0;font-family:system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.6;background:radial-gradient(900px 420px at 15% -5%,#ffe3ec,transparent),radial-gradient(900px 420px at 90% 0,#d9f2ff,transparent),linear-gradient(160deg,#fff7e6,#fff1f6 55%,#eaf6ff)}
-main{max-width:1120px;margin:auto;padding:16px}
-.hero{text-align:center;padding:34px 18px 24px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#b45309,#ec4899 55%,#0ea5e9);box-shadow:0 18px 44px rgba(180,80,120,.28)}
-.hero h1{margin:.1em 0;font-size:2.15rem;letter-spacing:.2px}.hero p{margin:.3em 0;opacity:.96}
-.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
-.chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);padding:8px 16px;border-radius:999px;font-weight:700;backdrop-filter:blur(4px)}
-.bar{position:sticky;top:10px;z-index:5;display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;padding:12px;border-radius:20px;background:rgba(255,253,248,.92);border:1px solid var(--line);box-shadow:0 10px 28px rgba(180,120,40,.14)}
-input,select{font-size:1.05rem;padding:12px 14px;border-radius:14px;border:1px solid #d9c39a;background:#fff;color:var(--ink)}
-input{flex:2;min-width:200px}select{flex:1;min-width:150px}
-button{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:0;border-radius:999px;padding:11px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px}
+<style>*{box-sizing:border-box}:root{--ink:#2b2118;--mut:#7a5a3a;--line:#f0d9ae;--card:#fffdf8;--acc:#d97706}
+html,body{height:100%}body{margin:0;font-family:system-ui,'Segoe UI',Arial,sans-serif;color:var(--ink);line-height:1.55;background:linear-gradient(160deg,#fff7e6,#fff1f6 55%,#eaf6ff);display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px;color:#fff;background:linear-gradient(135deg,#b45309,#ec4899 55%,#0ea5e9);box-shadow:0 8px 24px rgba(180,80,120,.25)}
+header.top h1{margin:0;font-size:1.45rem}header.top .sub2{opacity:.95;font-size:.95rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.45);padding:5px 13px;border-radius:999px;font-weight:700;font-size:.92rem}
+.layout{flex:1;display:grid;grid-template-columns:310px minmax(0,1fr) 330px;gap:14px;padding:14px;min-height:0;max-width:1600px;width:100%;margin:auto}
+.col{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;overflow-y:auto;min-height:0;box-shadow:0 10px 26px rgba(180,120,40,.12)}
+.col h2{margin:2px 0 10px;font-size:1.12rem;color:#8a4b00}.sub{color:var(--mut);font-size:.93rem}
+input,select{width:100%;font-size:1rem;padding:11px 13px;border-radius:13px;border:1px solid #d9c39a;background:#fff;color:var(--ink);margin-bottom:10px}
+button{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:0;border-radius:999px;padding:10px 18px;font-size:.98rem;font-weight:700;cursor:pointer;margin:3px}
 button.ghost{background:#fff;color:#a35b00;border:1px solid var(--line)}
-h2.sec{margin:28px 0 6px;color:#8a4b00}.sub{color:var(--mut)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:18px;margin-top:14px}
-.book{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 26px rgba(180,120,40,.14);cursor:pointer;transition:.2s}
-.book:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(180,120,40,.22)}
-.cover{position:relative;height:195px;border-radius:6px 14px 14px 6px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 16px 18px 26px;color:#fff;transform:perspective(700px) rotateY(-7deg);box-shadow:7px 10px 20px rgba(0,0,0,.25);margin-bottom:12px}
-.cover:before{content:"";position:absolute;left:9px;top:0;bottom:0;width:3px;background:rgba(255,255,255,.55);border-radius:3px}
-.cover b{font-size:1.28rem;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.25)}.cover small{opacity:.94;margin-top:8px}
-.ep{color:var(--acc);font-weight:800}.author{color:var(--mut);font-size:.95rem}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:20px;box-shadow:0 10px 28px rgba(180,120,40,.13)}
+.book{display:flex;gap:11px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:15px;margin-bottom:9px;cursor:pointer;background:#fff;transition:.15s}
+.book:hover{transform:translateX(3px);box-shadow:0 8px 20px rgba(180,120,40,.18)}
+.book.active{outline:2px solid var(--acc);background:#fff6e3}
+.mini{flex:none;width:52px;height:70px;border-radius:3px 8px 8px 3px;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.62rem;font-weight:800;padding:5px 4px 5px 9px;position:relative;box-shadow:3px 4px 10px rgba(0,0,0,.22)}
+.mini:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.55)}
+.ep{color:var(--acc);font-weight:800;font-size:.85rem}.author{color:var(--mut);font-size:.9rem}
 #reader{display:none}#lines p{font-size:1.25rem;margin:.55em 0;padding:8px 12px;border-radius:12px}
 #lines p.now{background:#fff3d6;outline:1px solid var(--line)}
 #lines p .fav{float:right;background:none;color:var(--acc);font-size:1.15rem;padding:0 4px;margin:0}
-.ctrl{text-align:center;margin:12px 0}
-.thaygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:14px}
-.thayitem{display:flex;gap:10px;align-items:flex-start;background:#fff8ec;border:1px solid #f3e2bd;border-radius:14px;padding:10px 12px}
-.thayitem .no{flex:none;min-width:38px;text-align:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f766e,#0ea5e9);border-radius:999px;padding:2px 8px;font-size:.85rem}
-footer{text-align:center;padding:26px;color:var(--mut)}
-body.night{background:#1d1712;color:#f3e7d3}body.night .book,body.night .panel,body.night .bar{background:#2a211a;border-color:#5a4632}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:10px 0}.ctrl select{width:auto;margin:3px}
+.welcome{text-align:center;padding:38px 18px}.welcome .big{font-size:3.2rem}
+.thayitem{display:flex;gap:9px;align-items:flex-start;background:#fff8ec;border:1px solid #f3e2bd;border-radius:13px;padding:8px 10px;margin-bottom:8px;font-size:.95rem}
+.thayitem .no{flex:none;min-width:36px;text-align:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#0f766e,#0ea5e9);border-radius:999px;padding:2px 7px;font-size:.82rem}
+footer{text-align:center;padding:8px;color:var(--mut);font-size:.9rem}
+body.night{background:#1d1712;color:#f3e7d3}body.night .col,body.night .book{background:#2a211a;border-color:#5a4632}
 body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .thayitem{background:#33281e;border-color:#5a4632}
-@media(max-width:640px){.hero h1{font-size:1.7rem}.thaygrid{grid-template-columns:1fr}}
-</style></head><body><main>
-<header class="hero"><h1>📚 Thư Viện Sách Myhuong Phan</h1>
-<p>Sách hay mỗi tuần • Nghe đọc thành tiếng • Song ngữ Việt – Anh</p>
-<div class="chips"><span class="chip">🎧 <span id="count"></span> nghe đọc</span><span class="chip">🌿 <span id="thaycount2"></span> cuốn mục lục Thầy</span><span class="chip">💛 Lưu câu tâm đắc</span></div></header>
-<div class="bar">
-<input id="q" placeholder="🔎 Tìm sách, tác giả… (vd: Atomic, Covey, tình yêu)" oninput="render()">
+@media(max-width:1020px){.layout{grid-template-columns:260px minmax(0,1fr)}.col.right{grid-column:1/-1;max-height:55vh}}
+@media(max-width:680px){body{display:block}.layout{display:block;padding:10px}.col{margin-bottom:12px;overflow:visible}#catalog{max-height:46vh;overflow-y:auto}.col.right{max-height:none}header.top h1{font-size:1.2rem}.chips{margin-left:0}}
+</style></head><body>
+<header class="top"><h1>📚 Thư Viện Sách Myhuong Phan</h1><span class="sub2">Sách hay mỗi tuần • Nghe đọc • Song ngữ Việt – Anh</span>
+<div class="chips"><span class="chip">🎧 <span id="count"></span> nghe đọc</span><span class="chip">🌿 <span id="thaycount2"></span> cuốn mục lục Thầy</span><span class="chip">💛 Câu tâm đắc</span></div></header>
+<div class="layout">
+<aside class="col left">
+<h2>🎧 Chọn sách nghe đọc</h2>
+<input id="q" placeholder="🔎 Tìm sách, tác giả…" oninput="render()">
 <select id="lang" onchange="setLang()"><option value="vn">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="both">Song ngữ VN + EN</option></select>
-<button class="ghost" onclick="document.body.classList.toggle('night')">🌙 Đêm</button></div>
-<h2 class="sec">🎧 Sách nghe đọc của Myhuong Phan</h2>
-<div id="catalog" class="grid"></div>
-<section id="reader" class="panel">
-<button class="ghost" onclick="closeReader()">← Danh mục</button>
-<h2 id="rtitle"></h2><p class="author" id="rauthor"></p>
+<button class="ghost" onclick="document.body.classList.toggle('night')">🌙 Chế độ đêm</button>
+<div id="catalog" style="margin-top:10px"></div>
+</aside>
+<section class="col center" id="centercol">
+<div id="welcome" class="welcome"><div class="big">📖</div><h2>Chị chọn một cuốn bên trái để đọc</h2>
+<p class="sub">Bấm tên sách là nội dung hiện ngay ở giữa này — không cần kéo xuống dài.<br>Nghe đọc thành tiếng, song ngữ Việt – Anh, chạm ♡ để lưu câu tâm đắc.</p></div>
+<div id="reader">
+<button class="ghost" onclick="closeReader()">← Bỏ chọn</button>
+<h2 id="rtitle" style="font-size:1.5rem"></h2><p class="author" id="rauthor"></p>
 <div class="ctrl"><button onclick="speakAll()">🔊 Nghe đọc</button><button onclick="speechSynthesis.cancel()">⏹ Dừng</button>
 <button class="ghost" onclick="fontSize(1)">A+</button><button class="ghost" onclick="fontSize(-1)">A−</button>
-<select id="speed" style="flex:none"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
+<select id="speed"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
 <div id="lines"></div>
 <div class="ctrl"><button class="ghost" onclick="nav(-1)">← Tập trước</button><button class="ghost" onclick="nav(1)">Tập sau →</button></div>
+</div>
 </section>
-<section id="favs" class="panel"><h2>💛 Câu tâm đắc của tôi (<span id="favcount">0</span>)</h2><div id="favlist"><p>Chạm ♡ bên câu hay để lưu vào đây.</p></div></section>
-<section id="thay" class="panel">
-<h2>🌿 Kho Sách Của Thầy — Mục Lục (<span id="thaycount"></span> cuốn)</h2>
-<p class="sub">Danh mục sách Thầy tặng để học dần. Trang chỉ để <b>mục lục</b> — không đăng full text. Cuốn nào làm thành tập sách của Myhuong Phan sẽ có bản nghe đọc ở trên. <span id="thayfound"></span></p>
-<input id="q2" placeholder="🔎 Tìm trong kho sách Thầy…" oninput="renderThay()" style="width:100%">
-<div id="thaylist" class="thaygrid"></div>
+<aside class="col right">
+<section id="favs"><h2>💛 Câu tâm đắc của tôi (<span id="favcount">0</span>)</h2><div id="favlist"><p>Chạm ♡ bên câu hay để lưu vào đây.</p></div></section>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<section id="thay">
+<h2>🌿 Kho Sách Của Thầy (<span id="thaycount"></span> cuốn)</h2>
+<p class="sub">Mục lục sách Thầy tặng để học dần — chỉ mục lục, không full text. <span id="thayfound"></span></p>
+<input id="q2" placeholder="🔎 Tìm trong kho sách Thầy…" oninput="renderThay()">
+<div id="thaylist"></div>
 </section>
-</main>
+</aside>
+</div>
 <footer>Myhuong Phan • Thư viện sách • Cập nhật 26/12/2026</footer>
 <script>
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
@@ -84,14 +89,14 @@ function render(){
  document.getElementById('count').textContent=BOOKS.length+' cuốn';
  document.getElementById('catalog').innerHTML=list.map(b=>{
   const i=BOOKS.indexOf(b),c=COLORS[i%COLORS.length];
-  return `<div class="book" onclick="openBook(${i})"><div class="cover" style="background:linear-gradient(150deg,${c[0]},${c[1]})"><b>${esc(title(b))}</b><small>${esc(b.author)}</small></div>
-  <div class="ep">${b.ep?'Tập '+b.ep:'Tập đặc biệt'}</div><b>${esc(title(b))}</b><div class="author">${esc(b.author)} • ${b.vlines.length} câu${b.elines.length?' • VN/EN':' • VN'}</div></div>`}).join('')||'<p>Không tìm thấy sách.</p>';
+  return `<div class="book${i===cur?' active':''}" onclick="openBook(${i})"><div class="mini" style="background:linear-gradient(150deg,${c[0]},${c[1]})">${esc(title(b))}</div>
+  <div><div class="ep">${b.ep?'Tập '+b.ep:'Tập đặc biệt'}</div><b>${esc(title(b))}</b><div class="author">${esc(b.author)} • ${b.vlines.length} câu${b.elines.length?' • VN/EN':' • VN'}</div></div></div>`}).join('')||'<p>Không tìm thấy sách.</p>';
  renderFavs();
 }
 function setLang(){lang=document.getElementById('lang').value;render();if(cur>=0)openBook(cur)}
 function openBook(i){
  cur=i;const b=BOOKS[i];
- document.getElementById('catalog').style.display='none';
+ document.getElementById('welcome').style.display='none';
  const r=document.getElementById('reader');r.style.display='block';
  document.getElementById('rtitle').textContent=(b.ep?'Tập '+b.ep+' — ':'')+title(b);
  document.getElementById('rauthor').textContent=b.author+(lang==='both'?' • '+b.en:'');
@@ -105,9 +110,9 @@ function openBook(i){
    html+=`<p style="font-size:${fs}rem" data-k="${k}"><button class="fav" title="Lưu câu tâm đắc" onclick="toggleFav(this)" data-t="${esc(plain)}">${saved?'💛':'♡'}</button>${parts.map(esc).join('<br>')}</p>`;
  }
  document.getElementById('lines').innerHTML=html;
- window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('centercol').scrollTop=0;render();
 }
-function closeReader(){speechSynthesis.cancel();cur=-1;document.getElementById('reader').style.display='none';document.getElementById('catalog').style.display='grid';render()}
+function closeReader(){speechSynthesis.cancel();cur=-1;document.getElementById('reader').style.display='none';document.getElementById('welcome').style.display='block';render()}
 function nav(d){const n=cur+d;if(n>=0&&n<BOOKS.length)openBook(n)}
 function fontSize(d){fs=Math.min(1.8,Math.max(1,fs+d*0.1));if(cur>=0)openBook(cur)}
 function speakAll(){
