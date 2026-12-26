@@ -42,6 +42,20 @@ body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .
 .player .now-book{font-weight:800;flex:1;min-width:160px}.player select{width:auto;margin:0}
 body.night .player{background:#2a211a}body.night .owner,body.night .reflect{background:#33281e}
 .catrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.catrow span{background:#fff3d6;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.88rem;font-weight:700;color:#8a4b00}
+
+.modalbg{display:none;position:fixed;inset:0;background:rgba(43,33,24,.55);backdrop-filter:blur(3px);z-index:50;padding:18px}
+.modalbg.on{display:flex;align-items:center;justify-content:center}
+.modal{background:var(--card);border-radius:22px;max-width:980px;width:100%;max-height:92vh;display:flex;flex-direction:column;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h2{margin:0 0 4px;color:#8a4b00}
+.mchips,.mtabs{display:flex;gap:7px;flex-wrap:wrap;margin:9px 0}
+.mchips button,.mtabs button{background:#fff;color:#a35b00;border:1px solid var(--line);padding:7px 14px;font-size:.9rem}
+.mchips button.on,.mtabs button.on{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px;overflow-y:auto;padding:4px;min-height:120px}
+.mcard{border:1px solid var(--line);border-radius:15px;padding:13px;background:#fff;cursor:pointer}
+.mcard:hover{box-shadow:0 8px 20px rgba(180,120,40,.18)}
+.mcard b{display:block;margin-bottom:5px}.mcard small{color:var(--mut)}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+body.night .modal,body.night .mcard{background:#2a211a}
 </style></head><body>
 <header class="top"><h1>📚 Thư Viện Sách Myhuong Phan</h1><span class="sub2">Sách hay mỗi tuần • Nghe đọc • Song ngữ Việt – Anh</span>
 <div class="chips"><span class="chip">🎧 <span id="count"></span> nghe đọc</span><span class="chip">🌿 <span id="thaycount2"></span> cuốn mục lục Thầy</span><span class="chip">💛 Câu tâm đắc</span></div></header>
@@ -49,6 +63,7 @@ body.night .player{background:#2a211a}body.night .owner,body.night .reflect{back
 <aside class="col left">
 <div class="owner"><div class="ava">MP</div><b>Myhuong Phan</b><small>Góc sách nhỏ của Titi — đọc chậm, sống sâu, mỗi tuần một cuốn hay.</small></div>
 <h2>🎧 Kệ sách nghe đọc</h2>
+<button onclick="openModal()" style="width:100%;margin-bottom:10px">📚 Danh Mục Sách</button>
 <input id="q" placeholder="🔎 Tìm sách, tác giả…" oninput="render()">
 <select id="lang" onchange="setLang()"><option value="vn">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="both">Song ngữ VN + EN</option></select>
 <button class="ghost" onclick="document.body.classList.toggle('night')">🌙 Chế độ đêm</button>
@@ -91,6 +106,16 @@ body.night .player{background:#2a211a}body.night .owner,body.night .reflect{back
 </aside>
 </div>
 <div class="player"><button class="ghost" onclick="nav(-1)">⏮</button><button onclick="speakAll()">▶ Nghe</button><button class="ghost" onclick="speechSynthesis.cancel()">⏹</button><button class="ghost" onclick="nav(1)">⏭</button><span class="now-book" id="nowbook">📖 Chưa chọn sách — bấm một cuốn bên trái</span><select id="speed2" onchange="document.getElementById('speed').value=this.value"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
+
+<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()">
+<div class="modal" role="dialog" aria-label="Danh mục sách">
+<h2>📚 Danh Mục Sách</h2><p class="sub" id="mcount"></p>
+<div class="mchips" id="mtopics"></div>
+<div class="mtabs" id="mtabs"></div>
+<input id="mq" placeholder="🔎 Tìm trong danh mục…" oninput="mShown=30;renderModal()">
+<div class="mgrid" id="mgrid"></div>
+<div class="mfoot"><button class="ghost" id="mmore" onclick="mShown+=30;renderModal()">Xem thêm</button><button onclick="closeModal()">Đóng</button></div>
+</div></div>
 <footer>Myhuong Phan • Thư viện sách • Cập nhật 26/12/2026</footer>
 <script>
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
@@ -157,5 +182,31 @@ function delFav(i){favs.splice(i,1);try{localStorage.setItem('mp_favs',JSON.stri
 function showTab(t){['ttt','ask','fav'].forEach(x=>{document.getElementById('pane-'+x).classList.toggle('on',x===t);document.getElementById('tabbtn-'+x).classList.toggle('on',x===t)})}
 function dailyLine(){const all=[];BOOKS.forEach(b=>b.vlines.forEach(t=>{if(t.length>25)all.push({t,book:b.vn})}));const r=all[Math.floor(Math.random()*all.length)];document.getElementById('dailyline').innerHTML='“'+esc(r.t)+'”<br><small>— '+esc(r.book)+'</small>'}
 function askBook(){const q=norm(document.getElementById('askq').value);const out=[];if(q)BOOKS.forEach((b,i)=>b.vlines.forEach(t=>{if(norm(t).includes(q)&&out.length<12)out.push({t,b,i})}));document.getElementById('askout').innerHTML=out.length?out.map(o=>`<div class="reflect">“${esc(o.t)}”<br><small>— ${esc(o.b.vn)}</small> <button class="ghost" onclick="openBook(${o.i})">Mở sách</button></div>`).join(''):'<p>Chưa tìm thấy câu nào. Thử từ khác nhé chị.</p>'}
+
+const TOPICS=[['Tất cả chủ đề',''],['👑 Lãnh đạo','lanh dao'],['🧠 Tư duy & thói quen','tu duy thoi quen'],['💛 Biết ơn','biet on'],['🌿 Sức khỏe & an nhiên','suc khoe an lac thien'],['💰 Thịnh vượng','thinh vuong giau tien'],['👨‍👩‍👧 Gia đình','gia dinh con cai tinh yeu']];
+let mTopic='',mTab='all',mShown=30;
+function mItems(){
+ const books=BOOKS.map((b,i)=>({t:b.vn,en:b.en,a:b.author,kind:'book',i,bi:b.elines.length>0,meta:(b.ep?'Tập '+b.ep:'Tập đặc biệt')+' • '+b.vlines.length+' câu'+(b.elines.length?' • VN/EN':' • VN')}));
+ const thay=THAY.map((t,i)=>({t,en:'',a:'Kho sách Thầy',kind:'thay',i,bi:false,meta:'Mục lục Thầy • #'+(i+1)}));
+ if(mTab==='vn')return books;
+ if(mTab==='bi')return books.filter(x=>x.bi);
+ return books.concat(thay);
+}
+function openModal(){document.getElementById('modalbg').classList.add('on');renderModal()}
+function closeModal(){document.getElementById('modalbg').classList.remove('on')}
+function setTopic(k){mTopic=k;mShown=30;renderModal()}
+function setTab(k){mTab=k;mShown=30;renderModal()}
+function renderModal(){
+ const bi=BOOKS.filter(b=>b.elines.length).length;
+ document.getElementById('mtopics').innerHTML=TOPICS.map(([n,k])=>`<button class="${mTopic===k?'on':''}" onclick="setTopic('${k}')">${n}</button>`).join('');
+ const tabs=[['all','📚 Tất cả ('+(BOOKS.length+THAY.length)+')'],['vn','🇻🇳 Tiếng Việt nghe đọc ('+BOOKS.length+')'],['bi','🌐 Song ngữ VN/EN ('+bi+')']];
+ document.getElementById('mtabs').innerHTML=tabs.map(([k,n])=>`<button class="${mTab===k?'on':''}" onclick="setTab('${k}')">${n}</button>`).join('');
+ const q=norm(document.getElementById('mq').value);
+ let list=mItems().filter(x=>(!q||norm(x.t+' '+x.en+' '+x.a).includes(q))&&(!mTopic||mTopic.split(' ').some(w=>norm(x.t+' '+x.en).includes(w))));
+ document.getElementById('mcount').textContent='Đang hiển thị '+Math.min(mShown,list.length)+' / '+list.length+' cuốn sách';
+ document.getElementById('mgrid').innerHTML=list.slice(0,mShown).map(x=>`<div class="mcard" onclick="${x.kind==='book'?'closeModal();openBook('+x.i+')':''}"><b>${x.kind==='book'?'🎧':'📖'} ${esc(x.t)}</b>${x.en?'<small>'+esc(x.en)+'</small><br>':''}<small>${esc(x.a)} • ${esc(x.meta)}</small></div>`).join('')||'<p>Không tìm thấy sách.</p>';
+ const more=document.getElementById('mmore');more.style.display=list.length>mShown?'':'none';more.textContent='Xem thêm ('+(list.length-mShown)+' cuốn nữa)…';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 renderThay();render();
 </script></body></html>
