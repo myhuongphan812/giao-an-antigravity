@@ -30,12 +30,25 @@ body.night{background:#1d1712;color:#f3e7d3}body.night .col,body.night .book{bac
 body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .thayitem{background:#33281e;border-color:#5a4632}
 @media(max-width:1020px){.layout{grid-template-columns:260px minmax(0,1fr)}.col.right{grid-column:1/-1;max-height:55vh}}
 @media(max-width:680px){body{display:block}.layout{display:block;padding:10px}.col{margin-bottom:12px;overflow:visible}#catalog{max-height:46vh;overflow-y:auto}.col.right{max-height:none}header.top h1{font-size:1.2rem}.chips{margin-left:0}}
+
+.owner{background:linear-gradient(150deg,#fff3d6,#ffe4f1);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center;margin-bottom:12px}
+.owner .ava{width:64px;height:64px;margin:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 8px 18px rgba(236,72,153,.35)}
+.owner b{display:block;margin-top:8px}.owner small{color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;padding:9px 4px;font-size:.9rem;background:#fff;color:#a35b00;border:1px solid var(--line)}
+.tabs button.on{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff}
+.tabpane{display:none}.tabpane.on{display:block}
+.reflect{background:#fff8ec;border:1px solid #f3e2bd;border-radius:14px;padding:12px;margin-bottom:10px}
+.player{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:10px 18px;background:rgba(255,253,248,.96);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(180,120,40,.15);flex-wrap:wrap}
+.player .now-book{font-weight:800;flex:1;min-width:160px}.player select{width:auto;margin:0}
+body.night .player{background:#2a211a}body.night .owner,body.night .reflect{background:#33281e}
+.catrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.catrow span{background:#fff3d6;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:.88rem;font-weight:700;color:#8a4b00}
 </style></head><body>
 <header class="top"><h1>📚 Thư Viện Sách Myhuong Phan</h1><span class="sub2">Sách hay mỗi tuần • Nghe đọc • Song ngữ Việt – Anh</span>
 <div class="chips"><span class="chip">🎧 <span id="count"></span> nghe đọc</span><span class="chip">🌿 <span id="thaycount2"></span> cuốn mục lục Thầy</span><span class="chip">💛 Câu tâm đắc</span></div></header>
 <div class="layout">
 <aside class="col left">
-<h2>🎧 Chọn sách nghe đọc</h2>
+<div class="owner"><div class="ava">MP</div><b>Myhuong Phan</b><small>Góc sách nhỏ của Titi — đọc chậm, sống sâu, mỗi tuần một cuốn hay.</small></div>
+<h2>🎧 Kệ sách nghe đọc</h2>
 <input id="q" placeholder="🔎 Tìm sách, tác giả…" oninput="render()">
 <select id="lang" onchange="setLang()"><option value="vn">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="both">Song ngữ VN + EN</option></select>
 <button class="ghost" onclick="document.body.classList.toggle('night')">🌙 Chế độ đêm</button>
@@ -43,7 +56,7 @@ body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .
 </aside>
 <section class="col center" id="centercol">
 <div id="welcome" class="welcome"><div class="big">📖</div><h2>Chị chọn một cuốn bên trái để đọc</h2>
-<p class="sub">Bấm tên sách là nội dung hiện ngay ở giữa này — không cần kéo xuống dài.<br>Nghe đọc thành tiếng, song ngữ Việt – Anh, chạm ♡ để lưu câu tâm đắc.</p></div>
+<div class="catrow"><span>🌱 Phát triển bản thân</span><span>💛 Biết ơn</span><span>🧭 Lẽ sống</span><span>💰 Tư duy thịnh vượng</span></div><p class="sub">Bấm tên sách là nội dung hiện ngay ở giữa này — không cần kéo xuống dài.<br>Nghe đọc thành tiếng, song ngữ Việt – Anh, chạm ♡ để lưu câu tâm đắc.</p></div>
 <div id="reader">
 <button class="ghost" onclick="closeReader()">← Bỏ chọn</button>
 <h2 id="rtitle" style="font-size:1.5rem"></h2><p class="author" id="rauthor"></p>
@@ -55,7 +68,10 @@ body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .
 </div>
 </section>
 <aside class="col right">
-<section id="favs"><h2>💛 Câu tâm đắc của tôi (<span id="favcount">0</span>)</h2><div id="favlist"><p>Chạm ♡ bên câu hay để lưu vào đây.</p></div></section>
+<div class="tabs"><button id="tabbtn-ttt" class="on" onclick="showTab('ttt')">🌿 Thân–Tâm–Trí</button><button id="tabbtn-ask" onclick="showTab('ask')">💬 Hỏi sách</button><button id="tabbtn-fav" onclick="showTab('fav')">💛 Tâm đắc</button></div>
+<section id="pane-ttt" class="tabpane on">
+<div class="reflect"><b>🌿 Một câu cho hôm nay</b><p id="dailyline">Bấm nút dưới để nhận một câu hay từ kệ sách.</p><button onclick="dailyLine()">✨ Câu hôm nay</button></div>
+<div class="reflect"><b>🪷 Nghe tóm tắt 1 phút</b><p class="sub">Chọn một cuốn bên trái rồi bấm nghe — em đọc chậm rãi cho chị.</p><button class="ghost" onclick="speakAll()">🔊 Nghe cuốn đang chọn</button></div>
 <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
 <section id="thay">
 <h2>🌿 Kho Sách Của Thầy (<span id="thaycount"></span> cuốn)</h2>
@@ -63,8 +79,18 @@ body.night input,body.night select{background:#2a211a;color:#f3e7d3}body.night .
 <input id="q2" placeholder="🔎 Tìm trong kho sách Thầy…" oninput="renderThay()">
 <div id="thaylist"></div>
 </section>
+</section>
+<section id="pane-ask" class="tabpane">
+<h2>💬 Hỏi sách</h2><p class="sub">Gõ một từ khóa, em tìm trong các cuốn nghe đọc.</p>
+<input id="askq" placeholder="Ví dụ: biết ơn, thái độ, thói quen…">
+<button onclick="askBook()">Tìm câu hay</button><div id="askout" style="margin-top:10px"></div>
+</section>
+<section id="pane-fav" class="tabpane">
+<section id="favs"><h2>💛 Câu tâm đắc của tôi (<span id="favcount">0</span>)</h2><div id="favlist"><p>Chạm ♡ bên câu hay để lưu vào đây.</p></div></section>
+</section>
 </aside>
 </div>
+<div class="player"><button class="ghost" onclick="nav(-1)">⏮</button><button onclick="speakAll()">▶ Nghe</button><button class="ghost" onclick="speechSynthesis.cancel()">⏹</button><button class="ghost" onclick="nav(1)">⏭</button><span class="now-book" id="nowbook">📖 Chưa chọn sách — bấm một cuốn bên trái</span><select id="speed2" onchange="document.getElementById('speed').value=this.value"><option value="0.8">Chậm</option><option value="0.9" selected>Vừa</option><option value="1">Nhanh</option></select></div>
 <footer>Myhuong Phan • Thư viện sách • Cập nhật 26/12/2026</footer>
 <script>
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
@@ -99,7 +125,7 @@ function openBook(i){
  document.getElementById('welcome').style.display='none';
  const r=document.getElementById('reader');r.style.display='block';
  document.getElementById('rtitle').textContent=(b.ep?'Tập '+b.ep+' — ':'')+title(b);
- document.getElementById('rauthor').textContent=b.author+(lang==='both'?' • '+b.en:'');
+ document.getElementById('nowbook').textContent='🎧 Đang đọc: '+title(b);document.getElementById('rauthor').textContent=b.author+(lang==='both'?' • '+b.en:'');
  let html='';const n=Math.max(b.vlines.length,b.elines.length);
  for(let k=0;k<n;k++){
    let parts=[];
@@ -127,5 +153,9 @@ function toggleFav(btn){const t=btn.dataset.t,b=BOOKS[cur],i=favs.findIndex(f=>f
 function renderFavs(){document.getElementById('favcount').textContent=favs.length;
  document.getElementById('favlist').innerHTML=favs.length?favs.map((f,i)=>`<p>💛 “${esc(f.t)}” <small>— ${esc(f.book)}</small> <button class="ghost" onclick="delFav(${i})">Xóa</button></p>`).join(''):'<p>Chạm ♡ bên câu hay để lưu vào đây.</p>';}
 function delFav(i){favs.splice(i,1);try{localStorage.setItem('mp_favs',JSON.stringify(favs))}catch(e){}renderFavs();if(cur>=0)openBook(cur)}
+
+function showTab(t){['ttt','ask','fav'].forEach(x=>{document.getElementById('pane-'+x).classList.toggle('on',x===t);document.getElementById('tabbtn-'+x).classList.toggle('on',x===t)})}
+function dailyLine(){const all=[];BOOKS.forEach(b=>b.vlines.forEach(t=>{if(t.length>25)all.push({t,book:b.vn})}));const r=all[Math.floor(Math.random()*all.length)];document.getElementById('dailyline').innerHTML='“'+esc(r.t)+'”<br><small>— '+esc(r.book)+'</small>'}
+function askBook(){const q=norm(document.getElementById('askq').value);const out=[];if(q)BOOKS.forEach((b,i)=>b.vlines.forEach(t=>{if(norm(t).includes(q)&&out.length<12)out.push({t,b,i})}));document.getElementById('askout').innerHTML=out.length?out.map(o=>`<div class="reflect">“${esc(o.t)}”<br><small>— ${esc(o.b.vn)}</small> <button class="ghost" onclick="openBook(${o.i})">Mở sách</button></div>`).join(''):'<p>Chưa tìm thấy câu nào. Thử từ khác nhé chị.</p>'}
 renderThay();render();
 </script></body></html>
