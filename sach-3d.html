@@ -66,6 +66,9 @@ body.night .modal,body.night .mcard{background:#2a211a}
 <button onclick="openModal()" style="width:100%;margin-bottom:10px">📚 Danh Mục Sách</button>
 <input id="q" placeholder="🔎 Tìm sách, tác giả…" oninput="render()">
 <select id="lang" onchange="setLang()"><option value="vn">🇻🇳 Tiếng Việt</option><option value="en">🇺🇸 English</option><option value="both">Song ngữ VN + EN</option></select>
+<label style="display:block;margin:8px 0 4px;font-weight:600">🎀 Giọng đọc nữ dễ thương</label>
+<select id="voiceSel" onchange="setVoice(this.value)"><option value="">✨ Tự chọn giọng nữ dễ thương</option></select>
+<button class="ghost" onclick="previewVoice()">🔔 Nghe thử giọng</button>
 <button class="ghost" onclick="document.body.classList.toggle('night')">🌙 Chế độ đêm</button>
 <div id="catalog" style="margin-top:10px"></div>
 </aside>
@@ -166,10 +169,38 @@ function openBook(i){
 function closeReader(){speechSynthesis.cancel();cur=-1;document.getElementById('reader').style.display='none';document.getElementById('welcome').style.display='block';render()}
 function nav(d){const n=cur+d;if(n>=0&&n<BOOKS.length)openBook(n)}
 function fontSize(d){fs=Math.min(1.8,Math.max(1,fs+d*0.1));if(cur>=0)openBook(cur)}
+const FEMALE_VOICES=['aria','zira','samantha','google us english','jenny','michelle','ana','emma','joanna','salli','kimberly','kendra','ivy','amy','nicole','catherine','karen','moira','tessa','fiona','veena','hoaimy','linh','google tieng viet','google tiếng việt','female','woman'];
+let chosenVoice='';try{chosenVoice=localStorage.getItem('mp_voice')||''}catch(e){}
+function voiceScore(v,langCode){
+ const n=v.name.toLowerCase();let sc=0;
+ if(v.lang&&v.lang.toLowerCase().startsWith(langCode.slice(0,2)))sc+=50;
+ if(v.lang===langCode)sc+=20;
+ FEMALE_VOICES.forEach((f,i)=>{if(n.includes(f))sc+=100-i});
+ if(/david|daniel|alex|fred|male|nam|an |minh|guy|christopher|eric|brian|matthew|justin|joey/.test(n))sc-=80;
+ return sc;
+}
+function pickVoice(langCode){
+ const vs=speechSynthesis.getVoices();if(!vs.length)return null;
+ if(chosenVoice){const c=vs.find(v=>v.name===chosenVoice);if(c)return c}
+ return vs.slice().sort((a,b)=>voiceScore(b,langCode)-voiceScore(a,langCode))[0];
+}
+function fillVoices(){
+ const sel=document.getElementById('voiceSel');if(!sel)return;
+ const vs=speechSynthesis.getVoices().slice().sort((a,b)=>voiceScore(b,'en-US')-voiceScore(a,'en-US'));
+ sel.innerHTML='<option value="">✨ Tự chọn giọng nữ dễ thương</option>'+vs.map(v=>`<option value="${esc(v.name)}" ${v.name===chosenVoice?'selected':''}>🎀 ${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+}
+function setVoice(name){chosenVoice=name;try{localStorage.setItem('mp_voice',name)}catch(e){}previewVoice()}
+function previewVoice(){
+ speechSynthesis.cancel();const en=lang==='en';
+ const u=new SpeechSynthesisUtterance(en?'Hello friend, I am Myhuong Phan. Let us read this book together.':'Chào chị, em đọc sách cho chị nghe nhé.');
+ u.lang=en?'en-US':'vi-VN';const v=pickVoice(u.lang);if(v)u.voice=v;u.pitch=1.08;u.rate=0.92;speechSynthesis.speak(u);
+}
+if('speechSynthesis' in window){fillVoices();speechSynthesis.onvoiceschanged=fillVoices}
 function speakAll(){
  speechSynthesis.cancel();const b=BOOKS[cur];if(!b)return;
  const useEn=lang==='en'&&b.elines.length,arr=useEn?b.elines:b.vlines;
- arr.forEach((t,k)=>{const u=new SpeechSynthesisUtterance(t);u.lang=useEn?'en-US':'vi-VN';u.rate=parseFloat(document.getElementById('speed').value);
+ const v=pickVoice(useEn?'en-US':'vi-VN');
+ arr.forEach((t,k)=>{const u=new SpeechSynthesisUtterance(t);u.lang=useEn?'en-US':'vi-VN';if(v)u.voice=v;u.pitch=1.08;u.rate=parseFloat(document.getElementById('speed').value);
   u.onstart=()=>{document.querySelectorAll('#lines p').forEach(p=>p.classList.toggle('now',+p.dataset.k===k))};speechSynthesis.speak(u);});
 }
 function toggleFav(btn){const t=btn.dataset.t,b=BOOKS[cur],i=favs.findIndex(f=>f.t===t);
