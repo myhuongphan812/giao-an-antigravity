@@ -47,12 +47,14 @@ body.dark .nav{background:rgba(20,26,46,.95)}
 .nav button.primary{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:0;font-weight:700;padding:11px 22px}
 footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:1.6em}.card{padding:20px}}
+@media(max-width:520px){.nav{gap:5px;padding:6px;max-width:96vw}.nav button{padding:8px 11px;font-size:.88em}.nav button.primary{padding:9px 13px}.nav .num{padding:0 2px;font-size:.9em}header{padding:10px 12px}}
+@media print{header,.nav,.tools{display:none!important}main{padding:0}.page{display:block!important;break-inside:avoid;box-shadow:none}.toc{display:block!important}body{background:#fff}}
 </style></head><body>
 <header>
  <div class="brand"><div class="logo">MP</div><div><b>Giáo Án Antigravity Từ Bước Nhỏ</b><small>Myhuong Phan • Học nhẹ nhàng, làm được thật</small></div></div>
  <div class="tools">
   <button onclick="toggleToc()">☰ Mục lục</button>
-  <button onclick="font(-1)">A-</button><button class="on" onclick="font(0)">A</button><button onclick="font(1)">A+</button>
+  <button id="fMinus" onclick="font(-1)">A-</button><button id="fNorm" class="on" onclick="font(0)">A</button><button id="fPlus" onclick="font(1)">A+</button>
   <button id="themeBtn" onclick="theme()">🌙 Tối</button>
  </div>
 </header>
@@ -65,7 +67,7 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
  <footer>Myhuong Phan • Giáo án Antigravity • Cập nhật 26/12/2026<br>PIN, token, API key giữ như mật khẩu — không chia sẻ trên Zoom hay nhóm chat.</footer>
 </main>
 <nav class="nav">
- <button onclick="step(-1)">← Trang trước</button>
+ <button id="prevBtn" onclick="step(-1)">← Trang trước</button>
  <span class="num" id="num">Trang 1 / 15</span>
  <button class="primary" id="nextBtn" onclick="step(1)">Trang sau →</button>
 </nav>
@@ -96,9 +98,9 @@ PAGES.forEach((p,idx)=>{
  let extra='';
  if(idx===14){extra='<div class="quote">“Công nghệ sinh ra để giải phóng đôi tay, trả lại thời gian cho sức khỏe, gia đình và những giá trị tử tế. Cứ bấm thử từng bước nhỏ mỗi ngày.”<br>— Myhuong Phan —</div>'
  +'<div class="contact">'
- +'<div class="box"><div class="ic">📚</div><b>THƯ VIỆN SÁCH</b><br><a href="https://myhuongphan812.github.io/giao-an-antigravity/sach-3d.html">Mở thư viện sách</a></div>'
- +'<div class="box"><div class="ic">🔗</div><b>GOM LINK BÀI GIẢNG</b><br><a href="https://myhuongphan812.github.io/giao-an-antigravity/gom-link.html">Xem các bài giảng</a></div>'
- +'<div class="box"><div class="ic">▶️</div><b>KÊNH SÁCH YOUTUBE</b><br><a href="https://www.youtube.com/@Myhuongphan.Titiphan">Myhuong Phan</a></div>'
+ +'<div class="box"><div class="ic">📚</div><b>THƯ VIỆN SÁCH</b><br><a target="_blank" rel="noopener" href="https://myhuongphan812.github.io/giao-an-antigravity/sach-3d.html">Mở thư viện sách</a></div>'
+ +'<div class="box"><div class="ic">🔗</div><b>GOM LINK BÀI GIẢNG</b><br><a target="_blank" rel="noopener" href="https://myhuongphan812.github.io/giao-an-antigravity/gom-link.html">Xem các bài giảng</a></div>'
+ +'<div class="box"><div class="ic">▶️</div><b>KÊNH SÁCH YOUTUBE</b><br><a target="_blank" rel="noopener" href="https://www.youtube.com/@Myhuongphan.Titiphan">Myhuong Phan</a></div>'
  +'</div>'
  +'<div style="text-align:center;margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
  +'<button onclick="go(0)">↺ Xem lại từ Trang 1</button>'
@@ -111,15 +113,28 @@ PAGES.forEach((p,idx)=>{
   +'<div class="col right"><h3>🚀 BÊN PHẢI — CÁCH MỚI, LÀM NGAY</h3>'+right+'</div></div>'
   +'<div class="tip">'+p.tip+'</div>'+extra+'</section>';
 });
+let firstShow=true;
 function show(){document.querySelectorAll('.page').forEach((e,i)=>e.classList.toggle('on',i===cur));
  document.getElementById('num').textContent='Trang '+(cur+1)+' / 15';
  document.getElementById('nextBtn').textContent=cur===14?'Hoàn thành ✓':'Trang sau →';
- window.scrollTo({top:0,behavior:'smooth'});}
+ const prev=document.getElementById('prevBtn');if(prev)prev.disabled=cur===0;
+ if(firstShow){firstShow=false;return}
+ const card=document.getElementById('p'+cur);
+ if(card&&card.getBoundingClientRect&&window.scrollY!==undefined){window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'})}
+ else if(card&&card.scrollIntoView){card.scrollIntoView({behavior:'smooth'})}
+ else window.scrollTo({top:0,behavior:'smooth'});}
 function go(i){cur=Math.min(14,Math.max(0,i));document.getElementById('toc').classList.remove('on');show();}
 function step(d){if(cur===14&&d>0){alert('🎉 Chúc mừng anh chị hoàn thành giáo án 15 trang!');return;}go(cur+d);}
-function toggleToc(){document.getElementById('toc').classList.toggle('on');}
-function font(d){fs=d===0?18:Math.min(24,Math.max(15,fs+d*2));document.documentElement.style.setProperty('--fs',fs+'px');}
-function theme(){const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☀️ Sáng':'🌙 Tối';}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+function toggleToc(){const t=document.getElementById('toc');const on=t.classList.toggle('on');if(on&&t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});}
+function font(d){fs=d===0?18:Math.min(24,Math.max(15,fs+d*2));document.documentElement.style.setProperty('--fs',fs+'px');
+ const m=document.getElementById('fMinus'),n=document.getElementById('fNorm'),pl=document.getElementById('fPlus');
+ if(m&&n&&pl){m.classList.toggle('on',fs<18);n.classList.toggle('on',fs===18);pl.classList.toggle('on',fs>18)}
+ try{localStorage.setItem('mp_giaoan_fs',String(fs))}catch(e){}}
+function theme(){const dark=document.body.classList.toggle('dark');document.getElementById('themeBtn').textContent=dark?'☀️ Sáng':'🌙 Tối';try{localStorage.setItem('mp_giaoan_dark',dark?'1':'')}catch(e){}}
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const tag=(e.target&&e.target.tagName)||'';if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);});
+try{const savedFs=parseInt(localStorage.getItem('mp_giaoan_fs')||'',10);if(savedFs>=15&&savedFs<=24){fs=savedFs;document.documentElement.style.setProperty('--fs',fs+'px');
+ const m=document.getElementById('fMinus'),n=document.getElementById('fNorm'),pl=document.getElementById('fPlus');
+ if(m&&n&&pl){m.classList.toggle('on',fs<18);n.classList.toggle('on',fs===18);pl.classList.toggle('on',fs>18)}}
+if(localStorage.getItem('mp_giaoan_dark')==='1'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ Sáng'}}catch(e){}
 show();
 </script></body></html>
