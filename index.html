@@ -199,6 +199,24 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
 .checkItem{background:#fff;color:#231a05;border-radius:14px;padding:12px}
 @media(max-width:900px){.proGrid,.flipRow{grid-template-columns:1fr}.proCenter{padding:14px}}
 @media print{.proCenter{display:none!important}}
+
+/* ===== FIX 27-12-2026: mobile contrast + bottom nav (phone QA) ===== */
+.proCenter .pill{background:#fff7dd;color:#231a05;border:2px solid #d9a441;font-weight:900}
+.proCenter .pill.ok{background:#ecfdf5;color:#065f46;border-color:#34d399}
+.center .pill{color:var(--ink)}
+.nav button{white-space:nowrap}
+@media(max-width:600px){
+ main{padding:14px 10px 112px}
+ footer{padding-bottom:96px}
+ .nav{left:8px;right:8px;transform:none;width:auto;max-width:none;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:6px;padding:6px;border-radius:22px}
+ .nav button{padding:10px 6px;font-size:.82em;min-width:0;white-space:nowrap}
+ .nav button.primary{padding:10px 6px}
+ .nav .num{padding:9px 8px;font-size:.82em;text-align:center;white-space:nowrap}
+ .proCenter{padding:14px 12px}
+ .proCenter h2{font-size:1.32em}
+ .proCenter .pills{gap:6px}
+ .proCenter .pill{font-size:.8em;padding:6px 10px}
+}
 </style></head><body>
 <header>
  <div class="brand"><div class="logo">MP</div><div><b>Giáo Án Antigravity Từ Bước Nhỏ</b><small>Myhuong Phan • Học nhẹ nhàng, làm được thật</small></div></div>
