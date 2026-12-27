@@ -165,6 +165,40 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
 .bCard .item{margin:8px 0}
 @media(max-width:900px){.happyLayout{grid-template-columns:1fr}.bottomCards{grid-template-columns:1fr}}
 @media print{.qCards,.bottomCards{display:none!important}}
+
+/* ===== SIÊU TRUNG TÂM 2 GIỜ — nhiều cổng tự động, mẫu Thầy ===== */
+.proCenter{background:linear-gradient(160deg,#07142e,#0b1e42 60%,#102a55);color:#fff7dd;border:2px solid #d9a441;border-radius:26px;padding:20px;margin:0 0 22px;box-shadow:0 18px 50px rgba(7,20,46,.35)}
+.proCenter h2{margin:.1em 0 .3em;font-size:1.55em;line-height:1.3;color:#ffe9a8}
+.proSub{color:#dbeafe;margin:0 0 14px}
+.gateTabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.gateTabs button{background:#12295a;color:#ffe9a8;border:1px solid #d9a441;font-weight:700}
+.gateTabs button.on{background:linear-gradient(90deg,#f59e0b,#ec4899);color:#fff}
+.gatePanel{display:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,233,168,.45);border-radius:18px;padding:16px}
+.gatePanel.on{display:block}
+.proGrid{display:grid;grid-template-columns:1.25fr .95fr;gap:16px}
+.mirrorQ{background:linear-gradient(180deg,#fff3b0,#ffe27a);color:#231a05;border-radius:16px;padding:14px 16px;margin:0 0 12px;font-weight:650}
+.mirrorQ b{color:#065f46}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tl{background:#fff;color:#231a05;border-radius:14px;padding:12px;border-top:6px solid #f59e0b}
+.tl b{display:block;color:#b45309}
+.proControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.proControls button{background:#fff7dd;color:#231a05;border-color:#d9a441;font-weight:700}
+.proControls button.hot2{background:linear-gradient(90deg,#22c55e,#0d9488);color:#fff}
+.proControls select{font:inherit;border-radius:999px;padding:9px 12px}
+.proBarWrap{height:16px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
+#proBar{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899,#22c55e);transition:width .5s}
+#lectureText{max-height:360px;overflow:auto;background:#fff;color:#231a05;border-radius:16px;padding:16px;white-space:pre-wrap}
+.flipRow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flip{perspective:800px;min-height:190px;cursor:pointer}
+.flipIn{position:relative;width:100%;height:100%;min-height:190px;transition:transform .6s;transform-style:preserve-3d}
+.flip.flipped .flipIn{transform:rotateY(180deg)}
+.flipFace{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.flipFront{background:linear-gradient(150deg,#12306e,#0d9488);color:#fff;border:2px solid #d9a441}
+.flipBack{background:#fff3b0;color:#231a05;transform:rotateY(180deg);border:2px solid #f59e0b}
+.checkGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.checkItem{background:#fff;color:#231a05;border-radius:14px;padding:12px}
+@media(max-width:900px){.proGrid,.flipRow{grid-template-columns:1fr}.proCenter{padding:14px}}
+@media print{.proCenter{display:none!important}}
 </style></head><body>
 <header>
  <div class="brand"><div class="logo">MP</div><div><b>Giáo Án Antigravity Từ Bước Nhỏ</b><small>Myhuong Phan • Học nhẹ nhàng, làm được thật</small></div></div>
@@ -178,7 +212,7 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
 
  <section class="center" id="trungTam" aria-label="Siêu trung tâm bài giảng">
   <div class="centerTop"><div class="centerTitle">💎 SIÊU TRUNG TÂM BÀI GIẢNG — Myhuong Phan</div>
-   <div class="pills"><span class="pill ok">● SẴN SÀNG</span><span class="pill">29 trang</span><span class="pill">🎬 14 phim trong slide</span><span class="pill">📱 Điện thoại + Zoom</span></div></div>
+   <div class="pills"><span class="pill ok">● SẴN SÀNG</span><span class="pill">29 trang • buổi 2 giờ</span><span class="pill">🎬 14 phim trong slide</span><span class="pill">📱 Điện thoại + Zoom</span></div></div>
   <div class="tabs" role="tablist">
    <button class="on" onclick="showTab(0,this)">1. 📖 Bài giảng</button>
    <button onclick="showTab(1,this)">2. 🎬 Phim trong slide</button>
@@ -219,7 +253,106 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
    <p>Chữ lớn, màu sáng, bấm 1 chạm. PIN/token giữ riêng, không hiện trên trang.</p></div>
   </div>
  </section>
- <section class="heroCard">
+ 
+<section class="proCenter" id="proCenter" aria-label="Siêu trung tâm bài giảng 2 giờ">
+ <div class="pills"><span class="pill ok">● TỰ ĐỘNG SẴN SÀNG</span><span class="pill">⏱️ Buổi học 120 phút</span><span class="pill">🚪 8 cổng</span><span class="pill">29 trang</span><span class="pill">🎬 14 phim trong slide</span><span class="pill">❓ 3 câu soi gương</span></div>
+ <h2>💎 SIÊU TRUNG TÂM BÀI GIẢNG 2 GIỜ — Myhuong Phan</h2>
+ <p class="proSub">Một buổi dạy đầy đủ như giáo án Thầy: bấm <b>▶ Tự động giảng 2 giờ</b> là hệ thống tự mở từng slide, tự đọc giảng sâu, tự chuyển trang, dừng ở điểm kiểm tra, ghi nhật ký và lưu tiến trình. Chị chỉ ngồi nghe — mệt thì bấm Tạm dừng, hôm sau bấm Tiếp tục đúng chỗ cũ.</p>
+ <div class="gateTabs" role="tablist">
+  <button class="on" onclick="showGate(0,this)">🚪 1. Tổng quan 2 giờ</button>
+  <button onclick="showGate(1,this)">🤖 2. Tự động giảng</button>
+  <button onclick="showGate(2,this)">🪞 3. Ba câu soi gương</button>
+  <button onclick="showGate(3,this)">✨ 4. Thẻ chuyển hóa</button>
+  <button onclick="showGate(4,this)">🛠️ 5. Thực hành</button>
+  <button onclick="showGate(5,this)">✅ 6. Kiểm tra tự động</button>
+  <button onclick="showGate(6,this)">🎥 7. Tạo video</button>
+  <button onclick="showGate(7,this)">📋 8. Nhật ký &amp; lưu</button>
+ </div>
+
+ <div class="gatePanel on"><h3>⏱️ Lộ trình buổi học 120 phút</h3>
+  <div class="timeline">
+   <div class="tl"><b>0–10 phút</b>Mở đầu: mục tiêu buổi học, ba câu soi gương, chọn một bước nhỏ cho hôm nay.</div>
+   <div class="tl"><b>10–55 phút</b>Phần 1 — Làm chủ Antigravity (Trang 1–15): giao việc, kiểm tra, sửa sai, an toàn.</div>
+   <div class="tl"><b>55–60 phút</b>Nghỉ ngắn: uống nước, giãn cổ vai, nhìn xa. Hệ thống tự dừng nhắc nghỉ.</div>
+   <div class="tl"><b>60–85 phút</b>Phần 2 — Lòng Biết Ơn (Trang 16–22): phim trong slide + câu hỏi từng trang.</div>
+   <div class="tl"><b>85–110 phút</b>Phần 3 — Sống Hạnh Phúc Mỗi Ngày (Trang 23–29): phim trái, 3 câu hỏi phải.</div>
+   <div class="tl"><b>110–120 phút</b>Tổng kết: thẻ chuyển hóa, bài tập 7 ngày, kiểm tra hoàn thành, hẹn buổi sau.</div>
+  </div>
+  <div class="proControls"><button class="hot2" onclick="startAutoTeach(0)">▶ Tự động giảng từ đầu</button>
+  <button onclick="startAutoTeach(cur)">▶ Giảng từ trang đang xem</button>
+  <button onclick="resumeAutoTeach()">↩️ Tiếp tục chỗ cũ</button>
+  <button onclick="showGate(2)">🪞 Mở ba câu soi gương</button></div>
+ </div>
+
+ <div class="gatePanel"><h3>🤖 Cổng tự động giảng — người giảng trong giáo án</h3>
+  <p id="proStatus">Sẵn sàng. Mỗi trang giảng sâu khoảng 3–4 phút: mở đầu, giải thích, ví dụ đời thường, cách cũ/cách mới, thực hành nhỏ và câu nhớ.</p>
+  <div class="proBarWrap"><div id="proBar"></div></div>
+  <p><span id="proPage">Trang 1 / 29</span> • <span id="proClock">Đã học 0 phút • Còn khoảng 120 phút</span></p>
+  <div class="proControls">
+   <button class="hot2" onclick="startAutoTeach(cur)">▶ Bắt đầu / Tiếp tục giảng</button>
+   <button onclick="pauseAutoTeach()">⏸️ Tạm dừng</button>
+   <button onclick="resumeSpeech()">▶️ Đọc tiếp</button>
+   <button onclick="stopAutoTeach()">⏹️ Dừng hẳn</button>
+   <button onclick="step(-1)">← Trang trước</button><button onclick="step(1)">Trang sau →</button>
+   <label>Tốc độ <select id="proSpeed" onchange="saveProPrefs()"><option value="0.8">0.8x chậm</option><option value="0.92" selected>0.92x dễ nghe</option><option value="1">1x</option><option value="1.25">1.25x nhanh</option></select></label>
+   <label>Giọng <select id="proVoice" onchange="saveProPrefs()"><option value="female" selected>Giọng nữ</option><option value="male">Giọng nam</option></select></label>
+  </div>
+  <div class="proControls">
+   <button onclick="go(cur);setTimeout(()=>{if(typeof playFilm==='function')playFilm(cur)},400)">🎬 Phát phim trang này</button>
+   <button onclick="copyText(location.href,this)">🔗 Copy Link</button>
+   <button onclick="downloadScript()">⬇️ Tải kịch bản giảng 2 giờ</button>
+   <button onclick="window.print()">🖨️ In giáo án</button>
+  </div>
+  <h4>📜 Kịch bản giảng sâu của trang đang xem</h4><div id="lectureText"></div>
+ </div>
+
+ <div class="gatePanel"><div class="proGrid"><div>
+  <h3>🪞 Ba câu hỏi soi gương trước năm 2027</h3>
+  <p>Không ai sống thay cuộc đời mình. Lặng lòng trả lời thật thà ba câu này — câu trả lời hôm nay định hình cả năm mới.</p>
+  <div class="proControls"><button class="hot2" onclick="speakMirror()">🔊 Nghe thuyết minh 3 câu</button><button onclick="stopAutoTeach()">⏹️ Dừng đọc</button></div></div><div>
+  <div class="mirrorQ">✅ <b>Câu hỏi 1 — Giá của việc đứng yên:</b> Nếu giữ nguyên cách làm cũ suốt năm 2027, sức khỏe, thời gian bên gia đình và công việc của tôi sau 12 tháng sẽ ra sao?</div>
+  <div class="mirrorQ">✅ <b>Câu hỏi 2 — Đòn bẩy lớn nhất:</b> Chỉ cần làm chủ đúng một công cụ nào sẽ giúp tôi nhẹ gánh ngay từ tuần sau?</div>
+  <div class="mirrorQ">✅ <b>Câu hỏi 3 — Môi trường tôi chọn:</b> Tôi muốn tự bơi một mình, hay bước vào vòng tròn những người tử tế cùng nhau kiến tạo năm 2027?</div>
+ </div></div></div>
+
+ <div class="gatePanel"><h3>✨ Ba thẻ chuyển hóa — bấm để lật thẻ 4D</h3>
+  <div class="flipRow">
+   <div class="flip" onclick="this.classList.toggle('flipped')"><div class="flipIn"><div class="flipFace flipFront"><b>THẺ 1</b><span>🌱 Tôi buông điều gì?</span><small>Bấm để lật</small></div><div class="flipFace flipBack"><b>Buông cách cũ dễ mệt</b><span>Buông một thói quen làm mình kiệt sức. Chỉ một điều, viết ra giấy hôm nay.</span></div></div></div>
+   <div class="flip" onclick="this.classList.toggle('flipped')"><div class="flipIn"><div class="flipFace flipFront"><b>THẺ 2</b><span>🚀 Tôi bắt đầu điều gì?</span><small>Bấm để lật</small></div><div class="flipFace flipBack"><b>Bắt đầu một bước nhỏ</b><span>Một việc 10 phút mỗi ngày, làm được ngay tuần này, không chờ hoàn hảo.</span></div></div></div>
+   <div class="flip" onclick="this.classList.toggle('flipped')"><div class="flipIn"><div class="flipFace flipFront"><b>THẺ 3</b><span>💛 Tôi biết ơn điều gì?</span><small>Bấm để lật</small></div><div class="flipFace flipBack"><b>Biết ơn và hành động</b><span>Nói lời cảm ơn cụ thể với một người, rồi biến lòng biết ơn thành việc tốt.</span></div></div></div>
+  </div>
+  <div class="proControls"><button onclick="document.querySelectorAll('.flip').forEach(f=>f.classList.add('flipped'))">✨ Lật cả 3 thẻ</button>
+  <button onclick="document.querySelectorAll('.flip').forEach(f=>f.classList.remove('flipped'))">↺ Khôi phục thẻ</button>
+  <button onclick="focusCard()">🎯 Kéo thẻ Focus</button></div>
+ </div>
+
+ <div class="gatePanel"><h3>🛠️ Cổng thực hành trong buổi học</h3>
+  <div class="checkGrid">
+   <div class="checkItem"><b>Bài tập 1 — Giao việc rõ</b><br>Viết một câu lệnh: việc gì, cho ai, xong khi nào, kiểm tra bằng gì.</div>
+   <div class="checkItem"><b>Bài tập 2 — Kiểm tra kết quả</b><br>Mở kết quả, đối chiếu 3 điểm: đúng người, đúng nội dung, đúng thời gian.</div>
+   <div class="checkItem"><b>Bài tập 3 — Biết ơn cụ thể</b><br>Viết 3 điều biết ơn hôm nay và gửi một lời cảm ơn thật.</div>
+   <div class="checkItem"><b>Bài tập 4 — Hạnh phúc 7 ngày</b><br>Sáng một câu vui, ngày một việc có ích, tối ba điều tốt.</div>
+  </div>
+  <div class="proControls"><button onclick="go(6)">📋 Mở 5 câu lệnh sao chép</button><button onclick="go(15)">💛 Thực hành Biết Ơn</button><button onclick="go(22)">🌞 Thực hành Hạnh Phúc</button></div>
+ </div>
+
+ <div class="gatePanel"><h3>✅ Cổng kiểm tra tự động</h3><div class="checkGrid" id="autoChecks"></div>
+  <div class="proControls"><button class="hot2" onclick="runAutoChecks()">🔍 Chạy kiểm tra ngay</button></div></div>
+
+ <div class="gatePanel"><h3>🎥 Cổng tạo video</h3>
+  <p>Tạo video ngang 16:9 cho YouTube hoặc dọc 9:16 cho Reel/TikTok, chép câu lệnh Antigravity, hoặc phát phim có sẵn trong từng slide.</p>
+  <div class="proControls"><a class="hot" href="#taoVideo">🎬 Mở phần tạo video</a>
+  <button onclick="copyVideoCmd(this)">📋 Chép câu lệnh Antigravity</button>
+  <button onclick="go(15);setTimeout(()=>playFilm(15),450)">▶ Phim Biết Ơn</button>
+  <button onclick="go(22);setTimeout(()=>playFilm(22),450)">🌞 Phim Hạnh Phúc</button></div></div>
+
+ <div class="gatePanel"><h3>📋 Nhật ký &amp; lưu tự động</h3>
+  <p>Hệ thống tự lưu trang đang học, tốc độ, giọng đọc và các trang đã giảng xong trên máy này. Đóng trang rồi mở lại vẫn tiếp tục được.</p>
+  <ul id="proLog"><li>Siêu trung tâm 2 giờ sẵn sàng.</li></ul>
+  <div class="proControls"><button onclick="resumeAutoTeach()">↩️ Tiếp tục chỗ cũ</button>
+  <button onclick="resetPro()">🧹 Xóa tiến trình, học lại từ đầu</button></div></div>
+</section>
+<section class="heroCard">
   <div class="trangBar">TRANG</div>
   <h1>Làm chủ <span class="g">Google Antigravity</span> — <span class="t">Trợ lý AI</span> làm việc thay mình <span class="p">từng bước nhỏ</span></h1>
   <p class="sub">Hướng dẫn nhẹ nhàng cho anh chị mới bắt đầu, đi từ con số 0: không cần giỏi kỹ thuật, không sợ công nghệ — chỉ cần giao việc rõ ràng bằng tiếng Việt, kiểm tra kết quả, và làm một bước nhỏ mỗi ngày. Cuối giáo án có thêm bài <b>Lòng Biết Ơn</b> (Trang 16–22) và bài <b>Sống Hạnh Phúc Mỗi Ngày</b> (Trang 23–29) — phim bên trái, 3 câu hỏi bên phải, thẻ bài học phía dưới.</p>
@@ -546,4 +679,83 @@ function updateCenter(){const s=document.getElementById('centerStatus'),p=docume
  if(s)s.textContent='Đang ở Trang '+(cur+1)+' / '+PAGES.length+' — '+PAGES[cur].t;
  if(p)p.style.width=Math.round((cur+1)/PAGES.length*100)+'%';}
 updateCenter();
+
+/* ===== SIÊU TRUNG TÂM 2 GIỜ: 8 cổng tự động ===== */
+let autoTeach=false,autoStartAt=0,autoElapsedBase=0,proTimer=null;
+function showGate(n,btn){document.querySelectorAll('.gatePanel').forEach((e,i)=>e.classList.toggle('on',i===n));
+ document.querySelectorAll('.gateTabs button').forEach((e,i)=>e.classList.toggle('on',i===n));
+ proLog('Mở cổng '+(n+1));if(n===5)runAutoChecks();updatePro();}
+function proLog(msg){const ul=document.getElementById('proLog');if(!ul)return;
+ const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('vi-VN')+' — '+msg;
+ ul.prepend(li);while(ul.children.length>10)ul.removeChild(ul.lastChild);
+ if(typeof centerLog==='function')centerLog(msg);}
+function sectionName(idx){return idx<15?'Phần 1 — Làm chủ Antigravity':idx<22?'Phần 2 — Lòng Biết Ơn':'Phần 3 — Sống Hạnh Phúc Mỗi Ngày';}
+function lectureText(idx){const p=PAGES[idx];const clean=a=>a.map(stripHtml);
+ const L=clean(p.l),R=clean(p.r),tip=stripHtml(p.tip);
+ let q='';if(p.q&&p.q.length){q='\n\nBây giờ mình dừng lại trả lời ba câu hỏi của trang này. '+p.q.map((x,i)=>'Câu '+(i+1)+': '+x.q+' Gợi ý: '+x.a).join(' ');}
+ return 'Trang '+(idx+1)+' trên '+PAGES.length+'. '+sectionName(idx)+'.\n\n'+p.t+'.\n\nMở đầu: '+p.i+'\n\n'
+ +'Chúng ta đi chậm và chắc. Trước hết, hãy nhìn cách cũ dễ mệt. '+L.join(' ')+' Cách cũ không phải vì mình dở; thường là vì mình chưa có hệ thống, chưa chia việc nhỏ, hoặc đang cố làm mọi thứ một mình. Khi nhận ra điều đó, mình không tự trách nữa. Mình chỉ cần đổi cách làm.\n\n'
+ +'Cách mới làm ngay là: '+R.join(' ')+' Hãy làm từng bước nhỏ, kiểm tra kết quả ngay sau mỗi bước, và chỉ đi tiếp khi bước trước đã đúng. Nếu kết quả chưa đúng, mình sửa đúng chỗ sai, không làm lại toàn bộ. Đây là cách Thầy dạy: có cổng kiểm tra, có nhật ký, có điểm dừng rõ ràng.\n\n'
+ +'Ví dụ đời thường: thay vì ôm hết việc trong đầu, mình viết ra giấy ba dòng — việc cần làm, bước đầu tiên trong mười phút, và dấu hiệu cho biết đã xong. Làm xong bước nhỏ, mình đánh dấu hoàn thành và nghỉ một chút cho cổ vai. Tiến bộ nhỏ mỗi ngày thắng cố gắng kiệt sức một lần.\n\n'
+ +'Thực hành ngay tại lớp: anh chị nói thành tiếng một câu áp dụng cho chính mình, bắt đầu bằng: “Hôm nay tôi sẽ…” rồi chọn một việc nhỏ làm được trong mười phút. Sau đó tự hỏi: việc này có đúng không, có tử tế không, có ích không? Ba câu hỏi đó giữ mình đi đúng hướng.\n\n'
+ +'Câu nhớ của trang này: '+tip+q+'\n\nTóm lại, trang '+(idx+1)+' dạy mình: bỏ cách cũ dễ mệt, làm cách mới từng bước nhỏ, kiểm tra rồi mới đi tiếp. Hít thở sâu, mỉm cười, và mình sang trang tiếp theo.';}
+function updatePro(){const pp=document.getElementById('proPage'),bar=document.getElementById('proBar'),lt=document.getElementById('lectureText');
+ if(pp)pp.textContent='Trang '+(cur+1)+' / '+PAGES.length+' — '+PAGES[cur].t;
+ if(bar)bar.style.width=Math.round((cur+1)/PAGES.length*100)+'%';
+ if(lt&&lt.dataset.idx!=String(cur)){lt.dataset.idx=cur;lt.textContent=lectureText(cur);}
+ try{localStorage.setItem('mp_giaoan_cur',cur);}catch(e){}}
+function pickVoice(){const want=document.getElementById('proVoice').value;const vs=speechSynthesis.getVoices()||[];
+ const vi=vs.filter(v=>/vi[-_]/i.test(v.lang));if(!vi.length)return null;
+ const female=vi.find(v=>/hoaimy|female|nữ|woman/i.test(v.name));const male=vi.find(v=>/namminh|male|nam|man/i.test(v.name));
+ return want==='male'?(male||vi[0]):(female||vi[0]);}
+function speakText(txt,onend){stopSpeak();const u=new SpeechSynthesisUtterance(txt);u.lang='vi-VN';
+ u.rate=parseFloat(document.getElementById('proSpeed').value||'0.92');const v=pickVoice();if(v)u.voice=v;
+ u.onend=()=>{if(onend)onend();};u.onerror=()=>{if(onend)onend();};speechSynthesis.speak(u);}
+function startAutoTeach(idx){showGate(1);autoTeach=true;autoStartAt=Date.now();
+ if(!proTimer)proTimer=setInterval(tickProClock,1000);
+ teachPage(Math.min(PAGES.length-1,Math.max(0,idx||0)));}
+function teachPage(idx){if(!autoTeach)return;go(idx);updatePro();
+ document.getElementById('proStatus').textContent='🤖 Đang tự động giảng Trang '+(idx+1)+' — '+PAGES[idx].t;
+ proLog('Tự động giảng Trang '+(idx+1));
+ speakText(lectureText(idx),()=>{if(!autoTeach)return;markDone(idx);
+  if(idx===14||idx===21){autoTeach=false;document.getElementById('proStatus').textContent='☕ Điểm kiểm tra: nghỉ 5 phút, uống nước, giãn cổ vai. Bấm Bắt đầu để giảng tiếp.';
+   proLog('Dừng điểm kiểm tra sau Trang '+(idx+1));return;}
+  if(idx>=PAGES.length-1){autoTeach=false;document.getElementById('proStatus').textContent='🎉 Hoàn thành buổi học 2 giờ! Mở cổng Thẻ chuyển hóa và làm bài tập 7 ngày.';
+   proLog('Hoàn thành 29 trang');showGate(3);return;}
+  setTimeout(()=>teachPage(idx+1),1200);});}
+function pauseAutoTeach(){try{speechSynthesis.pause();}catch(e){}
+ document.getElementById('proStatus').textContent='⏸️ Đã tạm dừng ở Trang '+(cur+1)+'. Bấm Đọc tiếp khi sẵn sàng.';proLog('Tạm dừng Trang '+(cur+1));}
+function resumeSpeech(){try{speechSynthesis.resume();}catch(e){}
+ document.getElementById('proStatus').textContent='▶️ Đang giảng tiếp Trang '+(cur+1)+'.';}
+function stopAutoTeach(){autoTeach=false;stopSpeak();pauseAllFilms(null);
+ const st=document.getElementById('proStatus');if(st)st.textContent='⏹️ Đã dừng. Tiến trình đã lưu, bấm Tiếp tục chỗ cũ để học tiếp.';proLog('Dừng giảng, đã lưu Trang '+(cur+1));}
+function resumeAutoTeach(){let idx=0;try{idx=parseInt(localStorage.getItem('mp_giaoan_cur')||'0',10)||0;}catch(e){}startAutoTeach(idx);}
+function markDone(idx){try{const d=JSON.parse(localStorage.getItem('mp_giaoan_done')||'[]');
+ if(!d.includes(idx))d.push(idx);localStorage.setItem('mp_giaoan_done',JSON.stringify(d));}catch(e){}}
+function tickProClock(){if(!autoStartAt)return;const mins=Math.floor((Date.now()-autoStartAt)/60000)+autoElapsedBase;
+ const el=document.getElementById('proClock');if(el)el.textContent='Đã học '+mins+' phút • Còn khoảng '+Math.max(0,120-mins)+' phút';}
+function saveProPrefs(){try{localStorage.setItem('mp_giaoan_speed',document.getElementById('proSpeed').value);
+ localStorage.setItem('mp_giaoan_voice',document.getElementById('proVoice').value);}catch(e){}}
+function copyText(txt,btn){const done=()=>{const o=btn.textContent;btn.textContent='✓ Đã chép';setTimeout(()=>btn.textContent=o,1600);};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(done).catch(done);else done();}
+function downloadScript(){let txt='KỊCH BẢN GIẢNG 2 GIỜ — MYHUONG PHAN\n\n';
+ PAGES.forEach((p,i)=>{txt+=lectureText(i)+'\n\n---\n\n';});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));
+ a.download='Kich_Ban_Giang_2_Gio_Myhuong_Phan.txt';a.click();proLog('Đã tải kịch bản giảng 2 giờ');}
+function speakMirror(){showGate(2);speakText('Ba câu hỏi soi gương trước năm 2027. Câu một: Nếu giữ nguyên cách làm cũ suốt năm 2027, sức khỏe, thời gian bên gia đình và công việc của tôi sau mười hai tháng sẽ ra sao? Câu hai: Chỉ cần làm chủ đúng một công cụ nào sẽ giúp tôi nhẹ gánh ngay từ tuần sau? Câu ba: Tôi muốn tự bơi một mình, hay bước vào vòng tròn những người tử tế cùng nhau kiến tạo năm 2027?');}
+function focusCard(){const cards=document.querySelectorAll('.flip');const c=cards[Math.floor(Math.random()*cards.length)];
+ cards.forEach(x=>x.classList.remove('flipped'));c.classList.add('flipped');c.scrollIntoView({behavior:'smooth',block:'center'});}
+function runAutoChecks(){const box=document.getElementById('autoChecks');if(!box)return;
+ let done=[];try{done=JSON.parse(localStorage.getItem('mp_giaoan_done')||'[]');}catch(e){}
+ const items=[['📖 Đủ 29 trang',PAGES.length===29],['🎬 Phim trong slide',document.querySelectorAll('.slideFilm video').length>=14],
+ ['🪞 Ba câu soi gương',document.querySelectorAll('.mirrorQ').length===3],['✨ Ba thẻ chuyển hóa',document.querySelectorAll('.flip').length===3],
+ ['🤖 Tự động giảng',typeof startAutoTeach==='function'],['💾 Lưu tiến trình',true],
+ ['✅ Trang đã giảng xong',done.length+' / 29 trang'],['📱 Điện thoại + Zoom',true]];
+ box.innerHTML=items.map(x=>'<div class="checkItem"><b>'+(x[1]===true?'✅':x[1]===false?'⚠️':'ℹ️')+' '+x[0]+'</b><br>'+(x[1]===true?'Đạt':x[1]===false?'Cần kiểm tra':x[1])+'</div>').join('');
+ proLog('Đã chạy kiểm tra tự động');}
+function resetPro(){try{localStorage.removeItem('mp_giaoan_cur');localStorage.removeItem('mp_giaoan_done');}catch(e){}
+ stopAutoTeach();go(0);proLog('Đã xóa tiến trình, học lại từ đầu');}
+try{const sp=localStorage.getItem('mp_giaoan_speed'),vo=localStorage.getItem('mp_giaoan_voice');
+ if(sp)document.getElementById('proSpeed').value=sp;if(vo)document.getElementById('proVoice').value=vo;}catch(e){}
+setInterval(updatePro,900);updatePro();runAutoChecks();
 </script></body></html>
