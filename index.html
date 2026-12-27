@@ -117,6 +117,30 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:1.85em}.card{padding:20px}.heroCard{padding:0 14px 24px}.trangBar{margin:0 -14px 22px}.avatarWrap{width:168px;height:168px}}
 @media(max-width:520px){.nav{gap:5px;padding:6px;max-width:97vw}.nav button{padding:9px 11px;font-size:.88em}.nav button.primary{padding:10px 14px}.nav .num{padding:7px 8px;font-size:.88em}header{padding:10px 12px}.btnStart,.btnToc{width:100%}}
 @media print{header,.nav,.tools,.cta{display:none!important}main{padding:0}.page{display:block!important;break-inside:avoid;box-shadow:none}.toc{display:block!important}body{background:#fff}}
+
+/* ===== SIÊU TRUNG TÂM BÀI GIẢNG (tabs + controls, nền sáng) ===== */
+.center{border:2.5px solid var(--gold);border-radius:26px;background:linear-gradient(160deg,#fff8ea,#ffeef6 55%,#eaf7ff);box-shadow:var(--shadow);padding:18px;margin:0 0 22px}
+body.dark .center{background:linear-gradient(160deg,#232c52,#173d38)}
+.centerTop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.centerTitle{font-weight:900;font-size:1.18em;color:#b45309}body.dark .centerTitle{color:var(--gold2)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pill{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:800;font-size:.86em}
+.pill.ok{color:var(--teal);border-color:var(--teal)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tabs button{font-weight:900;padding:12px 18px}
+.tabs button.on{background:linear-gradient(90deg,var(--gold2),var(--pink));color:#fff;border:0}
+.tabPanel{display:none}.tabPanel.on{display:block;animation:fade .3s}
+.centerGrid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:18px}
+.panel h3{margin:.1em 0 .7em;color:var(--teal)}
+.quick{display:flex;flex-wrap:wrap;gap:9px}.quick button,.quick a{font-weight:800}
+.quick a{display:inline-flex;align-items:center;border:1.5px solid var(--line);background:var(--soft);color:var(--ink);text-decoration:none;border-radius:999px;padding:10px 16px}
+.quick .hot{background:linear-gradient(90deg,#ec4899,#f59e0b);color:#fff;border:0}
+.quick .good{background:linear-gradient(90deg,#0d9488,#34d399);color:#fff;border:0}
+.statusLine{font-weight:800;margin:6px 0}.progWrap{height:16px;background:var(--soft);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+#centerProg{height:100%;width:5%;background:linear-gradient(90deg,#0d9488,#f59e0b,#ec4899);transition:width .3s}
+#centerLog{margin:10px 0 0;padding-left:20px;color:var(--mut);font-size:.92em;max-height:150px;overflow:auto}
+@media(max-width:760px){.centerGrid{grid-template-columns:1fr}.tabs button{flex:1 1 42%}}
+@media print{.center{display:none!important}}
 </style></head><body>
 <header>
  <div class="brand"><div class="logo">MP</div><div><b>Giáo Án Antigravity Từ Bước Nhỏ</b><small>Myhuong Phan • Học nhẹ nhàng, làm được thật</small></div></div>
@@ -127,6 +151,47 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
  </div>
 </header>
 <main>
+
+ <section class="center" id="trungTam" aria-label="Siêu trung tâm bài giảng">
+  <div class="centerTop"><div class="centerTitle">💎 SIÊU TRUNG TÂM BÀI GIẢNG — Myhuong Phan</div>
+   <div class="pills"><span class="pill ok">● SẴN SÀNG</span><span class="pill">22 trang</span><span class="pill">🎬 7 phim trong slide</span><span class="pill">📱 Điện thoại + Zoom</span></div></div>
+  <div class="tabs" role="tablist">
+   <button class="on" onclick="showTab(0,this)">1. 📖 Bài giảng</button>
+   <button onclick="showTab(1,this)">2. 🎬 Phim trong slide</button>
+   <button onclick="showTab(2,this)">3. 🎥 Tạo video</button>
+   <button onclick="showTab(3,this)">4. 📚 Kho bài</button>
+   <button onclick="showTab(4,this)">5. 📋 Nhật ký</button>
+  </div>
+  <div class="centerGrid"><div>
+   <div class="tabPanel on"><div class="panel"><h3>📖 Điều khiển bài giảng</h3><div class="quick">
+    <button class="hot" onclick="go(0)">▶ Bắt đầu Trang 1</button><button class="good" onclick="go(15)">💛 Lòng Biết Ơn</button>
+    <button onclick="step(-1)">← Trang trước</button><button onclick="step(1)">Trang sau →</button>
+    <button onclick="toggleToc()">☰ Mục lục 22 trang</button><button onclick="speakPage()">🔊 Nghe đọc trang này</button>
+    <button onclick="stopSpeak()">⏹️ Dừng đọc</button><button onclick="window.print()">🖨️ In / PDF</button></div></div></div>
+   <div class="tabPanel"><div class="panel"><h3>🎬 Phim nằm sẵn trong từng slide</h3><div class="quick">
+    <button class="hot" onclick="go(15);setTimeout(()=>playFilm(15),450)">▶ Phim Trang 16</button>
+    <button onclick="go(18);setTimeout(()=>playFilm(18),450)">▶ Phim Trang 19</button>
+    <button onclick="go(21);setTimeout(()=>playFilm(21),450)">▶ Phim Trang 22</button>
+    <button onclick="pauseAllFilms(null);centerLog('Đã dừng phim')">⏹️ Dừng phim</button></div>
+    <p>Có hình người giảng, giọng đọc và chi tiết từng trang — bấm slide nào xem phim của trang đó.</p></div></div>
+   <div class="tabPanel"><div class="panel"><h3>🎥 Tạo video từ bài học</h3><div class="quick">
+    <a class="hot" href="#taoVideo">🎬 Mở phần tạo video</a><button onclick="copyVideoCmd(this)">📋 Chép câu lệnh Antigravity</button>
+    <a href="#taoVideo">🖥️ Ngang 16:9</a><a href="#taoVideo">📱 Dọc 9:16</a></div></div></div>
+   <div class="tabPanel"><div class="panel"><h3>📚 Kho bài của Titi</h3><div class="quick">
+    <a target="_blank" rel="noopener" href="https://myhuongphan812.github.io/giao-an-antigravity/sach-3d.html">📚 Thư viện sách</a>
+    <a target="_blank" rel="noopener" href="https://myhuongphan812.github.io/giao-an-antigravity/gom-link.html">🔗 Gom link</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/@Myhuongphan.Titiphan">▶️ YouTube sách</a>
+    <button onclick="toggleToc()">☰ Mục lục giáo án</button></div></div></div>
+   <div class="tabPanel"><div class="panel"><h3>📋 Nhật ký hoạt động</h3><ul id="centerLog"><li>Trung tâm sẵn sàng — 22 trang, phim trong slide.</li></ul></div></div>
+  </div>
+  <div class="panel"><h3>⚙️ Trạng thái + điều khiển nhanh</h3>
+   <div class="statusLine" id="centerStatus">Đang ở Trang 1 / 22</div>
+   <div class="progWrap"><div id="centerProg"></div></div>
+   <div class="quick" style="margin-top:14px"><button onclick="font(-1)">A-</button><button onclick="font(0)">A</button><button onclick="font(1)">A+</button>
+   <button onclick="theme()">🌙/☀️ Sáng–Tối</button><button onclick="go(cur)">↺ Về trang đang học</button></div>
+   <p>Chữ lớn, màu sáng, bấm 1 chạm. PIN/token giữ riêng, không hiện trên trang.</p></div>
+  </div>
+ </section>
  <section class="heroCard">
   <div class="trangBar">TRANG</div>
   <h1>Làm chủ <span class="g">Google Antigravity</span> — <span class="t">Trợ lý AI</span> làm việc thay mình <span class="p">từng bước nhỏ</span></h1>
@@ -274,7 +339,7 @@ PAGES.forEach((p,idx)=>{
 });
 let firstShow=true;
 function show(){if(typeof pauseAllFilms==='function')pauseAllFilms(null);document.querySelectorAll('.page').forEach((e,i)=>e.classList.toggle('on',i===cur));
- document.getElementById('num').textContent='Trang '+(cur+1)+' / '+PAGES.length;
+ document.getElementById('num').textContent='Trang '+(cur+1)+' / '+PAGES.length;if(typeof updateCenter==='function')updateCenter();
  document.getElementById('nextBtn').textContent=cur===PAGES.length-1?'Hoàn thành ✓':'Trang sau →';
  const prev=document.getElementById('prevBtn');if(prev)prev.disabled=cur===0;
  if(firstShow){firstShow=false;return}
@@ -423,4 +488,14 @@ document.querySelectorAll('.slideFilm video').forEach(v=>{
  v.addEventListener('pause',()=>{if(pres)pres.classList.remove('speaking');});
  v.addEventListener('timeupdate',()=>{if(v.currentTime>=seg[1]-0.15){v.pause();try{v.currentTime=seg[1]-0.2;}catch(e){}}});
 });
+
+function showTab(n,btn){document.querySelectorAll('.tabPanel').forEach((e,i)=>e.classList.toggle('on',i===n));
+ document.querySelectorAll('.tabs button').forEach((e,i)=>e.classList.toggle('on',i===n));centerLog('Mở tab '+(n+1));}
+function centerLog(msg){const ul=document.getElementById('centerLog');if(!ul)return;
+ const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString('vi-VN')+' — '+msg;
+ ul.prepend(li);while(ul.children.length>8)ul.removeChild(ul.lastChild);}
+function updateCenter(){const s=document.getElementById('centerStatus'),p=document.getElementById('centerProg');
+ if(s)s.textContent='Đang ở Trang '+(cur+1)+' / '+PAGES.length+' — '+PAGES[cur].t;
+ if(p)p.style.width=Math.round((cur+1)/PAGES.length*100)+'%';}
+updateCenter();
 </script></body></html>
