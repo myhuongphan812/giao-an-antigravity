@@ -72,6 +72,23 @@ body.dark .tip{background:var(--soft);color:var(--ink)}
 .contact .box{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--soft)}
 .contact .ic{font-size:30px}.contact a{color:var(--teal);font-weight:700;text-decoration:none}
 .endBtns{text-align:center;margin-top:20px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+/* ===== TẠO VIDEO TỪ BÀI HỌC ===== */
+.videoCard{border:2.5px solid var(--pink);background:linear-gradient(160deg,#fff0f6,#fff7e6 55%,#e6f4ff)}
+body.dark .videoCard{background:linear-gradient(160deg,#2a2140,#1d2745 60%,#173d38)}
+.btnVideo{background:linear-gradient(90deg,#ec4899,#f59e0b);color:#fff;border:0;font-weight:900;font-size:1.15em;padding:17px 42px;border-radius:18px;box-shadow:0 10px 26px rgba(236,72,153,.4);text-decoration:none;display:inline-block;text-align:center}
+.videoSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0;text-align:left}
+.videoSteps .box{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.videoSteps .n{font-size:30px}
+.videoCtl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:16px 0}
+.videoCtl select{font:inherit;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+#videoStatus{text-align:center;font-weight:800;color:var(--pink);min-height:1.6em;margin:8px 0}
+#videoBarWrap{display:none;height:16px;border-radius:999px;background:var(--soft);border:1px solid var(--line);overflow:hidden;margin:10px auto;max-width:640px}
+#videoBar{height:100%;width:0;background:linear-gradient(90deg,#ec4899,#f59e0b);transition:width .2s}
+#videoPreview{display:none;width:100%;max-width:760px;margin:16px auto;border-radius:18px;border:2px solid var(--line);background:#000}
+#videoDownload{display:none;text-align:center;margin:14px 0}
+#videoDownload a{background:linear-gradient(90deg,#0d9488,#34d399);color:#fff;font-weight:900;font-size:1.08em;padding:15px 38px;border-radius:18px;text-decoration:none;display:inline-block}
+@media print{.videoCard{display:none!important}}
 /* ===== THANH DƯỚI ===== */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;gap:10px;align-items:center;background:rgba(255,253,248,.97);border:1.5px solid var(--line);border-radius:999px;padding:8px;box-shadow:var(--shadow)}
 body.dark .nav{background:rgba(20,26,46,.97)}
@@ -102,10 +119,12 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
    <span class="chip">📱 Xem mượt trên điện thoại</span>
    <span class="chip">📋 5 Câu lệnh sao chép 1 chạm</span>
    <span class="chip">🔌 Lưu file xem Offline 100%</span>
+   <span class="chip">🎬 Bấm 1 nút — tạo video bài học</span>
   </div>
   <div class="cta">
    <button class="btnStart" onclick="go(0)">Bắt đầu bài giảng →</button>
    <button class="btnToc" onclick="toggleToc()">≡ Xem mục lục 15 trang</button>
+   <a class="btnVideo" href="#taoVideo">🎬 Tạo video từ bài học</a>
    <a class="btnToc" style="text-decoration:none;background:linear-gradient(90deg,#ec4899,#f472b6);color:#fff;border-color:#ec4899" target="_blank" rel="noopener" href="https://youtu.be/7nn1MsFskgM">▶ Xem video bài học</a>
   </div>
   <div class="owner">
@@ -118,6 +137,40 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
     <a target="_blank" rel="noopener" href="https://myhuongphan812.github.io/giao-an-antigravity/sach-3d.html">📚 Thư viện sách</a>
    </div>
   </div>
+ </section>
+
+ <section class="card videoCard" id="taoVideo">
+  <div class="kicker"><span>🎬 TẠO VIDEO TỪ BÀI HỌC</span></div>
+  <h2>Bấm 1 nút — giáo án thành video</h2>
+  <p class="intro">Giống cách Thầy làm: từ nội dung bài học, máy tự dựng video chữ lớn, màu sáng, có nhạc nền nhẹ. Xong là xem thử ngay và tải video về máy — không cần cài thêm phần mềm.</p>
+  <div class="videoSteps">
+   <div class="box"><div class="n">1️⃣</div><b>Chọn phạm vi</b><br>Toàn bộ 15 trang, hoặc chỉ trang đang xem.</div>
+   <div class="box"><div class="n">2️⃣</div><b>Bấm “Tạo video ngay”</b><br>Máy tự dựng từng trang thành video, có thanh tiến trình.</div>
+   <div class="box"><div class="n">3️⃣</div><b>Xem thử + tải về</b><br>Video hiện ngay bên dưới, bấm nút xanh để tải về máy.</div>
+  </div>
+  <div class="videoCtl">
+   <select id="videoScope" aria-label="Phạm vi video">
+    <option value="all">🎬 Toàn bộ 15 trang (khoảng 45 giây)</option>
+    <option value="cur">📄 Chỉ trang đang xem (khoảng 5 giây)</option>
+   </select>
+   <select id="videoFormat" aria-label="Khổ video">
+    <option value="wide">🖥️ Video ngang 16:9 (YouTube)</option>
+    <option value="tall">📱 Video dọc 9:16 (Reel / TikTok)</option>
+   </select>
+  </div>
+  <div class="videoCtl">
+   <button class="btnVideo" id="makeVideoBtn" onclick="makeVideo()">🎬 Tạo video ngay</button>
+  </div>
+  <div id="videoStatus">Sẵn sàng — bấm nút hồng ở trên là máy bắt đầu dựng video.</div>
+  <div id="videoBarWrap"><div id="videoBar"></div></div>
+  <video id="videoPreview" controls playsinline></video>
+  <div id="videoDownload"><a id="videoDownloadLink" href="#" download="giao-an-antigravity-video.webm">⬇️ Tải video về máy</a></div>
+  <div class="videoCtl">
+   <button onclick="speakPage()">🔊 Nghe đọc trang đang xem</button>
+   <button onclick="stopSpeak()">⏹️ Dừng đọc</button>
+   <button onclick="copyVideoCmd(this)">📋 Sao chép câu lệnh Antigravity tạo video</button>
+  </div>
+  <div class="tip">💡 Muốn video có giọng đọc đầy đủ: sao chép câu lệnh ở trên, dán vào Antigravity — máy sẽ dựng video kèm giọng đọc và phụ đề từ chính giáo án này.</div>
  </section>
  <section class="card toc" id="toc"><h2>☰ Mục Lục 15 Trang</h2><ol id="tocList"></ol></section>
  <div id="pages"></div>
@@ -212,5 +265,106 @@ try{const savedFs=parseInt(localStorage.getItem('mp_giaoan_fs')||'',10);if(saved
  if(m&&n&&pl){m.classList.toggle('on',fs<18);n.classList.toggle('on',fs===18);pl.classList.toggle('on',fs>18)}}
 if(localStorage.getItem('mp_giaoan_dark')==='1'){document.body.classList.add('dark');document.getElementById('themeBtn').textContent='☀️ Sáng'}}catch(e){}
 document.querySelectorAll('.titi-photo').forEach(img=>{img.src=TITI_PHOTO});
+/* ===== TẠO VIDEO TỪ BÀI HỌC (bấm nút là ra video) ===== */
+const VIDEO_CMD="Từ giáo án 15 trang trong folder này, hãy tạo video bài học: mỗi trang một cảnh chữ lớn dễ đọc, màu sáng, giọng đọc nữ tiếng Việt ấm áp, nhạc nền nhẹ, phụ đề từng câu, khổ ngang 16:9. Dựng xong kiểm tra đủ 15 trang, tiếng rõ từ giây đầu, chữ không tràn, rồi mới gửi tôi file video và link xem thử.";
+function copyVideoCmd(btn){const done=()=>{const old=btn.textContent;btn.textContent='✓ Đã chép câu lệnh';setTimeout(()=>btn.textContent=old,1800);};
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(VIDEO_CMD).then(done).catch(()=>fallbackCopy(VIDEO_CMD,done));}
+ else fallbackCopy(VIDEO_CMD,done);}
+function stripHtml(x){const d=document.createElement('div');d.innerHTML=x;return d.textContent||'';}
+function speakPage(){stopSpeak();const p=PAGES[cur];
+ const txt='Trang '+(cur+1)+'. '+p.t+'. '+p.i+' '+p.r.map(stripHtml).join('. ')+' '+stripHtml(p.tip);
+ const u=new SpeechSynthesisUtterance(txt);u.lang='vi-VN';u.rate=.92;
+ const v=(speechSynthesis.getVoices()||[]).find(v=>/vi[-_]/i.test(v.lang));if(v)u.voice=v;
+ speechSynthesis.speak(u);
+ document.getElementById('videoStatus').textContent='🔊 Đang đọc Trang '+(cur+1)+' — bấm Dừng đọc để tắt.';}
+function stopSpeak(){try{speechSynthesis.cancel();}catch(e){}}
+function wrapLines(ctx,text,maxW){const words=String(text).split(/\s+/);const lines=[];let line='';
+ for(const w of words){const t=line?line+' '+w:w;
+  if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;}
+ if(line)lines.push(line);return lines;}
+function drawSlide(ctx,W,H,p,idx,total,prog,fade){
+ const g=ctx.createLinearGradient(0,0,W,H);
+ g.addColorStop(0,'#fff7e6');g.addColorStop(.55,'#ffe9f2');g.addColorStop(1,'#e6f4ff');
+ ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=fade;
+ const tall=H>W,pad=tall?56:90;let y=tall?120:84;
+ ctx.textAlign='center';
+ ctx.fillStyle='#b45309';ctx.font='800 '+(tall?34:30)+'px system-ui,Arial';
+ ctx.fillText('TRANG '+(idx+1)+' / '+total,W/2,y);y+=tall?66:58;
+ ctx.fillStyle='#2b2118';ctx.font='900 '+(tall?58:56)+'px system-ui,Arial';
+ for(const ln of wrapLines(ctx,p.t,W-pad*2)){ctx.fillText(ln,W/2,y);y+=tall?70:66;}
+ y+=10;ctx.fillStyle='#7a5a3a';ctx.font='400 '+(tall?36:32)+'px system-ui,Arial';
+ for(const ln of wrapLines(ctx,p.i,W-pad*2).slice(0,3)){ctx.fillText(ln,W/2,y);y+=tall?48:42;}
+ y+=26;ctx.textAlign='left';ctx.fillStyle='#0d9488';ctx.font='700 '+(tall?38:34)+'px system-ui,Arial';
+ for(const item of p.r){const txt='✓ '+stripHtml(item);
+  for(const ln of wrapLines(ctx,txt,W-pad*2-20).slice(0,2)){ctx.fillText(ln,pad+10,y);y+=tall?50:44;}
+  y+=14;}
+ ctx.textAlign='center';ctx.fillStyle='#ec4899';ctx.font='800 '+(tall?38:34)+'px system-ui,Arial';
+ for(const ln of wrapLines(ctx,stripHtml(p.tip),W-pad*2).slice(0,2)){ctx.fillText(ln,W/2,Math.min(y+30,H-(tall?300:150)));y+=46;}
+ ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(43,33,24,.75)';ctx.font='700 28px system-ui,Arial';ctx.textAlign='left';
+ ctx.fillText('Myhuong Phan 💛',pad,H-(tall?190:64));
+ ctx.fillStyle='rgba(245,158,11,.25)';ctx.fillRect(0,H-14,W,14);
+ ctx.fillStyle='#ec4899';ctx.fillRect(0,H-14,W*prog,14);}
+let makingVideo=false;
+async function makeVideo(){
+ if(makingVideo)return;
+ const status=document.getElementById('videoStatus'),btn=document.getElementById('makeVideoBtn');
+ const barWrap=document.getElementById('videoBarWrap'),bar=document.getElementById('videoBar');
+ const prev=document.getElementById('videoPreview'),dl=document.getElementById('videoDownload'),dlA=document.getElementById('videoDownloadLink');
+ if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){
+  status.textContent='Trình duyệt này chưa dựng được video — chị dùng nút sao chép câu lệnh Antigravity ở dưới nhé.';return;}
+ const scope=document.getElementById('videoScope').value;
+ const tall=document.getElementById('videoFormat').value==='tall';
+ const list=scope==='cur'?[{p:PAGES[cur],idx:cur}]:PAGES.map((p,idx)=>({p,idx}));
+ const perMs=scope==='cur'?5000:3000,totalMs=perMs*list.length;
+ const W=tall?720:1280,H=tall?1280:720;
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+ const ctx=canvas.getContext('2d');
+ let audioCtx=null,audioTimer=null,stream=canvas.captureStream(30);
+ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const dest=audioCtx.createMediaStreamDestination();
+  const gain=audioCtx.createGain();gain.gain.value=.045;gain.connect(dest);
+  const notes=[523.25,587.33,659.25,783.99,880];let ni=0;
+  const playNote=()=>{if(!audioCtx)return;const o=audioCtx.createOscillator(),gn=audioCtx.createGain();
+   o.type='sine';o.frequency.value=notes[ni++%notes.length];
+   gn.gain.setValueAtTime(.9,audioCtx.currentTime);
+   gn.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+1.1);
+   o.connect(gn);gn.connect(gain);o.start();o.stop(audioCtx.currentTime+1.15);};
+  playNote();audioTimer=setInterval(playNote,620);
+  stream=new MediaStream([...stream.getVideoTracks(),...dest.stream.getAudioTracks()]);
+ }catch(e){audioCtx=null;}
+ const mimes=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+ const mime=mimes.find(m=>{try{return MediaRecorder.isTypeSupported(m);}catch(e){return false;}})||'';
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:6000000}:undefined);
+ const chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+ makingVideo=true;btn.disabled=true;btn.textContent='⏳ Đang dựng video…';
+ barWrap.style.display='block';bar.style.width='0%';
+ prev.style.display='none';dl.style.display='none';
+ const done=new Promise(res=>{rec.onstop=res;});
+ rec.start(250);
+ const t0=performance.now();
+ await new Promise(res=>{const tick=()=>{const el=performance.now()-t0;
+   const si=Math.min(list.length-1,Math.floor(el/perMs));
+   const fade=Math.min(1,(el-si*perMs)/350);
+   drawSlide(ctx,W,H,list[si].p,list[si].idx,15,Math.min(1,el/totalMs),fade);
+   bar.style.width=Math.round(Math.min(100,el/totalMs*100))+'%';
+   status.textContent='🎬 Đang dựng Trang '+(list[si].idx+1)+' / 15 — '+Math.round(Math.min(100,el/totalMs*100))+'%';
+   if(el<totalMs)requestAnimationFrame(tick);else res();};tick();});
+ rec.stop();await done;
+ if(audioTimer)clearInterval(audioTimer);
+ if(audioCtx)try{await audioCtx.close();}catch(e){}
+ const type=(mime||'video/webm').split(';')[0];
+ const blob=new Blob(chunks,{type});
+ const url=URL.createObjectURL(blob);
+ const ext=type.indexOf('mp4')>=0?'mp4':'webm';
+ prev.src=url;prev.style.display='block';
+ dlA.href=url;dlA.download='giao-an-antigravity-video.'+ext;
+ dl.style.display='block';
+ bar.style.width='100%';
+ status.textContent='✅ Xong! Video '+list.length+' trang đã dựng xong — xem thử bên dưới, rồi bấm nút xanh để tải về.';
+ btn.disabled=false;btn.textContent='🎬 Tạo video ngay';makingVideo=false;
+ prev.scrollIntoView({behavior:'smooth',block:'center'});}
+
 show();
 </script></body></html>
