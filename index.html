@@ -89,6 +89,23 @@ body.dark .videoCard{background:linear-gradient(160deg,#2a2140,#1d2745 60%,#173d
 #videoDownload{display:none;text-align:center;margin:14px 0}
 #videoDownload a{background:linear-gradient(90deg,#0d9488,#34d399);color:#fff;font-weight:900;font-size:1.08em;padding:15px 38px;border-radius:18px;text-decoration:none;display:inline-block}
 @media print{.videoCard{display:none!important}}
+
+/* ===== PHIM NẰM SẴN TRONG SLIDE (như giáo án Thầy) ===== */
+.slideFilm{margin:18px 0 22px;border:2.5px solid var(--pink);border-radius:22px;overflow:hidden;background:#000;box-shadow:var(--shadow)}
+.slideFilm .filmHead{background:linear-gradient(90deg,#ec4899,#f59e0b);color:#fff;font-weight:900;text-align:center;padding:12px 16px;font-size:1.02em}
+.filmWrap{position:relative;background:#000}
+.filmWrap video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.presenter{position:absolute;right:14px;bottom:52px;width:118px;text-align:center;pointer-events:none;z-index:3}
+.presenter .ring{width:104px;height:104px;margin:auto;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,var(--gold2),#34d399,var(--pink),var(--gold2));box-shadow:0 10px 28px rgba(0,0,0,.45)}
+.presenter img{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top center;display:block;border:3px solid #fff}
+.presenter .pname{margin-top:6px;background:rgba(43,33,24,.82);color:#fff;font-weight:800;font-size:.72em;border-radius:999px;padding:4px 8px}
+.presenter.speaking .ring{animation:speakPulse 1.1s ease-in-out infinite}
+@keyframes speakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+.filmCtl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;background:var(--soft);padding:12px}
+.filmCtl button{background:linear-gradient(90deg,#ec4899,#f59e0b);color:#fff;border:0;font-weight:900;padding:12px 26px}
+.filmCtl .filmNote{color:var(--mut);font-weight:700;font-size:.9em}
+@media(max-width:560px){.presenter{width:82px;bottom:44px;right:8px}.presenter .ring{width:72px;height:72px}.presenter .pname{font-size:.62em}}
+@media print{.slideFilm{display:none!important}}
 /* ===== THANH DƯỚI ===== */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:30;display:flex;gap:10px;align-items:center;background:rgba(255,253,248,.97);border:1.5px solid var(--line);border-radius:999px;padding:8px;box-shadow:var(--shadow)}
 body.dark .nav{background:rgba(20,26,46,.97)}
@@ -119,7 +136,7 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
    <span class="chip">📱 Xem mượt trên điện thoại</span>
    <span class="chip">📋 5 Câu lệnh sao chép 1 chạm</span>
    <span class="chip">🔌 Lưu file xem Offline 100%</span>
-   <span class="chip">🎬 Bấm 1 nút — tạo video bài học</span>
+   <span class="chip">🎬 Phim bài học nằm sẵn trong từng slide</span>
    <span class="chip">💛 Bài mới: Lòng Biết Ơn (Trang 16–22)</span>
   </div>
   <div class="cta">
@@ -127,7 +144,7 @@ footer{text-align:center;color:var(--mut);padding:10px 16px 30px;font-size:.9em}
    <button class="btnVideo" onclick="go(15)">💛 Học bài Lòng Biết Ơn →</button>
    <button class="btnToc" onclick="toggleToc()">≡ Xem mục lục 22 trang</button>
    <a class="btnVideo" href="#taoVideo">🎬 Tạo video từ bài học</a>
-   <a class="btnVideo" href="long-biet-on.mp4">💛 Xem video Lòng Biết Ơn đầy đủ (4 phút 21 giây)</a>
+   <button class="btnVideo" onclick="go(15);setTimeout(()=>playFilm(15),450)">🎬 Xem phim Lòng Biết Ơn ngay trong giáo án</button>
    <a class="btnToc" style="text-decoration:none;background:linear-gradient(90deg,#ec4899,#f472b6);color:#fff;border-color:#ec4899" target="_blank" rel="noopener" href="https://youtu.be/7nn1MsFskgM">▶ Xem video bài học</a>
   </div>
   <div class="owner">
@@ -240,15 +257,23 @@ PAGES.forEach((p,idx)=>{
   +'<div class="endBtns"><button onclick="go(0)">↺ Xem lại từ Trang 1</button><button onclick="go(15)">💛 Xem lại bài Lòng Biết Ơn</button>'
   +'<button onclick="window.print()">🖨️ In / Lưu PDF</button>'
   +'<button class="on" onclick="alert(\'🎉 Chúc mừng anh chị hoàn thành 22 trang!\')">🎉 Chúc mừng hoàn thành</button></div>';}
+ let film='';
+ if(idx>=15){const segStart=[0,38.14,76.79,116.80,152.00,186.07,222.94][idx-15];
+  film='<div class="slideFilm"><div class="filmHead">🎬 Phim bài học Trang '+(idx+1)+' — bấm ▶ xem ngay trong slide này</div>'
+  +'<div class="filmWrap"><video id="film'+idx+'" data-idx="'+idx+'" controls playsinline preload="metadata" src="long-biet-on.mp4#t='+segStart+'"></video>'
+  +'<div class="presenter"><div class="ring"><img class="titi-photo" alt="Myhuong Phan đang giảng bài"></div><div class="pname">Myhuong Phan đang giảng</div></div></div>'
+  +'<div class="filmCtl"><button onclick="playFilm('+idx+')">▶ Xem phim Trang '+(idx+1)+'</button>'
+  +'<button onclick="replayFilm('+idx+')">↺ Xem lại từ đầu trang</button>'
+  +'<span class="filmNote">Phim nằm sẵn trong giáo án — không cần mở video riêng.</span></div></div>';}
  pagesEl.innerHTML+='<section class="card page" id="p'+idx+'">'
   +'<div class="kicker"><span>TRANG '+(idx+1)+' / '+PAGES.length+'</span></div>'
-  +'<h2>'+p.t+'</h2><p class="intro">'+p.i+'</p>'
+  +'<h2>'+p.t+'</h2><p class="intro">'+p.i+'</p>'+film
   +'<div class="cols"><div class="col left"><h3>○ BÊN TRÁI — CÁCH CŨ, DỄ MỆT</h3>'+left+'</div>'
   +'<div class="col right"><h3>🚀 BÊN PHẢI — CÁCH MỚI, LÀM NGAY</h3>'+right+'</div></div>'
   +'<div class="tip">'+p.tip+'</div>'+extra+'</section>';
 });
 let firstShow=true;
-function show(){document.querySelectorAll('.page').forEach((e,i)=>e.classList.toggle('on',i===cur));
+function show(){if(typeof pauseAllFilms==='function')pauseAllFilms(null);document.querySelectorAll('.page').forEach((e,i)=>e.classList.toggle('on',i===cur));
  document.getElementById('num').textContent='Trang '+(cur+1)+' / '+PAGES.length;
  document.getElementById('nextBtn').textContent=cur===PAGES.length-1?'Hoàn thành ✓':'Trang sau →';
  const prev=document.getElementById('prevBtn');if(prev)prev.disabled=cur===0;
@@ -378,4 +403,24 @@ async function makeVideo(){
  prev.scrollIntoView({behavior:'smooth',block:'center'});}
 
 show();
+
+/* ===== PHIM TRONG SLIDE: mỗi Trang 16-22 một đoạn phim, người giảng góc phải ===== */
+const FILM_SEG={15:[0,38.14],16:[38.14,76.79],17:[76.79,116.80],18:[116.80,152.00],19:[152.00,186.07],20:[186.07,222.94],21:[222.94,260.77]};
+function filmEl(idx){return document.getElementById('film'+idx);}
+function pauseAllFilms(except){document.querySelectorAll('.slideFilm video').forEach(v=>{if(v!==except&&!v.paused)v.pause();});}
+function playFilm(idx){const v=filmEl(idx);if(!v)return;pauseAllFilms(v);
+ const seg=FILM_SEG[idx];
+ const start=()=>{try{v.currentTime=seg[0]+0.05;}catch(e){} v.play();};
+ if(v.readyState>=1)start();else{v.addEventListener('loadedmetadata',start,{once:true});v.load();}
+ const card=document.getElementById('p'+idx);
+ if(card)window.scrollTo({top:card.getBoundingClientRect().top+window.scrollY-84,behavior:'smooth'});}
+function replayFilm(idx){playFilm(idx);}
+document.querySelectorAll('.slideFilm video').forEach(v=>{
+ const idx=parseInt(v.dataset.idx,10),seg=FILM_SEG[idx];
+ const pres=v.closest('.filmWrap').querySelector('.presenter');
+ v.addEventListener('play',()=>{pauseAllFilms(v);if(pres)pres.classList.add('speaking');
+   if(v.currentTime<seg[0]||v.currentTime>=seg[1]-0.2){try{v.currentTime=seg[0]+0.05;}catch(e){}}});
+ v.addEventListener('pause',()=>{if(pres)pres.classList.remove('speaking');});
+ v.addEventListener('timeupdate',()=>{if(v.currentTime>=seg[1]-0.15){v.pause();try{v.currentTime=seg[1]-0.2;}catch(e){}}});
+});
 </script></body></html>
