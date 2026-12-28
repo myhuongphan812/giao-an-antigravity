@@ -256,6 +256,13 @@ mark.blank{background:#fde68a;color:#713f12;border-radius:6px;padding:1px 6px;fo
   <label style="font-weight:800">Tốc độ <select id="readSpeed"><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select></label>
   <span id="readingBadge">🔊 Đang đọc…</span>
  </div>
+ <div class="row" style="margin-top:10px">
+  <label style="font-weight:800">🎧 Nghe theo đoạn <select id="segmentSelect" aria-label="Chọn đoạn muốn nghe"></select></label>
+  <button onclick="readSegment()">▶ Nghe đoạn này</button>
+  <button onclick="nightListen()">🌙 Nghe đêm</button>
+  <label style="font-weight:800"><input type="checkbox" id="followVoice" checked> Chữ chạy theo giọng</label>
+ </div>
+ <div id="nightOverlay" onclick="exitNight()" style="display:none;position:fixed;inset:0;background:#000;color:#8a7a5a;z-index:9999;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:700;padding:24px">🌙 Đang nghe đêm — màn hình đen cho mắt nghỉ<br><small>Chạm vào màn hình để sáng lại</small></div>
  <div id="searchResults"></div>
 </section>
 
@@ -609,7 +616,7 @@ function speakPage(){stopSpeak();const p=PAGES[cur];
  const v=(speechSynthesis.getVoices()||[]).find(v=>/vi[-_]/i.test(v.lang));if(v)u.voice=v;
  speechSynthesis.speak(u);
  document.getElementById('videoStatus').textContent='🔊 Đang đọc Trang '+(cur+1)+' — bấm Dừng đọc để tắt.';}
-function stopSpeak(){try{speechSynthesis.cancel();}catch(e){}}
+function stopSpeak(){try{speechSynthesis.cancel();}catch(e){}try{readGen++;keepAwake(false);followStop();}catch(e){}}
 function wrapLines(ctx,text,maxW){const words=String(text).split(/\s+/);const lines=[];let line='';
  for(const w of words){const t=line?line+' '+w:w;
   if(ctx.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;}
@@ -973,23 +980,53 @@ function toggleFullscreen(){
  else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
 }
 function setReading(on){document.getElementById('readingBadge').classList.toggle('on',!!on);}
-function readFromStart(){
- stopSpeak();
- var p=document.querySelector('.page.on')||document.querySelector('main');
- var text=(p?p.innerText:'').replace(/\s+/g,' ').slice(0,6000);
- if(!text||!window.speechSynthesis)return;
- var u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';
- u.rate=parseFloat(document.getElementById('readSpeed').value)||1;
- var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('vi')===0;});
- if(vs.length)u.voice=vs[0];
- u.onend=function(){setReading(false);};u.onerror=function(){setReading(false);};
- setReading(true);speechSynthesis.speak(u);
+var readChunks=[],readIdx=0,readGen=0,wakeLock=null,followTimer=null,followPaused=false;
+function keepAwake(on){try{if(on&&navigator.wakeLock){navigator.wakeLock.request('screen').then(function(w){wakeLock=w;}).catch(function(){});}else if(!on&&wakeLock){wakeLock.release();wakeLock=null;}}catch(e){}}
+function followStart(){followStop();followPaused=false;var cb=document.getElementById('followVoice');if(!cb||!cb.checked)return;
+ followTimer=setInterval(function(){if(followPaused||!window.speechSynthesis||speechSynthesis.paused)return;window.scrollBy(0,1);},60);}
+function followStop(){if(followTimer){clearInterval(followTimer);followTimer=null;}}
+window.addEventListener('touchmove',function(){followPaused=true;},{passive:true});
+window.addEventListener('wheel',function(){followPaused=true;},{passive:true});
+function speakChunks(text){
+ stopSpeak();var gen=++readGen;
+ readChunks=(text.match(/[^.!?…]+[.!?…]*/g)||[text]).map(function(x){return x.trim();}).filter(Boolean);
+ var merged=[];readChunks.forEach(function(c){if(merged.length&&merged[merged.length-1].length+c.length<160)merged[merged.length-1]+=' '+c;else merged.push(c);});
+ readChunks=merged;readIdx=0;setReading(true);keepAwake(true);followStart();
+ (function next(){
+  if(gen!==readGen)return;
+  if(readIdx>=readChunks.length){setReading(false);keepAwake(false);followStop();var b=document.getElementById('readingBadge');if(b)b.textContent='✅ Đọc xong';return;}
+  var b=document.getElementById('readingBadge');if(b)b.textContent='🔊 Đang đọc… câu '+(readIdx+1)+'/'+readChunks.length;
+  var u=new SpeechSynthesisUtterance(readChunks[readIdx]);u.lang='vi-VN';
+  u.rate=parseFloat(document.getElementById('readSpeed').value)||1;
+  var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('vi')===0;});
+  if(vs.length)u.voice=vs[0];
+  u.onend=function(){readIdx++;next();};
+  u.onerror=function(e){if(e.error==='canceled'||e.error==='interrupted')return;readIdx++;next();};
+  speechSynthesis.speak(u);
+ })();
 }
+function readFromStart(){
+ var p=document.querySelector('.page.on')||document.querySelector('main');
+ var text=(p?p.innerText:'').replace(/\s+/g,' ').slice(0,9000);
+ if(!text||!window.speechSynthesis)return;
+ speakChunks(text);
+}
+function readSegment(){
+ var sel=document.getElementById('segmentSelect');var i=parseInt(sel.value,10)||0;
+ go(i);
+ setTimeout(function(){var p=document.getElementById('p'+i);var text=(p?p.innerText:'').replace(/\s+/g,' ').slice(0,9000);if(text&&window.speechSynthesis)speakChunks(text);},350);
+}
+function nightListen(){
+ var o=document.getElementById('nightOverlay');o.style.display='flex';
+ if(!window.speechSynthesis||!speechSynthesis.speaking)readFromStart();
+}
+function exitNight(){document.getElementById('nightOverlay').style.display='none';}
 function pauseRead(){
  if(!window.speechSynthesis)return;
  if(speechSynthesis.paused){speechSynthesis.resume();setReading(true);}
  else if(speechSynthesis.speaking){speechSynthesis.pause();setReading(false);}
 }
+(function(){var sel=document.getElementById('segmentSelect');if(sel&&typeof PAGES!=='undefined'){PAGES.forEach(function(p,i){var o=document.createElement('option');o.value=i;o.textContent='Trang '+(i+1)+' — '+p.t;sel.appendChild(o);});}})();
 /* Tô sáng chỗ điền trống [ ... ] trong câu lệnh để dễ thấy */
 document.querySelectorAll('.cmd span').forEach(function(el){
  el.innerHTML=el.innerHTML.replace(/\[([^\]]{1,60})\]/g,'<mark class="blank">[$1]</mark>');
