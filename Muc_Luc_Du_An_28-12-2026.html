@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mục Lục Dự Án — Myhuong Phan</title>
+<meta name="description" content="Mục lục 6 dự án của Myhuong Phan, 28/12/2026">
+<style>
+:root{--fs:18px;--ink:#2b2118;--muted:#6b5d4f;--gold:#b7791f;--gold2:#f7dc8b;--line:#f0dfbd;--green:#177245;--blue:#175cd3}
+*{box-sizing:border-box}html{font-size:var(--fs)}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fff6e0,#fffaf0 320px,#fffdf8);color:var(--ink);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:18px 16px 48px}
+header{text-align:center;padding:28px 12px 10px}
+.badge{display:inline-block;background:#2b2118;color:var(--gold2);padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.06em}
+h1{font-size:2.15rem;line-height:1.15;margin:14px 0 8px}.sub{color:var(--muted);margin:0 auto;max-width:680px}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,250,240,.96);border:1px solid var(--line);border-radius:18px;padding:12px;margin:20px 0;box-shadow:0 8px 24px rgba(120,80,20,.10)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.search{flex:1 1 100%}
+.search input{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.search input:focus{outline:3px solid var(--gold2);border-color:var(--gold)}
+button,select{font:inherit;font-weight:700;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:9px 13px;cursor:pointer}
+button:hover,button.active{background:#fff1c9;border-color:var(--gold)}button.primary{background:var(--gold);border-color:var(--gold);color:#fff}
+.count{color:var(--muted);font-size:.9rem;margin-top:8px}
+nav.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0 26px}
+nav.toc a{text-decoration:none;color:inherit;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;font-weight:800;text-align:center}
+nav.toc a span{display:block;font-size:1.5rem;margin-bottom:4px}
+section.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 10px 28px rgba(120,80,20,.08)}
+section.card h2{margin:0 0 6px;font-size:1.55rem}.desc{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fffdf7}
+.item h3{margin:0 0 6px;font-size:1.05rem}.item p{margin:0 0 12px;color:var(--muted);font-size:.94rem}
+.linkbtn{display:inline-block;text-decoration:none;background:var(--gold);color:#fff;font-weight:800;padding:10px 14px;border-radius:12px}
+.linkbtn.alt{background:var(--green)}.linkbtn.blue{background:var(--blue)}
+ul.check{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.check li{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdf7}
+ul.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+ul.check input{width:22px;height:22px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+.note{background:#fff6e0;border:1px dashed var(--gold);border-radius:14px;padding:13px 15px;margin-top:14px}
+.empty{display:none;text-align:center;color:var(--muted);padding:28px;background:#fff;border:1px dashed var(--line);border-radius:18px}
+footer{text-align:center;color:var(--muted);padding:26px 10px 0}.reading{font-weight:800;color:var(--green)}
+@media(max-width:560px){h1{font-size:1.75rem}section.card{padding:18px 15px}}
+@media print{.toolbar,nav.toc{display:none}body{background:#fff}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="badge">28/12/2026 • MYHUONG PHAN</div>
+<h1>💎 Mục Lục Dự Án</h1>
+<p class="sub">Sáu mục chính của chị, gom vào một chỗ. Bấm vào thẻ để mở bài thật. Gõ không dấu cũng tìm được, ví dụ: <b>giao an</b>, <b>sach</b>, <b>hoc thi</b>.</p>
+</header>
+
+<div class="toolbar" aria-label="Công cụ">
+<div class="row">
+<div class="search"><input id="q" type="search" placeholder="🔍 Tìm nhanh: giao an, website, anh, hoc thi, facebook, tien..." aria-label="Tìm nhanh"></div>
+<button type="button" data-font="0">A-</button>
+<button type="button" data-font="1">A</button>
+<button type="button" data-font="2">A+</button>
+<button type="button" data-font="3">A++</button>
+<button type="button" id="fullscreenBtn">⛶ Toàn màn hình</button>
+<button type="button" id="printBtn">🖨 In / PDF</button>
+</div>
+<div class="row" style="margin-top:8px">
+<button type="button" id="readBtn" class="primary">▶ Nghe từ đầu</button>
+<button type="button" id="pauseBtn">⏸ Tạm dừng / Tiếp</button>
+<button type="button" id="stopBtn">⏹ Dừng</button>
+<label>Tốc độ <select id="rate" aria-label="Tốc độ đọc"><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select></label>
+<span id="readStatus" class="reading" aria-live="polite"></span>
+</div>
+<div class="count" id="count"></div>
+</div>
+
+<nav class="toc" aria-label="Mục lục sáu dự án">
+<a href="#bai-giang"><span>📚</span>1. Tạo bài giảng</a>
+<a href="#website"><span>🌐</span>2. Tạo website</a>
+<a href="#anh"><span>🖼</span>3. Ảnh của tôi</a>
+<a href="#hoc-thi"><span>📝</span>4. Học thi Life Texas</a>
+<a href="#facebook-youtube"><span>🎬</span>5. Facebook + YouTube</a>
+<a href="#tien-suc-khoe"><span>💛</span>6. Tiền bạc + sức khỏe</a>
+</nav>
+
+<main id="main">
+<section class="card" id="bai-giang" data-search="tao bai giang giao an 17 tu duy thinh vuong bo nao thu hai risen du an tai lieu thuc hanh ai tao website">
+<h2>📚 1. Tạo bài giảng</h2>
+<p class="desc">Giáo án chính và các bài giảng riêng của chị. Mỗi nút mở đúng trang thật.</p>
+<div class="grid">
+<article class="item" data-search="giao an chinh sieu trung tam bai giang"><h3>Giáo án chính</h3><p>Trung tâm bài giảng của Myhuong Phan.</p><a class="linkbtn" href="https://myhuongphan812.github.io/giao-an-antigravity/" target="_blank" rel="noopener">Mở giáo án</a></article>
+<article class="item" data-search="17 tu duy thinh vuong lam giau"><h3>17 Tư Duy Thịnh Vượng</h3><p>Bài giảng 22 trang, có video chuyển động và lời giảng.</p><a class="linkbtn" href="https://myhuongphan812.github.io/giao-an-antigravity/17_Tu_Duy_Thinh_Vuong_v6_27-12-2026.html" target="_blank" rel="noopener">Mở bài 17 tư duy</a></article>
+<article class="item" data-search="bo nao thu hai risen gemini chatgpt cau lenh"><h3>Bộ Não Thứ Hai + RISEN</h3><p>Giao việc cho AI chuẩn xác, 12 câu lệnh mẫu.</p><a class="linkbtn alt" href="https://myhuongphan812.github.io/giao-an-antigravity/Bo_Nao_Thu_Hai_RISEN_28-12-2026.html" target="_blank" rel="noopener">Mở RISEN</a></article>
+<article class="item" data-search="du an tai lieu thuc hanh ai 30 ngay cau lenh"><h3>Dự Án Tài Liệu Thực Hành AI</h3><p>Lộ trình 30 ngày nhẹ nhàng, 21 câu lệnh thực hành.</p><a class="linkbtn alt" href="https://myhuongphan812.github.io/giao-an-antigravity/Du_An_Tai_Lieu_Thuc_Hanh_AI_28-12-2026.html" target="_blank" rel="noopener">Mở dự án AI</a></article>
+<article class="item" data-search="giao an tao website tu so 0 chua co website"><h3>Giáo Án Tạo Website Từ Số 0</h3><p>Từng bước tạo website khi chưa có website.</p><a class="linkbtn blue" href="https://myhuongphan812.github.io/giao-an-antigravity/Giao_An_Tao_Website_28-12-2026.html" target="_blank" rel="noopener">Mở bài tạo website</a></article>
+</div>
+</section>
+
+<section class="card" id="website" data-search="tao website kho chua website sach 3d kpi hu tien copy tech auto alex cleaners">
+<h2>🌐 2. Tạo website + kho chứa website</h2>
+<p class="desc">Các website và trang công cụ đã đăng thật của chị.</p>
+<div class="grid">
+<article class="item" data-search="thu vien sach 3d doc sach song ngu"><h3>Thư viện sách 3D</h3><p>Đọc sách song ngữ, nghe đọc, tìm sách.</p><a class="linkbtn" href="https://myhuongphan812.github.io/giao-an-antigravity/sach-3d.html" target="_blank" rel="noopener">Mở sách 3D</a></article>
+<article class="item" data-search="kpi theo doi tien do"><h3>KPI</h3><p>Trang theo dõi tiến độ công việc.</p><a class="linkbtn" href="https://myhuongphan812.github.io/giao-an-antigravity/kpi.html" target="_blank" rel="noopener">Mở KPI</a></article>
+<article class="item" data-search="hu tien ba hu tien tiet kiem"><h3>Hũ tiền</h3><p>Trang ba hũ tiền của chị.</p><a class="linkbtn alt" href="https://myhuongphan812.github.io/giao-an-antigravity/hu-tien.html" target="_blank" rel="noopener">Mở hũ tiền</a></article>
+<article class="item" data-search="copy board sao chep van ban dai"><h3>Bảng copy</h3><p>Chỗ để chữ dài, chị bấm sao chép một lần.</p><a class="linkbtn blue" href="https://myhuongphan812.github.io/copy/" target="_blank" rel="noopener">Mở bảng copy</a></article>
+<article class="item" data-search="tech auto repair website sua xe"><h3>Tech Auto Repair</h3><p>Website tiệm sửa xe đã làm.</p><a class="linkbtn" href="https://myhuongphan812.github.io/tech-auto-repair/" target="_blank" rel="noopener">Mở Tech Auto</a></article>
+<article class="item" data-search="alex cleaners website giat ui"><h3>Alex Cleaners</h3><p>Website tiệm giặt ủi. Bản gốc còn giữ, chưa xóa.</p><a class="linkbtn" href="https://myhuongphan812.github.io/alex-cleaners/" target="_blank" rel="noopener">Mở Alex Cleaners</a></article>
+</div>
+<div class="note"><b>Nguyên tắc an toàn:</b> tài khoản của chị là riêng tư, không đưa ai vào. Muốn người khác tự sửa thì gửi bản copy file để họ đăng bằng tài khoản của họ.</div>
+</section>
+
+<section class="card" id="anh" data-search="anh cua toi hinh goc chinh anh dep thiep cover avatar">
+<h2>🖼 3. Ảnh của tôi</h2>
+<p class="desc">Mục giữ ảnh và việc chỉnh ảnh. Tick khi đã kiểm tra xong.</p>
+<ul class="check">
+<li data-search="anh goc mat that tham chieu"><label><input type="checkbox" data-check="anh-goc"> Ảnh gốc mặt thật để làm tham chiếu, chọn đúng người trước khi làm.</label></li>
+<li data-search="chinh anh dep da that tu nhien"><label><input type="checkbox" data-check="anh-dep"> Chỉnh ảnh đẹp, giữ da thật, mặt hiền và tự nhiên.</label></li>
+<li data-search="thiep cover bai hat sach"><label><input type="checkbox" data-check="anh-thiep"> Thiệp, cover bài hát và cover sách.</label></li>
+<li data-search="kiem tra anh truoc khi dang dung nguoi"><label><input type="checkbox" data-check="anh-kiem"> Trước khi đăng: kiểm tra đúng người, đúng số lượng, đúng thứ tự.</label></li>
+</ul>
+<div class="note">Ảnh thật của chị chỉ đăng khi chị duyệt. Không đăng ảnh Joseph lên Facebook.</div>
+</section>
+
+<section class="card" id="hoc-thi" data-search="hoc thi life texas tu vung cau hoi owner insured beneficiary mec">
+<h2>📝 4. Học thi Life Texas</h2>
+<p class="desc">Học nhẹ, chắc từng phần. Yếu phần IV trước, rồi phần III.</p>
+<ul class="check">
+<li data-search="tu vung moi ngay muoi tu"><label><input type="checkbox" data-check="thi-tu-vung"> Từ vựng mỗi ngày: 10 từ, nghĩa tiếng Việt và câu ví dụ.</label></li>
+<li data-search="cau hoi tinh huong q10 simple ira"><label><input type="checkbox" data-check="thi-cau-hoi"> Câu hỏi tình huống mới, học tới đâu chắc tới đó.</label></li>
+<li data-search="owner insured beneficiary vai tro"><label><input type="checkbox" data-check="thi-vai-tro"> Nhớ vai trò: owner là chủ hợp đồng, insured là người được bảo hiểm, beneficiary là người thụ hưởng.</label></li>
+<li data-search="mec seven pay tax retirement"><label><input type="checkbox" data-check="thi-mec"> Ôn thuế và hưu trí: MEC, seven-pay test, LIFO, phạt 10% trước 59 tuổi rưỡi.</label></li>
+</ul>
+</section>
+
+<section class="card" id="facebook-youtube" data-search="facebook youtube reel tap sach the dep cham net dep thiep xinh">
+<h2>🎬 5. Facebook + YouTube</h2>
+<p class="desc">Đăng đều, kiểm tra trước khi đăng, một bản sạch cho mỗi trang.</p>
+<ul class="check">
+<li data-search="reel moi ngay ba reel"><label><input type="checkbox" data-check="fb-reel"> Reel mỗi ngày: sáng, trưa, tối — chữ rõ, nhạc nhẹ, hình hợp nội dung.</label></li>
+<li data-search="tap sach thu nam chu nhat bia sach"><label><input type="checkbox" data-check="fb-sach"> Tập sách thứ Năm và Chủ Nhật, chỉ hình bìa sách, không dùng hình chị.</label></li>
+<li data-search="thiep xinh beautiful cards"><label><input type="checkbox" data-check="fb-thiep"> Thiệp Xinh và Beautiful Cards đăng đều mỗi ngày.</label></li>
+<li data-search="cham vao khoang troi rieng duyet truoc"><label><input type="checkbox" data-check="fb-cham"> Chạm Vào Khoảng Trời Riêng: đưa chị duyệt trước rồi mới đăng.</label></li>
+<li data-search="kiem tra trung lap truoc khi dang"><label><input type="checkbox" data-check="fb-kiem"> Kiểm tra không trùng lặp, không bản cũ còn sót trên trang.</label></li>
+</ul>
+</section>
+
+<section class="card" id="tien-suc-khoe" data-search="tien bac suc khoe ba hu bao hiem harbor cham cuu co vai gay">
+<h2>💛 6. Tiền bạc + sức khỏe</h2>
+<p class="desc">Tiền rõ ràng, sức khỏe đi trước. Một việc chính mỗi ngày là đủ.</p>
+<div class="grid" style="margin-bottom:14px">
+<article class="item" data-search="hu tien ba hu an toan tu do"><h3>Ba hũ tiền</h3><p>Xem lại hũ an toàn, hũ tự do và hũ chi tiêu.</p><a class="linkbtn alt" href="https://myhuongphan812.github.io/giao-an-antigravity/hu-tien.html" target="_blank" rel="noopener">Mở hũ tiền</a></article>
+</div>
+<ul class="check">
+<li data-search="bao hiem suc khoe harbor gold kich hoat"><label><input type="checkbox" data-check="sk-bao-hiem"> Bảo hiểm sức khỏe: kiểm tra kích hoạt và bác sĩ trong mạng lưới trước khi gọi.</label></li>
+<li data-search="cham cuu co vai gay nghi ngoi"><label><input type="checkbox" data-check="sk-cham-cuu"> Cổ vai gáy: châm cứu, giãn cơ nhẹ, nghỉ không áy náy.</label></li>
+<li data-search="di bo dong ho strava vrace"><label><input type="checkbox" data-check="sk-di-bo"> Đi bộ với đồng hồ, mở Strava để vào vRace.</label></li>
+<li data-search="chi tieu thang hoa don den han"><label><input type="checkbox" data-check="tien-hoa-don"> Xem hóa đơn đến hạn, không trả khoản nào khi chưa rõ.</label></li>
+</ul>
+</section>
+
+<div class="empty" id="empty">Không thấy mục nào khớp. Chị thử gõ ngắn hơn, ví dụ: <b>sach</b> hoặc <b>website</b>.</div>
+</main>
+
+<footer><p>Mục Lục Dự Án — Myhuong Phan • 28/12/2026<br>Tự do — Tử tế. Làm từng bước nhỏ, chắc và đẹp.</p></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.documentElement;
+var sizes=[16,18,20,23];
+var sizeIndex=1;
+try{var saved=parseInt(localStorage.getItem("mucLucFont")||"1",10);if(saved>=0&&saved<sizes.length){sizeIndex=saved;}}catch(e){}
+function applyFont(){
+root.style.setProperty("--fs",sizes[sizeIndex]+"px");
+document.querySelectorAll("[data-font]").forEach(function(b){b.classList.toggle("active",parseInt(b.getAttribute("data-font"),10)===sizeIndex);});
+try{localStorage.setItem("mucLucFont",String(sizeIndex));}catch(e){}
+}
+document.querySelectorAll("[data-font]").forEach(function(b){b.addEventListener("click",function(){sizeIndex=parseInt(b.getAttribute("data-font"),10);applyFont();});});
+applyFont();
+function normalize(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+var q=document.getElementById("q"),count=document.getElementById("count"),empty=document.getElementById("empty");
+var sections=Array.prototype.slice.call(document.querySelectorAll("section.card"));
+function search(){
+var needle=normalize(q.value.trim()),shown=0;
+sections.forEach(function(sec){
+var items=Array.prototype.slice.call(sec.querySelectorAll(".item,.check li"));
+var any=false;
+items.forEach(function(it){
+var text=normalize((it.getAttribute("data-search")||"")+" "+it.textContent);
+var ok=!needle||text.indexOf(needle)!==-1;
+it.style.display=ok?"":"none";
+if(ok){any=true;}
+});
+var secText=normalize((sec.getAttribute("data-search")||"")+" "+sec.textContent);
+var secOk=!needle||any||secText.indexOf(needle)!==-1;
+if(secOk&&needle&&!any){items.forEach(function(it){it.style.display="";});}
+sec.style.display=secOk?"":"none";
+if(secOk){shown++;}
+});
+empty.style.display=shown?"none":"block";
+count.textContent=needle?("Tìm thấy "+shown+" / 6 mục cho: "+q.value.trim()):"Đang hiện đủ 6 mục dự án.";
+}
+q.addEventListener("input",search);search();
+document.querySelectorAll("[data-check]").forEach(function(box){
+var key="mucLucCheck:"+box.getAttribute("data-check");
+try{box.checked=localStorage.getItem(key)==="1";}catch(e){}
+box.addEventListener("change",function(){try{localStorage.setItem(key,box.checked?"1":"0");}catch(e){}});
+});
+document.getElementById("fullscreenBtn").addEventListener("click",function(){
+if(document.fullscreenElement){document.exitFullscreen();}
+else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+});
+document.getElementById("printBtn").addEventListener("click",function(){window.print();});
+var status=document.getElementById("readStatus"),rate=document.getElementById("rate");
+document.getElementById("readBtn").addEventListener("click",function(){
+if(!("speechSynthesis" in window)){status.textContent="Máy này chưa có giọng đọc.";return;}
+window.speechSynthesis.cancel();
+var text=document.getElementById("main").innerText.replace(/\s+/g," ").trim();
+var utter=new SpeechSynthesisUtterance(text);
+utter.lang="vi-VN";utter.rate=parseFloat(rate.value)||1;
+var voices=window.speechSynthesis.getVoices();
+var vi=voices.filter(function(v){return (v.lang||"").toLowerCase().indexOf("vi")===0;})[0];
+if(vi){utter.voice=vi;}
+utter.onstart=function(){status.textContent="🔊 Đang đọc…";};
+utter.onend=function(){status.textContent="Đọc xong.";};
+utter.onerror=function(){status.textContent="Giọng đọc bị dừng, chị bấm Nghe từ đầu lại nha.";};
+window.speechSynthesis.speak(utter);
+});
+document.getElementById("pauseBtn").addEventListener("click",function(){
+if(!("speechSynthesis" in window)){return;}
+if(window.speechSynthesis.paused){window.speechSynthesis.resume();status.textContent="🔊 Đang đọc…";}
+else if(window.speechSynthesis.speaking){window.speechSynthesis.pause();status.textContent="⏸ Đang tạm dừng.";}
+});
+document.getElementById("stopBtn").addEventListener("click",function(){
+if("speechSynthesis" in window){window.speechSynthesis.cancel();}
+status.textContent="Đã dừng đọc.";
+});
+})();
+</script>
+</body>
+</html>
