@@ -217,6 +217,20 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
  .proCenter .pills{gap:6px}
  .proCenter .pill{font-size:.8em;padding:6px 10px}
 }
+
+/* ===== TIỆN ÍCH HỌC 28-12-2026 (ý tưởng mẫu, phong cách riêng Myhuong Phan) ===== */
+.studyBar{background:var(--card);border:2px solid var(--teal);border-radius:22px;padding:14px;margin:0 0 18px;box-shadow:var(--shadow)}
+.studyBar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.studyBar input[type=search]{flex:1 1 220px;font:inherit;padding:12px 16px;border:2px solid var(--line);border-radius:999px;background:var(--soft);color:var(--ink)}
+.studyBar select{font:inherit;padding:11px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.studyBar button{font-weight:800}
+#searchResults{display:none;margin-top:12px}
+#searchResults button{display:block;width:100%;text-align:left;border-radius:14px;margin:6px 0;background:var(--soft2)}
+#readingBadge{display:none;background:#065f46;color:#fff;font-weight:900;border-radius:999px;padding:8px 16px}
+#readingBadge.on{display:inline-block}
+mark.blank{background:#fde68a;color:#713f12;border-radius:6px;padding:1px 6px;font-weight:800}
+@media(max-width:600px){.studyBar .row button{flex:1 1 30%}.studyBar input[type=search]{flex-basis:100%}}
+@media print{.studyBar{display:none!important}}
 </style></head><body>
 <header>
  <div class="brand"><div class="logo">MP</div><div><b>Giáo Án Antigravity Từ Bước Nhỏ</b><small>Myhuong Phan • Học nhẹ nhàng, làm được thật</small></div></div>
@@ -227,6 +241,24 @@ body.dark .bCard.old{background:#3a1f2b}body.dark .bCard.new{background:#12332b}
  </div>
 </header>
 <main>
+<section class="studyBar" aria-label="Tiện ích học nhanh">
+ <div class="row">
+  <input type="search" id="lessonSearch" placeholder="🔍 Tìm nhanh bài học… ví dụ: biết ơn, hạnh phúc, câu lệnh" aria-label="Tìm nhanh bài học">
+  <button onclick="searchLessons()">Tìm</button>
+  <button onclick="font(2)" title="Chữ thật lớn">A++</button>
+  <button onclick="toggleFullscreen()">⛶ Toàn màn hình</button>
+  <button onclick="window.print()">🖨️ In / PDF</button>
+ </div>
+ <div class="row" style="margin-top:10px">
+  <button onclick="readFromStart()">▶ Nghe từ đầu trang</button>
+  <button onclick="pauseRead()">⏸ Tạm dừng / Tiếp</button>
+  <button onclick="stopSpeak();setReading(false)">⏹ Dừng</button>
+  <label style="font-weight:800">Tốc độ <select id="readSpeed"><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select></label>
+  <span id="readingBadge">🔊 Đang đọc…</span>
+ </div>
+ <div id="searchResults"></div>
+</section>
+
 
  <section class="center" id="trungTam" aria-label="Siêu trung tâm bài giảng">
   <div class="centerTop"><div class="centerTitle">💎 SIÊU TRUNG TÂM BÀI GIẢNG — Myhuong Phan</div>
@@ -776,4 +808,191 @@ function resetPro(){try{localStorage.removeItem('mp_giaoan_cur');localStorage.re
 try{const sp=localStorage.getItem('mp_giaoan_speed'),vo=localStorage.getItem('mp_giaoan_voice');
  if(sp)document.getElementById('proSpeed').value=sp;if(vo)document.getElementById('proVoice').value=vo;}catch(e){}
 setInterval(updatePro,900);updatePro();runAutoChecks();
-</script></body></html>
+</script><style>
+#td17{--navy:#0a1128;--navy2:#101a3a;--gold:#d4af37;--gold2:#f3d27a;--ink:#f5efe0;--mut:#c8bfa5;
+background:radial-gradient(1200px 600px at 80% -10%,#1d2c5e 0%,var(--navy) 55%);color:var(--ink);
+font-family:Georgia,'Times New Roman',serif;border-radius:22px;padding:26px 22px 18px;margin:28px auto;max-width:1180px;
+box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid #2a3a6e}
+#td17 .kicker{letter-spacing:.28em;font-size:12px;color:var(--gold2);text-transform:uppercase;text-align:center}
+#td17 h2.tdTitle{text-align:center;font-size:clamp(24px,4vw,40px);margin:8px 0 4px;color:#fff;line-height:1.2}
+#td17 .tdRule{width:120px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:10px auto 18px}
+#td17 .tdGrid{display:flex;gap:20px;align-items:flex-start}
+#td17 .tdLeft{flex:0 0 47%}
+#td17 .tdRight{flex:1;min-width:0}
+#td17 .tdFrame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;
+border:1px solid #3a4a82;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#td17 .tdFrame img,#td17 .tdFrame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#td17 .tdTypo{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:8%}
+#td17 .tdTypo .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(14px) brightness(.45);transform:scale(1.15)}
+#td17 .tdTypo p{position:relative;font-size:clamp(20px,3.2vw,34px);font-style:italic;color:#fff;line-height:1.35;
+text-shadow:0 2px 14px rgba(0,0,0,.8);margin:0}
+#td17 .tdTypo p b{color:var(--gold2)}
+#td17 .tdLayers{display:flex;gap:8px;margin-top:10px}
+#td17 .tdLayers button,#td17 .tdNav button,#td17 .tdNarr button{background:#16224d;color:var(--ink);
+border:1px solid #3a4a82;border-radius:999px;padding:8px 16px;font-size:15px;cursor:pointer;font-family:inherit}
+#td17 .tdLayers button.on{background:linear-gradient(90deg,#b8912a,var(--gold));color:#141003;font-weight:700;border-color:var(--gold)}
+#td17 .tdQuote{font-size:clamp(19px,2.6vw,26px);font-style:italic;color:var(--gold2);line-height:1.4;margin:2px 0 14px}
+#td17 .tdBox{background:rgba(255,255,255,.05);border:1px solid #2c3c72;border-left:3px solid var(--gold);
+border-radius:12px;padding:11px 15px;margin-bottom:10px;font-size:17px;line-height:1.5}
+#td17 .tdNarr{display:flex;align-items:center;gap:10px;background:rgba(212,175,55,.1);
+border:1px solid #574a1e;border-radius:12px;padding:9px 13px;margin:12px 0;font-size:15px}
+#td17 .tdCards{display:flex;gap:10px}
+#td17 .tdCard{flex:1;perspective:700px;height:104px;cursor:pointer}
+#td17 .tdCardIn{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+#td17 .tdCard.flip .tdCardIn{transform:rotateY(180deg)}
+#td17 .tdFace{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;
+font-size:15px;line-height:1.35}
+#td17 .tdFront{background:#1a2750;border:1px solid #3a4a82;color:var(--mut)}
+#td17 .tdBack{background:linear-gradient(160deg,#8a6d1f,#d4af37);color:#171204;font-weight:700;transform:rotateY(180deg)}
+#td17 .tdFoot{display:flex;align-items:center;gap:12px;margin-top:18px}
+#td17 .tdDots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:0 0 auto;max-width:34%}
+#td17 .tdDots i{width:8px;height:8px;border-radius:50%;background:#33437a;cursor:pointer;display:block}
+#td17 .tdDots i.on{background:var(--gold);transform:scale(1.35)}
+#td17 .tdTicker{flex:1;min-width:0;text-align:center;color:var(--mut);font-size:15px;font-style:italic;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#td17 .tdCount{text-align:center;color:var(--mut);font-size:13px;letter-spacing:.2em;margin-top:8px}
+@media(max-width:760px){#td17 .tdGrid{flex-direction:column}#td17 .tdLeft{flex:none;width:100%}
+#td17 .tdCards{flex-direction:column}#td17 .tdCard{height:72px}#td17 .tdDots{display:none}}
+</style>
+<section id="td17" aria-label="17 tư duy thịnh vượng">
+<div class="kicker">Bài giảng · Myhuong Phan</div>
+<h2 class="tdTitle" id="tdTitle"></h2><div class="tdRule"></div>
+<div class="tdGrid">
+ <div class="tdLeft">
+  <div class="tdFrame" id="tdFrame">
+   <video id="tdVid" muted playsinline preload="auto"></video>
+   <img id="tdImg" alt="" style="display:none">
+   <div class="tdTypo" id="tdTypo"><div class="bg" id="tdTypoBg"></div><p id="tdTypoTxt"></p></div>
+  </div>
+  <div class="tdLayers">
+   <button data-layer="video" class="on">▶ Video</button>
+   <button data-layer="img">Ảnh</button>
+   <button data-layer="typo">Typo</button>
+  </div>
+ </div>
+ <div class="tdRight">
+  <p class="tdQuote" id="tdQuote"></p>
+  <div id="tdBoxes"></div>
+  <div class="tdNarr"><button id="tdNarrBtn">🔊 Nghe giảng</button><span id="tdNarrState">Lời giảng tắt — bấm để nghe slide này</span></div>
+  <div class="tdCards" id="tdCards"></div>
+ </div>
+</div>
+<div class="tdFoot">
+ <span class="tdNav"><button id="tdPrev">← Trước</button></span>
+ <div class="tdDots" id="tdDots"></div>
+ <div class="tdTicker" id="tdTicker"></div>
+ <span class="tdNav"><button id="tdFlip">Lật thẻ</button> <button id="tdNext">Tiếp →</button></span>
+</div>
+<div class="tdCount" id="tdCount"></div>
+<audio id="tdAud" preload="none"></audio>
+</section>
+
+<script>
+(function(){
+const D=[{"n": 1, "title": "17 TƯ DUY THỊNH VƯỢNG", "quote": "Thịnh vượng bắt đầu từ cách mình nghĩ, rồi lớn lên bằng hành động nhỏ mỗi ngày.", "boxes": ["17 tư duy gốc của người thịnh vượng", "Đào sâu một điều — thực hành ngay", "Mỗi slide: hình riêng, lời giảng riêng"], "cards": [["Nghe cho biết", "Học để chuyển hóa"], ["Chờ đủ điều kiện", "Bắt đầu từ hôm nay"], ["Biết nhiều", "Làm đều một việc"]], "subs": ["Chào bạn", "Hôm nay chúng ta học mười bảy tư duy thịnh vượng theo cách của một bài giảng thật: đi từng slide, mỗi slide có hình riêng khớp nội dung, có phía tương phản, ví dụ gần đời sống và một hành động nhỏ trong hai mươi bốn giờ", "Đây không phải bài học để nghe cho biết", "Đây là bản đồ để soi lại cách mình nghĩ, cách mình chọn và cách mình hành động", "Thịnh vượng bắt đầu từ bên trong: rõ mình là ai, mình trao giá trị gì, và mình chịu trách nhiệm đến đâu", "Hãy nghe chậm, ghi lại điều chạm vào mình nhất."], "img": "img/00.jpg", "vid": "vid/00.mp4", "aud": "aud/00.mp3"}, {"n": 2, "title": "CÂU CHUYỆN CẦN GIỜ 21 KM", "quote": "Không có huy chương thật — nhưng thắng chính mình là huy chương quý nhất.", "boxes": ["21 km Cần Giờ: chưa từng luyện chạy", "Áo xanh được tặng, quần tây dài, không số bib", "Lời hứa với Thầy giữ mình ở vạch xuất phát"], "cards": [["Chưa sẵn sàng", "Vẫn bước ra vạch xuất phát"], ["Muốn bỏ cuộc", "Giữ lời hứa với chính mình"], ["Không huy chương", "Huy chương tự trao"]], "subs": ["Trước khi vào mười bảy tư duy, hãy nhớ câu chuyện Cần Giờ hai mươi mốt ki lô mét", "Chị về Việt Nam vì công việc, không có kế hoạch chạy, chưa từng luyện chạy, không có đồ chạy chuyên dụng", "Buổi trưa đi ba tiệm mới mua được giày", "Đến nơi nhận số bib thì đã hết", "Sáng hôm sau năm giờ vẫn dậy chạy, mặc quần tây dài và áo xanh được gia đình Thầy tặng", "Nhiều người khuyên chọn năm hoặc mười ki lô mét", "Nhưng lời hứa với Thầy giữ chị ở vạch xuất phát hai mươi mốt ki lô mét", "Kilômét cuối đau nhất, đồng đội chờ cổ vũ", "Không có huy chương thật, nhưng sự bền bỉ là huy chương tự trao quý nhất", "Hình trong slide này là minh họa đúng trang phục trong tài liệu, không phải ảnh thật."], "img": "img/01.jpg", "vid": "vid/01.mp4", "aud": "aud/01.mp3"}, {"n": 3, "title": "BẢN ĐỒ BÀI HỌC", "quote": "Ba nhóm tư duy — một bản đồ đi từ bên trong ra kết quả.", "boxes": ["Nhóm 1: Làm chủ cuộc đời (1–5)", "Nhóm 2: Đón nhận & phát triển giá trị (6–11)", "Nhóm 3: Dài hạn, quản lý tiền & hành động (12–17)"], "cards": [["Học rời rạc", "Đi theo bản đồ"], ["Biết mà không làm", "Mỗi tư duy một hành động"], ["Đi chiều rộng", "Đào sâu từng slide"]], "subs": ["Bản đồ bài học có ba nhóm", "Nhóm một, tư duy một đến năm: làm chủ cuộc đời, chơi để thắng, quyết tâm, nghĩ lớn và tập trung cơ hội", "Nhóm hai, tư duy sáu đến mười một: ngưỡng mộ người thành công, gần người tích cực, tôn vinh giá trị, đứng cao hơn vấn đề, biết đón nhận và nhận theo kết quả", "Nhóm ba, tư duy mười hai đến mười bảy: nghĩ cả hai, chú trọng tổng tài sản, quản lý tiền, để tiền làm việc, hành động dù sợ và luôn học hỏi", "Mỗi slide tiếp theo chỉ đào sâu một tư duy."], "img": "img/02.jpg", "vid": "vid/02.mp4", "aud": "aud/02.mp3"}, {"n": 4, "title": "01. TÔI TẠO RA CUỘC ĐỜI TÔI", "quote": "Tôi tạo ra cuộc đời tôi.", "boxes": ["Đối lập: cuộc sống xảy đến với tôi", "Chủ động nhận trách nhiệm, chọn phản ứng", "24 giờ: ngừng than phiền, hỏi mình làm gì tốt hơn"], "cards": [["Than phiền", "Hỏi: mình làm gì được?"], ["Chờ người cứu", "Tự cầm tay lái"], ["Đổ lỗi hoàn cảnh", "Nhận trách nhiệm"]], "subs": ["Slide tư duy số 1: Tôi tạo ra cuộc đời tôi", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là cuộc sống xảy đến với tôi", "Chủ động nhận trách nhiệm và chọn phản ứng của mình", "Ví dụ gần đời sống: Khi công việc chậm lại, thay vì chờ người khác cứu, bạn gọi một khách cũ, học một kỹ năng nhỏ và sắp lại lịch", "Hoàn cảnh chưa đổi ngay, nhưng tay lái đã trở về tay bạn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Ngừng than phiền 24 giờ; hỏi: Mình có thể làm gì để tốt hơn?", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/03.jpg", "vid": "vid/03.mp4", "aud": "aud/03.mp3"}, {"n": 5, "title": "02. TÔI THAM GIA CUỘC CHƠI TIỀN BẠC ĐỂ GIÀNH CHIẾN THẮNG", "quote": "Tôi tham gia cuộc chơi tiền bạc để giành chiến thắng.", "boxes": ["Đối lập: chơi chỉ để không thua", "Mục tiêu rõ, đo tiến bộ mỗi tháng", "24 giờ: viết mục tiêu tài chính 12 tháng"], "cards": [["Chỉ đủ sống", "Mục tiêu tự do rõ ràng"], ["Sợ thua", "Chơi để thắng"], ["Mơ hồ", "Con số cụ thể"]], "subs": ["Slide tư duy số 2: Tôi tham gia cuộc chơi tiền bạc để giành chiến thắng", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chơi chỉ để không thua", "Đặt mục tiêu rõ, đo tiến bộ và dám bước tới tự do", "Ví dụ gần đời sống: Nếu chỉ mong đủ sống, mọi quyết định đều co lại", "Khi viết rõ số tiền an toàn cần có trong mười hai tháng, bạn bắt đầu nhìn thấy việc cần học, khoản cần giữ và cơ hội cần nắm", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Viết một mục tiêu tài chính cụ thể cho 12 tháng", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/04.jpg", "vid": "vid/04.mp4", "aud": "aud/04.mp3"}, {"n": 6, "title": "03. TÔI QUYẾT TÂM LÀM GIÀU", "quote": "Tôi quyết tâm làm giàu.", "boxes": ["Đối lập: chỉ mong muốn được giàu", "Quyết tâm là lịch hành động đều", "24 giờ: 30 phút học kỹ năng sinh giá trị"], "cards": [["Mong muốn", "Quyết tâm"], ["Cảm hứng nhất thời", "Lịch đều mỗi ngày"], ["Để mai tính", "30 phút hôm nay"]], "subs": ["Slide tư duy số 3: Tôi quyết tâm làm giàu", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chỉ mong muốn được giàu", "Quyết tâm là lịch hành động đều, không phải cảm hứng nhất thời", "Ví dụ gần đời sống: Muốn khỏe mà không tập thì cơ thể không đổi", "Muốn thịnh vượng mà không dành ba mươi phút học kỹ năng, quản lý tiền hay tạo giá trị thì mong muốn vẫn chỉ là mong muốn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Dành 30 phút hôm nay học kỹ năng sinh giá trị hoặc xây tài sản", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/05.jpg", "vid": "vid/05.mp4", "aud": "aud/05.mp3"}, {"n": 7, "title": "04. TÔI SUY NGHĨ LỚN", "quote": "Tôi suy nghĩ lớn.", "boxes": ["Đối lập: nghĩ nhỏ, tự giới hạn", "Tầm nhìn lớn thu hút nguồn lực", "24 giờ: làm sao giúp gấp mười lần?"], "cards": [["Nghĩ nhỏ", "Nghĩ lớn"], ["Một mình làm hết", "Hệ thống & cộng tác"], ["Giới hạn cũ", "Trần mới cho mình"]], "subs": ["Slide tư duy số 4: Tôi suy nghĩ lớn", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là nghĩ nhỏ, tự giới hạn mình", "Tầm nhìn lớn mở rộng giới hạn và thu hút nguồn lực", "Ví dụ gần đời sống: Một người chỉ nghĩ bán thêm một món sẽ làm một cách", "Người nghĩ giúp gấp mười lần sẽ học hệ thống, cộng tác và tạo nội dung", "Câu hỏi lớn làm thay đổi cách làm ngay từ hôm nay", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Hỏi: Làm sao giúp gấp mười lần số người hiện nay?", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/06.jpg", "vid": "vid/06.mp4", "aud": "aud/06.mp3"}, {"n": 8, "title": "05. TÔI TẬP TRUNG VÀO CƠ HỘI", "quote": "Tôi tập trung vào cơ hội.", "boxes": ["Đối lập: chỉ thấy khó khăn", "Nguồn lực đang có mặt quanh mình", "24 giờ: mỗi trở ngại viết 2 giải pháp"], "cards": [["Thấy khó khăn", "Thấy cơ hội"], ["Hết đường", "Tìm lối đi khác"], ["Thiếu trang bị", "Dùng nguồn lực sẵn có"]], "subs": ["Slide tư duy số 5: Tôi tập trung vào cơ hội", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chỉ tập trung vào khó khăn", "Khó khăn vẫn còn, nhưng nguồn lực và lối đi cũng đang có mặt", "Ví dụ gần đời sống: Thiếu trang bị không có nghĩa là hết đường", "Nhìn quanh, bạn có thể thấy người hỗ trợ, thời gian trống, kỹ năng cũ và một nhu cầu chưa ai phục vụ", "Cơ hội thường ẩn trong chính vấn đề", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Với mỗi trở ngại hôm nay, viết ít nhất hai giải pháp khả thi", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/07.jpg", "vid": "vid/07.mp4", "aud": "aud/07.mp3"}, {"n": 9, "title": "06. TÔI NGƯỠNG MỘ NGƯỜI THÀNH CÔNG VÀ GIÀU CÓ", "quote": "Tôi ngưỡng mộ người thành công và giàu có.", "boxes": ["Đối lập: bực tức, ganh tị", "Thành công của người khác là bài học", "24 giờ: chúc mừng chân thành một người"], "cards": [["Ganh tị", "Ngưỡng mộ"], ["Tại sao không phải mình?", "Họ làm đều điều gì?"], ["So sánh để đau", "Học để tiến lên"]], "subs": ["Slide tư duy số 6: Tôi ngưỡng mộ người thành công và giàu có", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là bực tức, ganh tị với người thành công", "Ngưỡng mộ biến thành công của người khác thành bài học cho mình", "Ví dụ gần đời sống: Khi thấy người khác đi xa, lòng ganh tị hỏi tại sao không phải mình", "Lòng ngưỡng mộ hỏi họ đã làm điều gì đều đặn", "Chỉ câu hỏi thứ hai mới đưa bạn tiến lên", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Chúc mừng chân thành một người thành công hơn bạn", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/08.jpg", "vid": "vid/08.mp4", "aud": "aud/08.mp3"}, {"n": 10, "title": "07. TÔI KẾT GIAO VỚI NGƯỜI THÀNH CÔNG, TÍCH CỰC", "quote": "Tôi kết giao với người thành công, tích cực.", "boxes": ["Đối lập: môi trường kéo mình xuống", "Môi trường lập trình thói quen mỗi ngày", "24 giờ: nghe/đọc một hình mẫu tích cực"], "cards": [["Môi trường cũ", "Vòng tròn tích cực"], ["Nghe điều tiêu cực", "Nạp năng lượng đúng"], ["Một mình loay hoay", "Đồng đội nâng nhau"]], "subs": ["Slide tư duy số 7: Tôi kết giao với người thành công, tích cực", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là ở gần môi trường kéo mình xuống", "Môi trường mỗi ngày âm thầm lập trình thói quen và niềm tin", "Ví dụ gần đời sống: Một cuộc trò chuyện đúng người có thể mở ra cách nghĩ mới", "Hãy chủ động ở gần người tử tế, có kỷ luật và dám hành động; năng lượng của họ nhắc bạn giữ lời hứa với mình", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Nói chuyện, đọc hoặc nghe một hình mẫu tích cực hôm nay", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/09.jpg", "vid": "vid/09.mp4", "aud": "aud/09.mp3"}, {"n": 11, "title": "08. TÔI SẴN SÀNG TÔN VINH BẢN THÂN VÀ GIÁ TRỊ CỦA MÌNH", "quote": "Tôi tôn vinh bản thân và giá trị của mình.", "boxes": ["Đối lập: ngại giới thiệu, tự hạ giá trị", "Nói rõ mình giúp được gì, cho ai", "24 giờ: viết 3 điểm mạnh của mình"], "cards": [["Ngại nói về mình", "Giới thiệu chân thật"], ["Tự hạ giá trị", "Tôn vinh giá trị thật"], ["Người cần không thấy", "Đúng người tìm thấy mình"]], "subs": ["Slide tư duy số 8: Tôi sẵn sàng tôn vinh bản thân và giá trị của mình", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là ngại giới thiệu, tự hạ thấp giá trị", "Chia sẻ giá trị thật là giúp đúng người tìm thấy bạn", "Ví dụ gần đời sống: Tôn vinh bản thân không phải khoe khoang", "Đó là nói rõ, chân thật: tôi giúp được điều gì, cho ai, bằng trải nghiệm nào", "Khi bạn rõ giá trị, người cần bạn mới tìm thấy bạn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Viết ba điểm mạnh hoặc giá trị tốt nhất bạn trao cho người khác", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/10.jpg", "vid": "vid/10.mp4", "aud": "aud/10.mp3"}, {"n": 12, "title": "09. TÔI ĐỨNG CAO HƠN MỌI VẤN ĐỀ CỦA MÌNH", "quote": "Tôi đứng cao hơn mọi vấn đề của mình.", "boxes": ["Đối lập: vấn đề lớn hơn mình", "Trưởng thành một mức, vấn đề nhỏ lại", "24 giờ: mình cần lớn lên mức nào?"], "cards": [["Vấn đề mức 5", "Mình lớn lên mức 8"], ["Hoảng loạn", "Bình tĩnh xử lý"], ["Bị điều khiển", "Làm chủ tình huống"]], "subs": ["Slide tư duy số 9: Tôi đứng cao hơn mọi vấn đề của mình", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là vấn đề lớn hơn mình", "Trưởng thành lên một mức, vấn đề cũ sẽ nhỏ lại", "Ví dụ gần đời sống: Một khoản chi bất ngờ có thể làm người chưa có quỹ dự phòng hoảng loạn", "Khi bạn xây kỹ năng, quỹ an toàn và cách quản lý, cùng một vấn đề không còn điều khiển được bạn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Nếu vấn đề ở mức 5, hỏi mình cần lớn lên mức nào để vượt qua?", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/11.jpg", "vid": "vid/11.mp4", "aud": "aud/11.mp3"}, {"n": 13, "title": "10. TÔI BIẾT ĐÓN NHẬN", "quote": "Tôi biết đón nhận.", "boxes": ["Đối lập: ngại nhận khen và giúp đỡ", "Đón nhận bằng biết ơn trọn vẹn", "24 giờ: mỉm cười nói cảm ơn rất nhiều"], "cards": [["Chối lời khen", "Nhận bằng biết ơn"], ["Ngại được giúp", "Mở lòng đón nhận"], ["Điều tốt trôi qua", "Điều tốt ở lại lớn lên"]], "subs": ["Slide tư duy số 10: Tôi biết đón nhận", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là ngại nhận lời khen và sự giúp đỡ", "Đón nhận bằng biết ơn mở rộng khả năng nhận cơ hội", "Ví dụ gần đời sống: Nhiều người nhận lời khen rồi vội nói mình chưa giỏi đâu", "Hãy tập dừng lại, mỉm cười và cảm ơn trọn vẹn", "Biết đón nhận là cho phép điều tốt ở lại và lớn lên", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Khi được khen hoặc giúp, mỉm cười nói: Cảm ơn bạn rất nhiều! Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/12.jpg", "vid": "vid/12.mp4", "aud": "aud/12.mp3"}, {"n": 14, "title": "11. TÔI CHỌN ĐƯỢC TRẢ CÔNG THEO KẾT QUẢ", "quote": "Tôi chọn được trả công theo kết quả.", "boxes": ["Đối lập: chỉ trả công theo thời gian", "Giá trị tạo ra quan trọng hơn số giờ", "24 giờ: nâng chất lượng một kết quả"], "cards": [["Đếm giờ", "Đo kết quả"], ["Làm cho xong", "Tạo giá trị thật"], ["Thu nhập cố định", "Giá trị tăng, thu nhập tăng"]], "subs": ["Slide tư duy số 11: Tôi chọn được trả công theo kết quả", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chỉ được trả công theo thời gian", "Kết quả và giá trị tạo ra quan trọng hơn số giờ bỏ ra", "Ví dụ gần đời sống: Hai người cùng làm một giờ, người tạo kết quả rõ ràng, giải quyết đúng nhu cầu sẽ có giá trị khác", "Hãy đo việc bằng kết quả, rồi cải tiến cách làm để giá trị tăng lên", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Nâng chất lượng một kết quả công việc cụ thể hôm nay", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/13.jpg", "vid": "vid/13.mp4", "aud": "aud/13.mp3"}, {"n": 15, "title": "12. TÔI LUÔN SUY NGHĨ CẢ HAI", "quote": "Tôi luôn suy nghĩ cả hai.", "boxes": ["Đối lập: phải chọn một trong hai", "Thay 'hoặc' bằng 'làm sao có cả hai'", "24 giờ: sức khỏe, gia đình, thu nhập cùng tiến"], "cards": [["Tiền hoặc sức khỏe", "Cả hai cùng được bảo vệ"], ["Chọn một bỏ một", "Phương án thứ ba"], ["Câu hỏi đóng", "Câu hỏi mở đường"]], "subs": ["Slide tư duy số 12: Tôi luôn suy nghĩ cả hai", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là phải chọn một trong hai", "Thay câu hỏi hoặc bằng câu hỏi làm sao có cả hai", "Ví dụ gần đời sống: Bạn không nhất thiết chọn tiền hoặc sức khỏe, gia đình hoặc công việc", "Hãy hỏi làm sao sắp xếp để cả hai cùng được bảo vệ", "Câu hỏi đúng mở ra phương án thứ ba", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Tìm phương án để giữ sức khỏe, gia đình và thu nhập cùng tiến", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/14.jpg", "vid": "vid/14.mp4", "aud": "aud/14.mp3"}, {"n": 16, "title": "13. TÔI CHÚ TRỌNG VÀO TỔNG TÀI SẢN", "quote": "Tôi chú trọng vào tổng tài sản.", "boxes": ["Đối lập: chỉ chú trọng thu nhập", "Tài sản ròng = tài sản trừ nợ", "24 giờ: rà soát thu, chi, tiết kiệm, đầu tư"], "cards": [["Nhìn thu nhập", "Nhìn tài sản ròng"], ["Nợ ẩn giấu", "Con số thật rõ ràng"], ["Kiếm rồi tiêu", "Xây nền tự do"]], "subs": ["Slide tư duy số 13: Tôi chú trọng vào tổng tài sản", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chỉ chú trọng thu nhập", "Tài sản ròng cho thấy bức tranh thật sau mọi khoản nợ", "Ví dụ gần đời sống: Thu nhập cao nhưng nợ cũng cao thì chưa chắc đã vững", "Hãy nhìn tổng tài sản trừ tổng nợ", "Con số thật, dù nhỏ, là điểm bắt đầu để xây tự do", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Rà soát thu nhập, chi tiêu, tiết kiệm và đầu tư trong tháng", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/15.jpg", "vid": "vid/15.mp4", "aud": "aud/15.mp3"}, {"n": 17, "title": "14. TÔI QUẢN LÝ TIỀN CỦA MÌNH RẤT GIỎI", "quote": "Tôi quản lý tiền của mình rất giỏi.", "boxes": ["Đối lập: không quản lý tiền đang có", "Chia tiền ngay khi nhận vào các hũ", "24 giờ: chia thu nhập rõ ràng hôm nay"], "cards": [["Chờ có nhiều mới quản", "Quản từ số nhỏ"], ["Tiêu trước, để dành sau", "Để dành trước, tiêu sau"], ["Tiền trôi đi", "Mỗi đồng có nhiệm vụ"]], "subs": ["Slide tư duy số 14: Tôi quản lý tiền của mình rất giỏi", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là không quản lý số tiền đang có", "Chia tiền ngay khi nhận: tiết kiệm, đầu tư trước, chi tiêu sau", "Ví dụ gần đời sống: Đừng chờ có nhiều tiền mới quản lý", "Số tiền nhỏ được chia rõ vào hũ an toàn, tương lai và niềm vui sẽ dạy bạn kỷ luật", "Quản lý tốt hôm nay mở đường cho số tiền lớn hơn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Chia thu nhập vào các hũ rõ ràng ngay hôm nay", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/16.jpg", "vid": "vid/16.mp4", "aud": "aud/16.mp3"}, {"n": 18, "title": "15. TÔI BẮT TIỀN LÀM VIỆC CHĂM CHỈ CHO MÌNH", "quote": "Tôi bắt tiền làm việc chăm chỉ cho mình.", "boxes": ["Đối lập: chỉ làm việc chăm chỉ vì tiền", "Học trước, hiểu rủi ro, bắt đầu nhỏ", "24 giờ: học một điều về tài sản sinh thu nhập"], "cards": [["Tiền nằm yên", "Tiền tạo giá trị"], ["Đánh cược", "Hiểu biết & giới hạn"], ["Chỉ bán thời gian", "Thời gian làm việc cho mình"]], "subs": ["Slide tư duy số 15: Tôi bắt tiền làm việc chăm chỉ cho mình", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chỉ làm việc chăm chỉ vì tiền", "Sắp xếp tiền tạo thêm giá trị theo thời gian, có hiểu biết và giới hạn", "Ví dụ gần đời sống: Tiền nằm yên có thể mất sức mua", "Nhưng đầu tư không phải đánh cược", "Hãy học trước, hiểu rủi ro, bắt đầu nhỏ và để thời gian cùng kỷ luật làm việc cho bạn", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Học một điều mới về tài sản sinh thu nhập; không vội xuống tiền", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/17.jpg", "vid": "vid/17.mp4", "aud": "aud/17.mp3"}, {"n": 19, "title": "16. TÔI HÀNH ĐỘNG BẤT CHẤP NỖI SỢ HÃI", "quote": "Tôi hành động bất chấp nỗi sợ hãi.", "boxes": ["Đối lập: chờ hết sợ mới làm", "Sợ vẫn bước — bước nhỏ đầu tiên", "24 giờ: làm một việc đã trì hoãn vì sợ"], "cards": [["Chờ hết sợ", "Bước khi còn sợ"], ["Trì hoãn", "Một việc nhỏ hôm nay"], ["Sợ sai", "Sai để học nhanh"]], "subs": ["Slide tư duy số 16: Tôi hành động bất chấp nỗi sợ hãi", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là chờ hết sợ mới bắt đầu", "Can đảm là bước một bước nhỏ cùng nỗi sợ", "Ví dụ gần đời sống: Nỗi sợ thường nói đợi sẵn sàng hơn", "Nhưng sự sẵn sàng đến sau hành động", "Gửi một tin nhắn, học một bài, hỏi một câu", "Bước nhỏ hôm nay làm nỗi sợ nhỏ lại", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Làm một việc nhỏ bạn đã trì hoãn vì ngại hoặc sợ sai", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/18.jpg", "vid": "vid/18.mp4", "aud": "aud/18.mp3"}, {"n": 20, "title": "17. TÔI LUÔN HỌC HỎI VÀ PHÁT TRIỂN", "quote": "Tôi luôn học hỏi và phát triển.", "boxes": ["Đối lập: nghĩ mình đã biết hết", "15 phút học đúng, áp dụng ngay", "24 giờ: ghi một bài học mới tối nay"], "cards": [["Đã biết hết", "Luôn học hỏi"], ["Cách làm cũ", "Cánh cửa mới"], ["Ngừng phát triển", "Tự do mỗi ngày"]], "subs": ["Slide tư duy số 17: Tôi luôn học hỏi và phát triển", "Hình bên phải minh họa đúng ý này để bạn nhớ bằng mắt", "Phía đối lập là nghĩ rằng mình đã biết hết", "Học mỗi ngày giữ tư duy trẻ, linh hoạt và tự do", "Ví dụ gần đời sống: Người ngừng học sẽ bị cách làm cũ giữ lại", "Chỉ mười lăm phút học đúng điều và áp dụng ngay cũng đủ mở một cánh cửa", "Phát triển là thói quen của người tự do", "Câu hỏi soi gương: trong tuần này, mình đang sống gần phía nào hơn?", "Đừng phán xét mình", "Chỉ cần nhìn thật rõ", "Bài thực hành hai mươi bốn giờ là: Ghi một bài học mới tối nay trước khi ngủ", "Làm xong, ghi lại kết quả một dòng", "Một bước nhỏ hoàn thành sẽ dạy bộ não rằng mình làm được."], "img": "img/19.jpg", "vid": "vid/19.mp4", "aud": "aud/19.mp3"}, {"n": 21, "title": "THỰC HÀNH 24 GIỜ", "quote": "Chọn một tư duy. Làm một việc nhỏ. Ghi lại kết quả.", "boxes": ["Một tư duy chạm mình nhất", "Một việc xong trong 24 giờ", "Báo lại kết quả cho nhóm"], "cards": [["17 việc cùng lúc", "Một việc thật sâu"], ["Ý định mơ hồ", "Hẹn giờ cụ thể"], ["Làm xong quên", "Ghi lại để lặp lại"]], "subs": ["Bây giờ đừng chọn mười bảy việc cùng lúc", "Hãy chọn đúng một tư duy chạm vào bạn nhất và một việc nhỏ hoàn thành trong hai mươi bốn giờ", "Viết rõ việc đó là gì, làm lúc nào, dấu hiệu nào cho biết đã xong", "Sau khi làm, ghi ba dòng: mình đã làm gì, kết quả ra sao, ngày mai lặp lại điều gì", "Nếu có nhóm học, hãy báo lại kết quả như một lời hứa nhỏ với chính mình", "Đây là cách đào sâu: một hành động thật tạo niềm tin thật, niềm tin thật mở ra hành động tiếp theo."], "img": "img/20.jpg", "vid": "vid/20.mp4", "aud": "aud/20.mp3"}, {"n": 22, "title": "HUY CHƯƠNG TỰ TRAO", "quote": "Tôi giữ lời hứa với chính mình!", "boxes": ["30 ngày tới: tự trao huy chương vì điều gì?", "Tư duy nhỏ mỗi ngày", "Kết quả lớn dài hạn"], "cards": [["Chờ người trao thưởng", "Tự trao huy chương"], ["Hứa rồi quên", "Giữ lời hứa nhỏ"], ["Kết thúc bài học", "Bắt đầu hành trình"]], "subs": ["Chúng ta khép lại bằng câu hỏi của câu chuyện Cần Giờ: trong ba mươi ngày tới, nếu không ai trao huy chương, bạn sẽ tự trao huy chương cho mình vì điều gì?", "Hãy viết câu trả lời và chọn bước đầu tiên hôm nay", "Mười bảy tư duy không hứa làm giàu nhanh", "Chúng mời bạn sống chủ động hơn, học sâu hơn, quản lý tốt hơn và trao giá trị rõ hơn", "Câu nhớ cuối bài: tôi giữ lời hứa với chính mình", "Tư duy nhỏ mỗi ngày tạo kết quả lớn dài hạn", "Cảm ơn bạn đã học cùng Myhuong Phan."], "img": "img/21.jpg", "vid": "vid/21.mp4", "aud": "aud/21.mp3"}],P="17-tu-duy-v3/";
+let i=0,timers=[],auto=true,layer="video";
+const $=id=>document.getElementById(id);
+const vid=$("tdVid"),img=$("tdImg"),typo=$("tdTypo"),aud=$("tdAud");
+function clearT(){timers.forEach(clearTimeout);timers=[]}
+function show(l){
+ layer=l;
+ vid.style.display=l==="video"?"block":"none";
+ img.style.display=l==="img"?"block":"none";
+ typo.style.display=l==="typo"?"flex":"none";
+ document.querySelectorAll("#td17 .tdLayers button").forEach(b=>b.classList.toggle("on",b.dataset.layer===l));
+}
+function ticker(){
+ const s=D[i].subs;let k=0;$("tdTicker").textContent=s[0]||"";
+ const iv=setInterval(()=>{k=(k+1)%s.length;$("tdTicker").textContent=s[k]},4200);
+ timers.push(iv);
+}
+function render(){
+ clearT();auto=true;const d=D[i];
+ $("tdTitle").textContent=d.title;
+ $("tdQuote").textContent="“"+d.quote+"”";
+ $("tdBoxes").innerHTML=d.boxes.map(b=>'<div class="tdBox">'+b+"</div>").join("");
+ $("tdCards").innerHTML=d.cards.map(c=>'<div class="tdCard"><div class="tdCardIn"><div class="tdFace tdFront">'+c[0]+'</div><div class="tdFace tdBack">'+c[1]+"</div></div></div>").join("");
+ document.querySelectorAll("#td17 .tdCard").forEach(c=>c.onclick=()=>c.classList.toggle("flip"));
+ $("tdCount").textContent="SLIDE "+d.n+" / "+D.length;
+ document.querySelectorAll("#tdDots i").forEach((e,k)=>e.classList.toggle("on",k===i));
+ img.src=P+d.img;img.alt=d.title;
+ $("tdTypoBg").style.backgroundImage="url("+P+d.img+")";
+ $("tdTypoTxt").innerHTML="“<b>"+d.quote+"</b>”";
+ aud.pause();aud.removeAttribute("src");$("tdNarrBtn").textContent="🔊 Nghe giảng";
+ $("tdNarrState").textContent="Lời giảng tắt — bấm để nghe slide này";
+ vid.src=P+d.vid;vid.muted=true;vid.playbackRate=0.5;vid.loop=false;
+ show("video");
+ vid.play().catch(()=>{});
+ // state machine: video (slow) -> still 11s -> typo 11s -> stay typo
+ vid.onended=()=>{if(!auto)return;show("img");
+   timers.push(setTimeout(()=>{if(auto)show("typo")},11000));};
+ ticker();
+}
+document.querySelectorAll("#td17 .tdLayers button").forEach(b=>b.onclick=()=>{
+ auto=false;clearT();const l=b.dataset.layer;show(l);
+ if(l==="video"){vid.pause();vid.currentTime=0;vid.controls=true;}
+});
+$("tdPrev").onclick=()=>{if(i>0){i--;render()}};
+$("tdNext").onclick=()=>{if(i<D.length-1){i++;render()}};
+$("tdFlip").onclick=()=>document.querySelectorAll("#td17 .tdCard").forEach(c=>c.classList.toggle("flip"));
+$("tdNarrBtn").onclick=()=>{
+ if(aud.paused){if(!aud.src)aud.src=P+D[i].aud;aud.play();
+  $("tdNarrBtn").textContent="⏸ Dừng giảng";$("tdNarrState").textContent="Đang giảng slide "+D[i].n;}
+ else{aud.pause();$("tdNarrBtn").textContent="🔊 Nghe giảng";$("tdNarrState").textContent="Đã dừng lời giảng";}
+};
+aud.onended=()=>{$("tdNarrBtn").textContent="🔊 Nghe giảng";$("tdNarrState").textContent="Hết lời giảng slide này";};
+$("tdDots").innerHTML=D.map((_,k)=>"<i></i>").join("");
+document.querySelectorAll("#tdDots i").forEach((e,k)=>e.onclick=()=>{i=k;render()});
+render();
+})();
+</script>
+
+<script>
+/* Tiện ích học 28-12-2026 — viết riêng cho giáo án Myhuong Phan */
+function normVN(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');}
+function searchLessons(){
+ var q=normVN(document.getElementById('lessonSearch').value.trim());
+ var box=document.getElementById('searchResults');box.innerHTML='';
+ if(!q){box.style.display='none';return;}
+ var hits=[];
+ document.querySelectorAll('.page').forEach(function(p,i){
+   if(normVN(p.textContent).indexOf(q)>-1){
+     var h=p.querySelector('h2,h1');hits.push({i:i,t:h?h.textContent.trim():'Trang '+(i+1)});
+   }});
+ box.style.display='block';
+ if(!hits.length){box.innerHTML='<p style="font-weight:800;margin:8px 0">Không thấy bài nào khớp — chị thử chữ ngắn hơn nha.</p>';return;}
+ hits.slice(0,12).forEach(function(h){
+   var b=document.createElement('button');b.textContent='📖 Trang '+(h.i+1)+' — '+h.t;
+   b.onclick=function(){go(h.i);box.style.display='none';window.scrollTo({top:0,behavior:'smooth'});};
+   box.appendChild(b);});
+}
+document.getElementById('lessonSearch').addEventListener('keydown',function(e){if(e.key==='Enter')searchLessons();});
+function toggleFullscreen(){
+ if(document.fullscreenElement){document.exitFullscreen();}
+ else if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}
+}
+function setReading(on){document.getElementById('readingBadge').classList.toggle('on',!!on);}
+function readFromStart(){
+ stopSpeak();
+ var p=document.querySelector('.page.on')||document.querySelector('main');
+ var text=(p?p.innerText:'').replace(/\s+/g,' ').slice(0,6000);
+ if(!text||!window.speechSynthesis)return;
+ var u=new SpeechSynthesisUtterance(text);u.lang='vi-VN';
+ u.rate=parseFloat(document.getElementById('readSpeed').value)||1;
+ var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf('vi')===0;});
+ if(vs.length)u.voice=vs[0];
+ u.onend=function(){setReading(false);};u.onerror=function(){setReading(false);};
+ setReading(true);speechSynthesis.speak(u);
+}
+function pauseRead(){
+ if(!window.speechSynthesis)return;
+ if(speechSynthesis.paused){speechSynthesis.resume();setReading(true);}
+ else if(speechSynthesis.speaking){speechSynthesis.pause();setReading(false);}
+}
+/* Tô sáng chỗ điền trống [ ... ] trong câu lệnh để dễ thấy */
+document.querySelectorAll('.cmd span').forEach(function(el){
+ el.innerHTML=el.innerHTML.replace(/\[([^\]]{1,60})\]/g,'<mark class="blank">[$1]</mark>');
+});
+</script>
+</body></html>
