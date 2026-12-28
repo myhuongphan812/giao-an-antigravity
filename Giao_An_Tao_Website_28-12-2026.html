@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giáo Án Tạo Website Từ Số 0 — Myhuong Phan</title>
+<style>
+:root{--bg:#fff8ec;--ink:#2b1d0e;--acc:#0b5d4f;--acc2:#b45309;--card:#fff;--line:#e7d8bd}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.65}
+header{background:linear-gradient(135deg,#0b5d4f,#12836d);color:#fff;padding:28px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:1.9em;line-height:1.25}header p{margin:4px 0}
+.bar{position:sticky;top:0;z-index:9;background:#fffdf6;border-bottom:2px solid var(--line);padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1 1 180px;padding:10px 12px;border:2px solid var(--acc);border-radius:10px;font-size:1em}
+button{padding:9px 13px;border:2px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;font-weight:700;cursor:pointer;font-size:.95em}
+button.on,button:hover{background:var(--acc);color:#fff}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:12px;justify-content:center}
+main{max-width:880px;margin:auto;padding:6px 16px 60px}
+section{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+h2{color:var(--acc);margin-top:0}h3{color:var(--acc2)}
+.cmd{background:#12312b;color:#eafff6;border-radius:12px;padding:14px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,monospace;font-size:.92em}
+.fill{background:#fde68a;color:#713f12;padding:0 5px;border-radius:5px;font-weight:700}
+.copy{margin:8px 0 14px;background:var(--acc2);border-color:var(--acc2);color:#fff}
+label.tick{display:block;padding:9px 12px;background:#fff7e0;border:1px solid var(--line);border-radius:10px;margin:8px 0;cursor:pointer}
+label.tick input{transform:scale(1.4);margin-right:10px}
+.note{background:#e6f4ef;border-left:6px solid var(--acc);padding:12px 14px;border-radius:8px}
+.warn{background:#fdecec;border-left:6px solid #b91c1c;padding:12px 14px;border-radius:8px}
+#reading{font-weight:800;color:var(--acc)}
+@media print{.bar,.tabs,.copy{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><h1>💎 Giáo Án Tạo Website Từ Số 0</h1>
+<p><strong>Myhuong Phan</strong> — 28/12/2026</p>
+<p>Chưa có website? Không sao. Học chậm, làm từng bước, 20–30 phút mỗi buổi.</p></header>
+<div class="bar">
+<input type="search" id="q" placeholder="🔍 Tìm nhanh (gõ không dấu cũng được)…" aria-label="Tìm nhanh">
+<button onclick="font(-1)">A-</button><button onclick="font(0)">A</button><button onclick="font(1)">A+</button><button onclick="font(2)">A++</button>
+<button onclick="full()">⛶ Toàn màn hình</button><button onclick="window.print()">🖨 In / PDF</button>
+</div>
+<div class="bar">
+<button onclick="readAll()">▶ Nghe từ đầu</button><button onclick="pauseRead()">⏸ Tạm dừng / Tiếp</button><button onclick="stopRead()">⏹ Dừng</button>
+<button class="spd" data-r="0.85" onclick="rate(this)">0.85x</button><button class="spd on" data-r="1" onclick="rate(this)">1.0x</button><button class="spd" data-r="1.15" onclick="rate(this)">1.15x</button><button class="spd" data-r="1.3" onclick="rate(this)">1.3x</button>
+<span id="reading"></span>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<main id="main">
+<section data-t="Mục lục"><h2>📖 Mục lục</h2><ol>
+<li>Website là gì? Cần chuẩn bị gì?</li><li>Chọn tên và nội dung</li>
+<li>Tạo website bằng AI (Gemini / Antigravity)</li><li>Câu lệnh mẫu sao chép được</li>
+<li>Đăng lên GitHub Pages miễn phí</li><li>Kiểm tra trên điện thoại</li>
+<li>Sửa nội dung sau này</li><li>Bảo mật tài khoản</li><li>Lỗi thường gặp</li><li>Checklist thực hành</li></ol>
+<p class="note"><strong>Câu neo:</strong> Không cần giỏi máy tính. Chỉ cần nội dung rõ, làm từng bước, kiểm tra trước khi gửi cho ai.</p></section>
+<section data-t="Website là gì chuẩn bị"><h2>1. Website là gì? Cần chuẩn bị gì?</h2>
+<p>Website là <strong>một trang trên mạng</strong> có địa chỉ (link). Ai bấm link cũng xem được: giới thiệu tiệm, lớp học, bài giảng, sản phẩm.</p>
+<h3>Chuẩn bị 4 thứ</h3><ul>
+<li><strong>Tên:</strong> tên tiệm / tên lớp / tên của mình.</li>
+<li><strong>Nội dung:</strong> mình làm gì, cho ai, ở đâu, giờ mở cửa.</li>
+<li><strong>Hình:</strong> 3–5 hình đẹp, rõ, đúng người đúng việc.</li>
+<li><strong>Liên lạc:</strong> số điện thoại hoặc nút nhắn tin mình muốn công khai.</li></ul>
+<p class="warn">Không đưa địa chỉ nhà riêng, mật khẩu, số giấy tờ lên website.</p></section>
+<section data-t="Chọn tên nội dung"><h2>2. Chọn tên và nội dung</h2>
+<p>Tên ngắn, dễ đọc, không dấu. Ví dụ: <em>tiem-hoa-dep</em>, <em>lop-hoc-ai</em>.</p>
+<p>Viết nội dung theo 5 câu: <strong>Ai — Làm gì — Cho ai — Ở đâu — Liên lạc sao?</strong> Viết ngắn, thật, dễ hiểu.</p></section>
+<section data-t="Tạo bằng AI Gemini Antigravity"><h2>3. Tạo website bằng AI</h2>
+<ol><li>Mở Gemini hoặc Antigravity.</li><li>Dán câu lệnh mẫu ở phần 4, điền chỗ tô vàng.</li>
+<li>AI tạo file <strong>index.html</strong>. Mở file xem thử.</li>
+<li>Chưa đẹp thì nói AI sửa đúng chỗ chưa đẹp, đừng làm lại từ đầu.</li>
+<li>Xem trên điện thoại: chữ có to không, nút có bấm được không.</li></ol></section>
+<section data-t="Câu lệnh mẫu sao chép"><h2>4. Câu lệnh mẫu — bấm sao chép</h2>
+<h3>Câu lệnh 1: Tạo website đầu tiên</h3>
+<div class="cmd">Bạn là chuyên gia thiết kế website cho người mới. Hãy tạo 1 file index.html duy nhất, tiếng Việt, sáng đẹp, chữ lớn dễ đọc trên điện thoại, cho [TÊN TIỆM / LỚP HỌC]. Nội dung: [MÌNH LÀM GÌ], phục vụ [AI], ở [THÀNH PHỐ], giờ [GIỜ MỞ CỬA], liên lạc [SỐ ĐIỆN THOẠI CÔNG KHAI]. Có mục lục, nút gọi điện, nút xem bản đồ. Không dùng thông tin bịa.</div>
+<button class="copy" onclick="copyCmd(this)">📋 Sao chép câu lệnh 1</button>
+<h3>Câu lệnh 2: Sửa cho đẹp hơn</h3>
+<div class="cmd">Giữ nguyên nội dung, chỉ sửa giao diện: màu sáng, tương phản cao, chữ to hơn, khoảng cách thoáng, xem đẹp trên điện thoại. Chỗ nào chưa rõ thì hỏi tôi, đừng tự bịa.</div>
+<button class="copy" onclick="copyCmd(this)">📋 Sao chép câu lệnh 2</button>
+<h3>Câu lệnh 3: Thêm mục mới</h3>
+<div class="cmd">Thêm mục [TÊN MỤC MỚI] vào website, nội dung: [NỘI DUNG]. Giữ nguyên các mục cũ, thêm vào mục lục, kiểm tra không vỡ giao diện điện thoại.</div>
+<button class="copy" onclick="copyCmd(this)">📋 Sao chép câu lệnh 3</button>
+<h3>Câu lệnh 4: Kiểm tra trước khi đăng</h3>
+<div class="cmd">Kiểm tra website như người khách khó tính: chữ có đọc rõ không, nút bấm có chạy không, hình có đúng nội dung không, có thông tin riêng tư nào bị lộ không? Liệt kê lỗi và sửa luôn.</div>
+<button class="copy" onclick="copyCmd(this)">📋 Sao chép câu lệnh 4</button></section>
+<section data-t="Đăng GitHub Pages miễn phí"><h2>5. Đăng lên GitHub Pages miễn phí</h2>
+<ol><li>Vào <strong>github.com</strong>, tạo tài khoản miễn phí bằng email của mình.</li>
+<li>Bấm <strong>New repository</strong>, đặt tên ngắn không dấu, chọn Public.</li>
+<li>Bấm <strong>Add file → Upload files</strong>, tải file <strong>index.html</strong> lên, bấm Commit.</li>
+<li>Vào <strong>Settings → Pages</strong>, chọn branch <strong>main</strong>, bấm Save.</li>
+<li>Chờ 1–3 phút, GitHub cho link dạng: <em>tenminh.github.io/ten-trang</em></li>
+<li>Bấm link kiểm tra. Đúng rồi mới gửi cho người khác.</li></ol>
+<p class="note">Miễn phí, không cần mua tên miền lúc đầu. Sau này giỏi rồi mới tính tiếp.</p></section>
+<section data-t="Kiểm tra điện thoại"><h2>6. Kiểm tra trên điện thoại</h2><ul>
+<li>Chữ đọc rõ không cần zoom?</li><li>Nút gọi điện / nhắn tin bấm được?</li>
+<li>Hình đúng người, đúng việc, không mờ?</li><li>Không có chữ bị che ở dưới màn hình?</li>
+<li>Link mở nhanh, không lỗi 404?</li></ul></section>
+<section data-t="Sửa nội dung"><h2>7. Sửa nội dung sau này</h2>
+<p>Muốn sửa: sửa file <strong>index.html</strong> rồi tải lên lại GitHub (Upload files → Commit). Link cũ giữ nguyên, nội dung mới hiện sau vài phút.</p>
+<p>Đổi tên file thì link đổi. Muốn link đẹp thì đặt tên file ngắn ngay từ đầu.</p></section>
+<section data-t="Bảo mật tài khoản"><h2>8. Bảo mật tài khoản — rất quan trọng</h2>
+<ul><li><strong>Không đưa ai vào tài khoản của mình.</strong> Tài khoản là nhà của mình.</li>
+<li>Người khác muốn tự sửa: gửi cho họ <strong>bản copy file</strong>, họ tự tạo tài khoản riêng, tự đăng link của họ.</li>
+<li>Không gửi mật khẩu qua tin nhắn. Không chụp mặt sau thẻ gửi ai.</li>
+<li>Bật xác thực 2 lớp cho email và GitHub.</li></ul></section>
+<section data-t="Lỗi thường gặp"><h2>9. Lỗi thường gặp</h2><ul>
+<li><strong>404 Page not found:</strong> sai tên file hoặc chưa bật Pages. File trang chủ phải tên <em>index.html</em>.</li>
+<li><strong>Chữ mờ, khó đọc:</strong> tăng tương phản, chữ đậm, nền sáng.</li>
+<li><strong>Hình không hiện:</strong> hình phải tải lên cùng chỗ, tên file không dấu, không khoảng trắng.</li>
+<li><strong>Sửa rồi không thấy mới:</strong> chờ vài phút, đóng mở lại link, xóa cache.</li>
+<li><strong>Điện thoại vỡ giao diện:</strong> nói AI sửa responsive cho màn hình nhỏ.</li></ul></section>
+<section data-t="Checklist thực hành"><h2>10. ✅ Checklist thực hành</h2>
+<p>Tiến độ: <strong id="prog">0/10</strong></p><div id="checks"></div>
+<p class="note"><strong>Câu neo cuối:</strong> Làm xong một trang nhỏ mà đúng, còn hơn mười trang chưa kiểm tra. Đúng — Tử tế — Có ích.</p></section>
+</main>
+<script>
+const secs=[...document.querySelectorAll('section')];
+const tabs=document.getElementById('tabs');
+secs.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.t;b.onclick=()=>s.scrollIntoView({behavior:'smooth'});tabs.appendChild(b);});
+document.querySelectorAll('.cmd').forEach(c=>{c.innerHTML=c.textContent.replace(/\[([^\]]+)\]/g,'<span class="fill">[$1]</span>');});
+function copyCmd(btn){let t=btn.previousElementSibling.innerText;navigator.clipboard.writeText(t).then(()=>{btn.textContent='✅ Đã sao chép';setTimeout(()=>btn.textContent='📋 Sao chép',2000);});}
+let fs=18;function font(n){fs=[16,18,21,25][n+1]||18;document.body.style.fontSize=fs+'px';}
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+document.getElementById('q').addEventListener('input',e=>{let q=norm(e.target.value.trim());secs.forEach(s=>s.style.display=(!q||norm(s.innerText).includes(q))?'':'none');});
+let spd=1;
+function rate(b){spd=parseFloat(b.dataset.r);document.querySelectorAll('.spd').forEach(x=>x.classList.remove('on'));b.classList.add('on');}
+function readAll(){stopRead();let u=new SpeechSynthesisUtterance(document.getElementById('main').innerText);u.lang='vi-VN';u.rate=spd;u.onstart=()=>document.getElementById('reading').textContent='🔊 Đang đọc…';u.onend=()=>document.getElementById('reading').textContent='';speechSynthesis.speak(u);}
+function pauseRead(){if(speechSynthesis.paused){speechSynthesis.resume();}else{speechSynthesis.pause();}}
+function stopRead(){speechSynthesis.cancel();document.getElementById('reading').textContent='';}
+const items=['Viết 5 câu: Ai — Làm gì — Cho ai — Ở đâu — Liên lạc','Chọn 3–5 hình đẹp, đúng nội dung','Dán câu lệnh 1 vào Gemini/Antigravity','Mở file index.html xem thử','Sửa giao diện bằng câu lệnh 2','Tạo tài khoản GitHub miễn phí','Tải index.html lên, bật Pages','Bấm link kiểm tra trên điện thoại','Kiểm tra bảo mật: không lộ thông tin riêng','Gửi link cho người đầu tiên'];
+const box=document.getElementById('checks');let saved=JSON.parse(localStorage.getItem('webcheck')||'[]');
+items.forEach((t,i)=>{let l=document.createElement('label');l.className='tick';l.innerHTML='<input type="checkbox" '+(saved[i]?'checked':'')+'>'+t;l.querySelector('input').onchange=e=>{saved[i]=e.target.checked;localStorage.setItem('webcheck',JSON.stringify(saved));prog();};box.appendChild(l);});
+function prog(){document.getElementById('prog').textContent=saved.filter(Boolean).length+'/10';}prog();
+</script></body></html>
