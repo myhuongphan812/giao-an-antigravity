@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dự Án Tài Liệu Thực Hành AI — Myhuong Phan</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff8ec;color:#2b1a08;line-height:1.65;font-size:18px}
+header{background:linear-gradient(135deg,#7a2e0e,#b45309 55%,#d97706);color:#fff;padding:34px 20px;text-align:center}
+header h1{margin:0 0 8px;font-size:2rem;line-height:1.25}header p{margin:4px 0;color:#ffedd5}
+.wrap{max-width:920px;margin:0 auto;padding:18px 16px 60px}
+.bar{position:sticky;top:0;z-index:9;background:#fff3d6;border:2px solid #d97706;border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.bar input{flex:1 1 100%;padding:12px;border:2px solid #b45309;border-radius:10px;font-size:1rem}
+button{background:#7a2e0e;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:.95rem;cursor:pointer;font-weight:700}
+button.alt{background:#fff;color:#7a2e0e;border:2px solid #7a2e0e}button.on{background:#d97706}
+#results a{display:block;background:#fff;border:1px solid #f0c27a;border-radius:10px;padding:10px 12px;margin:6px 0;color:#7a2e0e;text-decoration:none;font-weight:700}
+section{background:#fff;border:1px solid #f3d9ae;border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 4px 18px rgba(122,46,14,.08)}
+h2{color:#7a2e0e;margin-top:0}h3{color:#9a3412}
+.toc a{display:block;padding:10px 12px;margin:6px 0;background:#fff8ec;border-left:6px solid #d97706;border-radius:8px;color:#5b2106;text-decoration:none;font-weight:700}
+.card{border:1px solid #f0c27a;border-radius:14px;padding:16px;margin:14px 0;background:#fffdf7}
+.prompt{background:#fff7e0;border:1px dashed #d97706;border-radius:12px;padding:14px;white-space:pre-wrap}
+mark{background:#fde047;color:#713f12;padding:0 4px;border-radius:4px;font-weight:700}
+.day{display:flex;gap:12px;align-items:flex-start;padding:12px;border-bottom:1px solid #f3d9ae}
+.day input{width:26px;height:26px;margin-top:4px;accent-color:#b45309;flex:none}
+.day b{color:#7a2e0e}.done span{text-decoration:line-through;color:#78716c}
+.progress{height:18px;background:#fde9c8;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:#d97706;width:0}
+.note{background:#fef3c7;border-left:6px solid #d97706;padding:14px;border-radius:10px}
+footer{text-align:center;color:#78716c;padding:24px}
+@media(max-width:640px){body{font-size:17px}header h1{font-size:1.55rem}section{padding:16px}.bar button{flex:1}}
+@media print{.bar,button{display:none}body{background:#fff}section{box-shadow:none;break-inside:avoid}}
+</style></head><body>
+<header><h1>💎 Dự Án Tài Liệu Thực Hành AI</h1>
+<p><b>Myhuong Phan</b> • 28/12/2026</p>
+<p>Thực hành nhẹ 20–30 phút mỗi ngày — học ít, làm thật, cổ vai gáy được nghỉ.</p></header>
+<div class="wrap">
+<div class="bar">
+<input id="q" type="search" placeholder="🔍 Tìm nhanh: gõ không dấu cũng được, ví dụ: hoc thi, facebook, ba hu">
+<div id="results" style="flex:1 1 100%"></div>
+<button onclick="setFont(0)">A-</button><button onclick="setFont(1)">A</button><button onclick="setFont(2)">A+</button><button onclick="setFont(3)">A++</button>
+<button class="alt" onclick="toggleFull()">⛶ Toàn màn hình</button>
+<button class="alt" onclick="window.print()">🖨 In / PDF</button>
+<button onclick="readPage()">▶ Nghe từ đầu</button><button class="alt" onclick="pauseRead()">⏸ Tạm dừng / Tiếp</button><button class="alt" onclick="stopRead()">⏹ Dừng</button>
+<button class="spd" data-r="0.85">0.85x</button><button class="spd on" data-r="1">1.0x</button><button class="spd" data-r="1.15">1.15x</button><button class="spd" data-r="1.3">1.3x</button>
+<span id="reading" style="display:none;background:#14532d;color:#fff;padding:6px 10px;border-radius:99px;font-weight:700">🔊 Đang đọc…</span>
+</div>
+<section class="toc" id="mucluc"><h2>📖 Mục lục</h2>
+<a href="#nguyentac">1. Nguyên tắc thực hành nhẹ</a>
+<a href="#lotrinh">2. Lộ trình 30 ngày + checklist tick lưu trong trang</a>
+<a href="#hoc-thi">3. Câu lệnh: Học thi Life Texas</a>
+<a href="#bai-giang">4. Câu lệnh: Soạn bài giảng</a>
+<a href="#facebook">5. Câu lệnh: Facebook / Reel</a>
+<a href="#tien">6. Câu lệnh: Tiền bạc 3 hũ</a>
+<a href="#suckhoe">7. Câu lệnh: Sức khỏe</a>
+<a href="#tienganh">8. Câu lệnh: Tiếng Anh</a>
+<a href="#kiemchung">9. Câu lệnh: Kiểm chứng — Đúng? Tử tế? Có ích?</a>
+<a href="#camnang">10. Cẩm nang an toàn</a></section>
+<section id="nguyentac"><h2>1. Nguyên tắc thực hành nhẹ</h2>
+<div class="note"><b>Mỗi ngày một việc nhỏ.</b> 20–30 phút, xong là nghỉ. Không ngồi lâu cúi cổ. Nghe đọc thay vì đọc chữ nhỏ.</div>
+<ul><li><b>Giao việc rõ:</b> nói AI đóng vai ai, làm việc gì, kết quả trông ra sao.</li>
+<li><b>Đặt giới hạn chặt:</b> điều gì không được bịa, không được tự ý.</li>
+<li><b>Kiểm chứng trước khi dùng:</b> Đúng? Tử tế? Có ích?</li>
+<li><b>Lưu lại cái hay:</b> câu lệnh tốt thì dùng lại, không học lan man.</li></ul></section>
+<section id="lotrinh"><h2>2. Lộ trình 30 ngày</h2>
+<p>Tick xong mỗi ngày, trang tự lưu. Tiến độ của chị:</p>
+<div class="progress"><i id="pfill"></i></div><p id="ptext"><b>0 / 30 ngày</b></p>
+<div id="days"></div></section>
+<section id="hoc-thi"><h2>3. Học thi Life Texas</h2><div data-prompts="hoc"></div></section>
+<section id="bai-giang"><h2>4. Soạn bài giảng</h2><div data-prompts="giang"></div></section>
+<section id="facebook"><h2>5. Facebook / Reel</h2><div data-prompts="fb"></div></section>
+<section id="tien"><h2>6. Tiền bạc 3 hũ</h2><div data-prompts="tien"></div></section>
+<section id="suckhoe"><h2>7. Sức khỏe</h2><div data-prompts="sk"></div></section>
+<section id="tienganh"><h2>8. Tiếng Anh</h2><div data-prompts="en"></div></section>
+<section id="kiemchung"><h2>9. Kiểm chứng</h2><div data-prompts="kc"></div></section>
+<section id="camnang"><h2>10. Cẩm nang an toàn</h2>
+<ul><li>Không dán mật khẩu, số thẻ, giấy tờ cá nhân vào AI.</li>
+<li>AI trả lời là bản nháp — chị là người quyết định cuối cùng.</li>
+<li>Số liệu tiền bạc, luật, y tế: kiểm chứng nguồn chính thức trước khi làm theo.</li>
+<li>Mệt thì nghỉ. Sức khỏe trước, lớp học sau.</li></ul>
+<p class="note"><b>Câu neo:</b> Giao việc rõ — đặt giới hạn chặt — kiểm chứng trước khi dùng.</p></section>
+<footer>Dự Án Tài Liệu Thực Hành AI — Myhuong Phan • 28/12/2026 • Tự do — Tử tế</footer>
+</div>
+<script>
+var DAYS=[
+"Làm quen: hỏi AI giới thiệu 3 cách giúp chị mỗi ngày","Bắt mạch: hỏi AI hiểu chị tới đâu, chấm điểm trên 10","Viết hồ sơ cá nhân hóa ngắn, lưu lại dùng lâu dài","Học công thức giao việc: Vai trò – Nhiệm vụ – Giới hạn","Thực hành: nhờ AI tóm tắt 1 bài học thành 5 ý chính",
+"Học thi: 10 từ vựng mới, mỗi từ 1 ví dụ dễ nhớ","Học thi: 5 câu hỏi trắc nghiệm phần yếu nhất","Học thi: giải thích 1 khái niệm khó bằng ví dụ đời thường","Soạn bài: dàn ý 1 bài giảng 30 phút","Soạn bài: 3 câu hỏi thảo luận cho học viên",
+"Facebook: viết 1 bài ngắn từ 1 ý tưởng của chị","Reel: kịch bản 30 giây, hook 3 giây đầu","Tiền bạc: rà soát 3 hũ, mỗi hũ 1 con số rõ ràng","Tiền bạc: kế hoạch tiết kiệm nhỏ mỗi tuần","Sức khỏe: lịch giãn cơ cổ vai gáy 10 phút",
+"Sức khỏe: thực đơn nhẹ tốt cho gan trong 3 ngày","Tiếng Anh: 5 câu giao tiếp sân bay, đọc to 3 lần","Tiếng Anh: sửa 1 đoạn chị tự viết, giải thích nhẹ nhàng","Kiểm chứng: rà soát 1 bài AI viết theo Đúng–Tử tế–Có ích","Lưu trữ: chọn 3 câu lệnh hay nhất tuần",
+"Học thi: ôn lại từ vựng tuần 1 bằng câu hỏi nhanh","Soạn bài: biến 1 bài giảng thành 5 slide đơn giản","Facebook: 3 tiêu đề khác nhau cho cùng 1 bài","Tiền bạc: so sánh 2 lựa chọn chi tiêu, nêu ưu nhược","Sức khỏe: kế hoạch đi bộ tăng dần trong 7 ngày",
+"Tiếng Anh: hội thoại ngắn với AI, chủ đề mua sắm","Thực hành tổng hợp: 1 dự án nhỏ từ đầu tới cuối","Kiểm chứng: nhờ AI tự chấm bài của nó, sửa bản tốt hơn","Tổng kết: điều gì học được, điều gì bỏ bớt","Ăn mừng nhẹ: viết thư cảm ơn chính mình, đặt mục tiêu tháng tới"];
+var P={
+hoc:[
+["Ôn từ vựng 10 từ","Bạn là giáo viên ôn thi Life Texas kiên nhẫn. Hãy dạy tôi 10 từ vựng thuộc phần [PHẦN YẾU NHẤT], mỗi từ gồm: nghĩa tiếng Việt, 1 ví dụ ngắn ghi rõ ai là chủ hợp đồng, ai là người được bảo hiểm, ai là người thụ hưởng. Dạy từng từ một, chờ tôi trả lời rồi mới qua từ tiếp theo. Không bịa luật."],
+["Luyện câu hỏi trắc nghiệm","Bạn là người ra đề thi Life Texas. Hãy cho tôi 5 câu hỏi trắc nghiệm mới về [CHỦ ĐỀ], mỗi câu 4 lựa chọn A B C D. Chờ tôi trả lời từng câu, rồi giải thích đáp án đúng bằng tiếng Việt dễ hiểu và chỉ ra từ khóa trong câu hỏi."],
+["Giải thích khái niệm khó","Hãy giải thích khái niệm [KHÁI NIỆM] cho người mới học: 1 ví dụ đời thường, 1 câu nhớ ngắn, 1 lỗi sai thường gặp. Dùng tiếng Việt đơn giản, kèm thuật ngữ tiếng Anh."]],
+giang:[
+["Dàn ý bài giảng 30 phút","Bạn là chuyên gia soạn bài giảng cho người lớn. Hãy soạn dàn ý bài [TÊN BÀI] trong 30 phút: mở đầu 3 phút, 3 ý chính mỗi ý 1 ví dụ thật, 1 hoạt động thảo luận, câu neo cuối bài và bài tập về nhà nhẹ nhàng."],
+["Câu hỏi thảo luận","Từ bài giảng [TÊN BÀI], hãy viết 5 câu hỏi thảo luận mở, dễ trả lời, giúp học viên liên hệ với cuộc sống của họ. Mỗi câu kèm 1 gợi ý trả lời mẫu ngắn."],
+["Slide đơn giản","Hãy biến nội dung sau thành 5 slide: mỗi slide 1 tiêu đề lớn, tối đa 3 dòng chữ ngắn, 1 hình ảnh gợi ý. Nội dung: [DÁN NỘI DUNG]."]],
+fb:[
+["Bài Facebook từ ý tưởng","Bạn là người viết bài Facebook ấm áp, tử tế. Từ ý tưởng [Ý TƯỞNG CỦA CHỊ], hãy viết 1 bài ngắn dưới 150 chữ, mở đầu bằng 1 câu chạm cảm xúc, kết bằng 1 câu hỏi nhẹ cho người đọc. Không dùng từ ngữ sáo rỗng."],
+["Kịch bản Reel 30 giây","Hãy viết kịch bản Reel 30 giây về [CHỦ ĐỀ]: hook 3 giây đầu thật mạnh, 3 ý ngắn hiện chữ trên màn hình, câu kết ấm áp. Gợi ý nhạc nhẹ, tươi, hiện đại. Chữ không đặt ở phần dưới cùng màn hình."],
+["Ba tiêu đề lựa chọn","Hãy viết 3 tiêu đề khác nhau cho bài sau, mỗi tiêu đề dưới 10 chữ, rõ ràng, không giật gân: [DÁN BÀI]."]],
+tien:[
+["Rà soát 3 hũ tiền","Bạn là cố vấn tài chính thận trọng. Tôi có 3 hũ: hũ an toàn, hũ chi tiêu, hũ tương lai. Số tiền hiện tại: [ĐIỀN SỐ]. Hãy giúp tôi rà soát: hũ nào thiếu, hũ nào thừa, đề xuất điều chỉnh nhỏ an toàn. Không hứa lợi nhuận, không khuyên đầu tư rủi ro."],
+["So sánh 2 lựa chọn","Hãy so sánh 2 lựa chọn sau bằng bảng ưu điểm, nhược điểm, chi phí thật và rủi ro: lựa chọn 1 [MÔ TẢ 1], lựa chọn 2 [MÔ TẢ 2]. Kết luận nhẹ nhàng lựa chọn nào hợp với người ưu tiên an toàn."],
+["Kế hoạch tiết kiệm nhỏ","Thu nhập của tôi khoảng [SỐ TIỀN] mỗi tháng. Hãy lập kế hoạch tiết kiệm nhỏ, đều đặn, không gây áp lực, chia theo tuần, kèm cách theo dõi đơn giản."]],
+sk:[
+["Giãn cơ cổ vai gáy","Hãy hướng dẫn bài giãn cơ cổ vai gáy 10 phút cho người ngồi nhiều, động tác nhẹ, an toàn, mô tả từng bước chậm rãi. Lưu ý khi nào nên dừng và đi khám."],
+["Thực đơn nhẹ tốt cho gan","Hãy gợi ý thực đơn 3 ngày, món đơn giản dễ nấu, ít dầu mỡ, tốt cho gan. Kèm danh sách đi chợ ngắn gọn. Đây là gợi ý tham khảo, không thay thế lời khuyên bác sĩ."],
+["Kế hoạch đi bộ 7 ngày","Tôi đang đi bộ khoảng [SỐ PHÚT] mỗi ngày. Hãy lập kế hoạch 7 ngày tăng dần nhẹ nhàng, có ngày nghỉ, kèm cách theo dõi nhịp tim và quãng đường."]],
+en:[
+["Hội thoại sân bay","Hãy đóng vai nhân viên sân bay, luyện hội thoại tiếng Anh đơn giản với tôi về [TÌNH HUỐNG]. Nói từng câu ngắn, chờ tôi trả lời, sửa lỗi nhẹ nhàng và viết lại câu đúng."],
+["Sửa đoạn văn","Hãy sửa đoạn tiếng Anh sau cho đúng và tự nhiên, giải thích từng lỗi bằng tiếng Việt ngắn gọn, rồi cho tôi đọc lại câu đúng: [DÁN ĐOẠN VĂN]."],
+["5 câu mỗi ngày","Hãy dạy tôi 5 câu tiếng Anh dùng hằng ngày về chủ đề [CHỦ ĐỀ], mỗi câu kèm nghĩa tiếng Việt và cách đọc dễ nhớ."]],
+kc:[
+["Kiểm chứng 3 câu hỏi","Hãy rà soát nội dung sau theo 3 câu hỏi: Đúng không, có bằng chứng gì? Tử tế không, có làm ai tổn thương không? Có ích không, người đọc làm được gì sau khi đọc? Chỉ ra chỗ cần sửa và viết lại bản tốt hơn: [DÁN NỘI DUNG]."],
+["AI tự chấm bài của nó","Hãy tự chấm câu trả lời trước của bạn theo thang 10 về độ chính xác, đầy đủ và dễ hiểu. Chỉ ra điểm yếu, rồi viết lại phiên bản tốt hơn. Không tự khen quá mức."],
+["Kiểm tra số liệu","Hãy kiểm tra các con số trong đoạn sau: số nào cần nguồn chính thức, số nào có thể sai, tôi nên kiểm chứng ở đâu: [DÁN ĐOẠN]."]]};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function hi(s){return esc(s).replace(/\[([^\]]+)\]/g,"<mark>[$1]</mark>")}
+Object.keys(P).forEach(function(k){
+ var box=document.querySelector('[data-prompts="'+k+'"]');if(!box)return;
+ P[k].forEach(function(it,i){
+  var d=document.createElement("div");d.className="card";d.id=k+"-"+i;
+  d.innerHTML="<h3>"+esc(it[0])+"</h3><div class='prompt'>"+hi(it[1])+"</div><p><button>📋 Sao chép câu lệnh</button></p>";
+  var btn=d.querySelector("button");
+  btn.onclick=function(){navigator.clipboard.writeText(it[1]).then(function(){btn.textContent="✅ Đã chép!";setTimeout(function(){btn.textContent="📋 Sao chép câu lệnh"},2000)})};
+  box.appendChild(d);});});
+var daysBox=document.getElementById("days"),saved={};
+try{saved=JSON.parse(localStorage.getItem("ai30")||"{}")}catch(e){}
+DAYS.forEach(function(t,i){
+ var d=document.createElement("label");d.className="day"+(saved[i]?" done":"");
+ d.innerHTML="<input type='checkbox' "+(saved[i]?"checked":"")+"><span><b>Ngày "+(i+1)+":</b> "+esc(t)+"</span>";
+ d.querySelector("input").onchange=function(e){saved[i]=e.target.checked;d.classList.toggle("done",e.target.checked);
+  try{localStorage.setItem("ai30",JSON.stringify(saved))}catch(x){}upd()};
+ daysBox.appendChild(d);});
+function upd(){var n=Object.keys(saved).filter(function(k){return saved[k]}).length;
+ document.getElementById("pfill").style.width=(n/30*100)+"%";
+ document.getElementById("ptext").innerHTML="<b>"+n+" / 30 ngày</b>"+(n===30?" — Chị làm trọn 30 ngày rồi, giỏi lắm! 🎉":"");}
+upd();
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+var items=[];document.querySelectorAll("section").forEach(function(s){
+ var h=s.querySelector("h2");if(h)items.push({t:h.textContent,id:s.id})});
+Object.keys(P).forEach(function(k){P[k].forEach(function(it,i){items.push({t:it[0],id:k+"-"+i})})});
+DAYS.forEach(function(t,i){items.push({t:"Ngày "+(i+1)+": "+t,id:"lotrinh"})});
+document.getElementById("q").addEventListener("input",function(e){
+ var q=norm(e.target.value.trim()),box=document.getElementById("results");box.innerHTML="";
+ if(q.length<2)return;
+ items.filter(function(it){return norm(it.t).indexOf(q)>-1}).slice(0,8).forEach(function(it){
+  var a=document.createElement("a");a.href="#"+it.id;a.textContent=it.t;box.appendChild(a);});});
+var sizes=[16,18,21,25];
+function setFont(i){document.body.style.fontSize=sizes[i]+"px"}
+function toggleFull(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen()}
+var rate=1;
+document.querySelectorAll(".spd").forEach(function(b){b.onclick=function(){rate=parseFloat(b.dataset.r);
+ document.querySelectorAll(".spd").forEach(function(x){x.classList.remove("on")});b.classList.add("on")}});
+function readPage(){stopRead();var txt=document.querySelector(".wrap").innerText;
+ var u=new SpeechSynthesisUtterance(txt);u.lang="vi-VN";u.rate=rate;
+ u.onend=function(){document.getElementById("reading").style.display="none"};
+ document.getElementById("reading").style.display="inline-block";speechSynthesis.speak(u)}
+function pauseRead(){if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()}
+function stopRead(){speechSynthesis.cancel();document.getElementById("reading").style.display="none"}
+</script></body></html>
