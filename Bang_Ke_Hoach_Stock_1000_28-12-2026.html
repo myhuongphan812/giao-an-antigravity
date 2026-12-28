@@ -98,9 +98,34 @@ ul{padding-left:1.2em}li{margin:.45em 0}
 <script>
 let base=19;
 function setFs(d){base=d===0?19:Math.min(30,Math.max(15,base+d));document.documentElement.style.setProperty('--fs',base+'px');}
-let paused=false;
-function speak(){stopSpeak();const u=new SpeechSynthesisUtterance(document.getElementById('content').innerText);u.lang='vi-VN';u.rate=parseFloat(document.getElementById('rate').value);u.onstart=()=>status('🔊 Đang đọc…');u.onend=()=>status('');speechSynthesis.speak(u);}
-function pauseSpeak(){if(!speechSynthesis.speaking)return;if(paused){speechSynthesis.resume();paused=false;status('🔊 Đang đọc…');}else{speechSynthesis.pause();paused=true;status('⏸ Tạm dừng');}}
-function stopSpeak(){speechSynthesis.cancel();paused=false;status('');}
+let chunks=[],idx=0,reading=false,paused=false,gen=0,keepAlive=null;
 function status(t){document.getElementById('status').textContent=t;}
+function pickVoice(){try{const vs=speechSynthesis.getVoices()||[];return vs.find(v=>/^vi([-_]|$)/i.test(v.lang||'')&&v.localService)||vs.find(v=>/^vi([-_]|$)/i.test(v.lang||''))||null;}catch(e){return null;}}
+if('speechSynthesis' in window&&speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',pickVoice);
+function cleanText(t){return t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}⭐💎▶⏸⏹🔊]/gu,' ')
+ .replace(/-\$([\d,]+)/g,'âm $1 đô la').replace(/\$([\d,]+)/g,(m,n)=>n.replace(/,/g,'.')+' đô la')
+ .replace(/([+-]?\d+)%/g,'$1 phần trăm').replace(/ETF/g,'quỹ E T F').replace(/\s+/g,' ').trim();}
+function makeChunks(){const raw=document.getElementById('content').innerText||'';const out=[];
+ raw.split(/\n+/).forEach(line=>{cleanText(line).split(/(?<=[.!?;:])\s+/).forEach(s=>{s=s.trim();while(s.length>160){let cut=s.lastIndexOf(',',160);if(cut<60)cut=s.lastIndexOf(' ',160);if(cut<60)cut=160;out.push(s.slice(0,cut).trim());s=s.slice(cut).replace(/^[, ]+/,'').trim();}if(s)out.push(s);});});
+ return out.filter(Boolean);}
+function speakNext(myGen){if(myGen!==gen||paused)return;
+ if(idx>=chunks.length){reading=false;clearInterval(keepAlive);status('✅ Đọc xong');return;}
+ const u=new SpeechSynthesisUtterance(chunks[idx]);u.lang='vi-VN';const v=pickVoice();if(v)u.voice=v;
+ u.rate=parseFloat(document.getElementById('rate').value)||1;
+ u.onstart=()=>{if(myGen===gen)status('🔊 Đang đọc… câu '+(idx+1)+'/'+chunks.length);};
+ u.onend=()=>{if(myGen!==gen||paused)return;idx++;speakNext(myGen);};
+ u.onerror=e=>{if(myGen!==gen||paused)return;const err=(e&&e.error)||'';
+   if(err==='canceled'||err==='interrupted')return;
+   reading=false;clearInterval(keepAlive);status('⚠️ Máy chưa đọc được. Chị mở loa, tắt im lặng rồi bấm Nghe đọc lại.');};
+ speechSynthesis.speak(u);}
+function speak(){if(!('speechSynthesis' in window)){status('⚠️ Máy này không hỗ trợ đọc. Chị đọc chữ trên trang giúp em.');return;}
+ gen++;const myGen=gen;speechSynthesis.cancel();paused=false;reading=true;chunks=makeChunks();idx=0;
+ status('🔊 Đang đọc…');clearInterval(keepAlive);
+ keepAlive=setInterval(()=>{if(reading&&!paused&&speechSynthesis.paused)speechSynthesis.resume();},5000);
+ speakNext(myGen);}
+function pauseSpeak(){if(!reading)return;
+ if(paused){paused=false;gen++;status('🔊 Đang đọc…');speakNext(gen);}
+ else{paused=true;gen++;speechSynthesis.cancel();status('⏸ Tạm dừng — bấm Tạm dừng nữa để đọc tiếp');}}
+function stopSpeak(){gen++;reading=false;paused=false;idx=0;clearInterval(keepAlive);if('speechSynthesis' in window)speechSynthesis.cancel();status('');}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reading&&!paused&&'speechSynthesis' in window)speechSynthesis.resume();});
 </script></body></html>
