@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng Kế Hoạch Stock $1,000 — Myhuong Phan</title>
+<style>
+:root{--fs:19px}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#fff8ec;color:#241a0d;font-size:var(--fs);line-height:1.55}
+header{background:linear-gradient(135deg,#ffdf8e,#ffb84d);padding:26px 18px;text-align:center}
+h1{margin:0;font-size:1.7em}h2{margin:.2em 0 .5em;font-size:1.3em}
+.bar{position:sticky;top:0;background:#fff;border-bottom:2px solid #f0d9a8;padding:8px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;z-index:5}
+button{font-size:1em;padding:9px 15px;border:2px solid #b7791f;background:#fff7e0;border-radius:12px;cursor:pointer;font-weight:700}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;border:2px solid #f0d9a8;border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+.big{font-size:2.2em;font-weight:900;color:#8a5a00}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.opt{border:3px solid #e8c97a;border-radius:18px;padding:16px;background:#fffdf6}
+.opt.best{border-color:#2e9e5b;background:#f2fff6}
+.amt{font-size:1.9em;font-weight:900}
+.bar2{height:20px;background:#eee;border-radius:10px;overflow:hidden;display:flex;margin:10px 0}
+.bar2 i{display:block;height:100%}
+ul{padding-left:1.2em}li{margin:.45em 0}
+.warn{background:#fff1f1;border-color:#e8a0a0}
+.wait{display:inline-block;background:#b7791f;color:#fff;font-weight:900;padding:6px 18px;border-radius:999px;font-size:1.2em}
+@media print{.bar{display:none}}
+</style></head><body>
+<header><h1>💎 Bảng Kế Hoạch Stock $1,000</h1><p>Myhuong Phan — 28/12/2026</p><p class="wait">WAIT — chờ chị chọn Option</p></header>
+<div class="bar">
+<button onclick="setFs(-2)">A-</button><button onclick="setFs(0)">A</button><button onclick="setFs(3)">A+</button><button onclick="setFs(6)">A++</button>
+<button onclick="speak()">▶ Nghe đọc</button><button onclick="pauseSpeak()">⏸ Tạm dừng</button><button onclick="stopSpeak()">⏹ Dừng</button>
+<select id="rate" aria-label="Tốc độ"><option value="0.85">0.85x</option><option value="1" selected>1.0x</option><option value="1.15">1.15x</option><option value="1.3">1.3x</option></select>
+<span id="status"></span></div>
+<main id="content">
+<section class="card"><h2>Mục lục</h2><ul><li>Luật chị đã chốt</li><li>3 Option chia tiền</li><li>Cách vào tiền từng bước</li><li>Hội đồng kiểm tra mỗi ngày</li><li>Báo cáo cho chị</li><li>Rủi ro nói thẳng</li></ul>
+<p class="big">$1,000</p><p>Túi riêng, tách khỏi tiền nhà, 3 hũ, hưu trí. Chưa mua gì hết.</p></section>
+
+<section class="card"><h2>1. Luật chị đã chốt — không đổi</h2><ul>
+<li>Chị duyệt mới mua. Không có chữ “mua” = không mua.</li>
+<li>Hiện tại: <b>WAIT — chờ</b>.</li>
+<li>CẤM: đòn bẩy, quyền chọn, vay ký quỹ, cổ phiếu penny, tiền ảo.</li>
+<li>Dừng lỗ tổng <b>-$200</b>: túi còn <b>$800</b> là dừng, họp lại. Không nạp gỡ.</li>
+<li>Không hứa lời.</li></ul></section>
+
+<section class="card"><h2>2. Ba Option chia tiền</h2><div class="grid">
+<div class="opt best"><h3>⭐ Option 1 — em đề xuất</h3><p class="amt">$800 + $200</p><div class="bar2"><i style="width:80%;background:#2e9e5b"></i><i style="width:20%;background:#f4c542"></i></div><p>$800 quỹ ETF rộng, $200 tiền mặt chờ. Ít canh, ít đau đầu.</p></div>
+<div class="opt"><h3>Option 2 — vừa giữ vừa học</h3><p class="amt">$700 + $200 + $100</p><div class="bar2"><i style="width:70%;background:#2e9e5b"></i><i style="width:20%;background:#4a90d9"></i><i style="width:10%;background:#f4c542"></i></div><p>$700 ETF, $200 cho 2 công ty lớn ($100/công ty), $100 tiền mặt.</p></div>
+<div class="opt"><h3>Option 3 — đơn giản nhất</h3><p class="amt">$900 + $100</p><div class="bar2"><i style="width:90%;background:#2e9e5b"></i><i style="width:10%;background:#f4c542"></i></div><p>$900 ETF rộng, $100 tiền mặt. Gần như không phải làm gì.</p></div>
+</div><p>Chị chọn Option mấy, em làm theo Option đó. Chưa chọn = vẫn WAIT.</p></section>
+
+<section class="card"><h2>3. Cách vào tiền từng bước</h2><ol>
+<li>Chị chọn Option và số tiền.</li><li>Em kiểm tra giá thật, phí, báo mã/giá/số lượng/tổng.</li>
+<li>Chị gật lần cuối trên con số cụ thể.</li><li>Vào chia 2 đợt, cách nhau ít nhất 2 tuần.</li>
+<li>Ghi sổ: ngày, mã, giá, số lượng, tổng tiền.</li>
+<li>Không mua lúc hoảng loạn, không mua vì nghe hô.</li></ol></section>
+
+<section class="card"><h2>4. Hội đồng kiểm tra mỗi ngày</h2><ul>
+<li>Thứ Hai–thứ Sáu: giá túi so với $1,000 gốc.</li><li>Tin lớn ảnh hưởng mã đang giữ.</li>
+<li>Khoảng cách tới mốc $800.</li><li>Không có việc cần chị quyết thì không làm phiền.</li>
+<li>Cuối tuần tóm tắt, cuối tháng rà soát.</li></ul></section>
+
+<section class="card"><h2>5. Báo cáo cho chị — 4 dòng số to</h2><ol>
+<li>Túi hôm nay: <b>$____</b> (gốc $1,000)</li><li>Đang giữ: mã gì, bao nhiêu tiền</li>
+<li>Tình hình: 1 câu dễ hiểu</li><li>Cần chị quyết: Có / Không, kèm Option 1/2/3</li></ol></section>
+
+<section class="card warn"><h2>6. Rủi ro nói thẳng</h2><ul>
+<li>Có thể lỗ. ETF cũng xuống khi thị trường xuống.</li><li>Chạm $800 là dừng, không nạp thêm gỡ.</li>
+<li>Không vay nên không lỗ hơn tiền trong túi.</li><li>Chỉ bỏ tiền không cần đụng ít nhất 1 năm.</li>
+<li>Bán có lời có thể đóng thuế phần lời.</li><li>Ai hứa lời chắc, lời nhanh — bỏ qua.</li></ul>
+<p><b>Trạng thái: WAIT — chờ chị chọn Option 1 / 2 / 3. Chưa mua gì. Không hứa lời.</b></p></section>
+</main>
+<script>
+let base=19;
+function setFs(d){base=d===0?19:Math.min(30,Math.max(15,base+d));document.documentElement.style.setProperty('--fs',base+'px');}
+let paused=false;
+function speak(){stopSpeak();const u=new SpeechSynthesisUtterance(document.getElementById('content').innerText);u.lang='vi-VN';u.rate=parseFloat(document.getElementById('rate').value);u.onstart=()=>status('🔊 Đang đọc…');u.onend=()=>status('');speechSynthesis.speak(u);}
+function pauseSpeak(){if(!speechSynthesis.speaking)return;if(paused){speechSynthesis.resume();paused=false;status('🔊 Đang đọc…');}else{speechSynthesis.pause();paused=true;status('⏸ Tạm dừng');}}
+function stopSpeak(){speechSynthesis.cancel();paused=false;status('');}
+function status(t){document.getElementById('status').textContent=t;}
+</script></body></html>
