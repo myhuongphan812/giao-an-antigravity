@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Giáo Án: Bộ Não Thứ Hai Với Gemini &amp; ChatGPT — Công Thức RISEN | Myhuong Phan</title>
+<meta name="description" content="Giáo án thực hành cho học viên người lớn: xây bộ não thứ hai với Gemini và ChatGPT, giao việc chuẩn xác bằng công thức RISEN. Soạn bài, học thi, viết nội dung, lên kế hoạch và kiểm chứng chất lượng." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --scale:1;
+    --bg:#f4f8ff;
+    --paper:#ffffff;
+    --ink:#12233f;
+    --ink-soft:#33475f;
+    --primary:#1d4ed8;
+    --primary-dark:#173a8f;
+    --teal:#0b7285;
+    --coral:#bf3d0c;
+    --amber:#b7791f;
+    --fill:#ffe58a;
+    --fill-ink:#4a3200;
+    --line:#c9d8f2;
+    --soft-blue:#e8f0fe;
+    --soft-teal:#e2f4f6;
+    --soft-coral:#fdeee8;
+    --soft-amber:#fff6dd;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(18,35,63,.10);
+  }
+  *{box-sizing:border-box}
+  html{font-size:calc(16px * var(--scale));scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1.0625rem;line-height:1.75;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font-family:inherit}
+  button{min-height:40px;cursor:pointer}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- Cover ---------- */
+  .cover{
+    margin:18px 0 0;border-radius:26px;color:#fff;overflow:hidden;position:relative;
+    background:linear-gradient(125deg,#123a8f 0%,#1d4ed8 52%,#0b7285 100%);
+    box-shadow:var(--shadow);padding:2rem 1.6rem 1.8rem;
+  }
+  .cover .motif{position:absolute;right:-30px;top:-30px;width:280px;height:280px;opacity:.35;pointer-events:none}
+  .cover .kicker{display:inline-block;background:#ffd43b;color:#3d2c00;font-weight:800;font-size:.82rem;letter-spacing:.06em;padding:4px 14px;border-radius:999px;text-transform:uppercase}
+  .cover h1{font-size:2.15rem;line-height:1.28;margin:.7rem 0 .5rem;font-weight:900;max-width:16em;position:relative}
+  .cover .sub{font-size:1.12rem;line-height:1.65;margin:0 0 1rem;max-width:36em;color:#eaf2ff;position:relative}
+  .cover .meta{font-size:.98rem;color:#dbeafe;position:relative}
+  .cover .meta strong{color:#fff}
+  .cover-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:1.1rem;position:relative}
+  .btn{
+    border:2px solid transparent;border-radius:999px;padding:9px 20px;
+    font-size:15px;font-weight:700;line-height:1.3;background:#fff;color:var(--primary-dark);
+  }
+  .btn.coral{background:#ffcf3f;color:#4a3200}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+  .btn:active{transform:translateY(1px)}
+
+  .goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 0}
+  .goal{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+  .goal .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;font-size:1rem;margin-bottom:.45rem}
+  .goal:nth-child(2) .num{background:var(--teal)}
+  .goal:nth-child(3) .num{background:var(--coral)}
+  .goal h3{margin:0 0 .3rem;font-size:1.05rem}
+  .goal p{margin:0;color:var(--ink-soft);font-size:.97rem;line-height:1.6}
+
+  /* ---------- Table of contents ---------- */
+  .toc{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;margin:18px 0 0;box-shadow:var(--shadow)}
+  .toc h2{margin:0 0 .6rem;font-size:1.25rem;color:var(--primary-dark)}
+  .toc ol{margin:0;padding-left:1.4rem}
+  .toc li{margin:.28rem 0}
+  .toc a{color:var(--primary);font-weight:600;text-decoration:none;display:inline-block;padding:4px 2px}
+  .toc a:hover{text-decoration:underline}
+  .toc .note{margin:.7rem 0 0;color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- Sticky toolbar ---------- */
+  .toolbar{
+    position:sticky;top:0;z-index:50;margin:18px -16px 0;padding:10px 16px 12px;
+    background:rgba(244,248,255,.96);border-bottom:2px solid var(--line);
+    backdrop-filter:blur(6px);font-size:14px;line-height:1.45;
+  }
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
+  .tab{
+    border:1.5px solid var(--primary);background:#fff;color:var(--primary-dark);
+    border-radius:999px;padding:7px 15px;font-size:14px;font-weight:700;
+  }
+  .tab[aria-selected="true"]{background:var(--primary);color:#fff}
+  .toolrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+  .searchbox{flex:1 1 200px;display:flex;gap:7px}
+  .searchbox input{
+    flex:1;min-width:0;min-height:40px;border:1.5px solid var(--line);border-radius:999px;
+    padding:8px 16px;font-size:15px;background:#fff;color:var(--ink);
+  }
+  .tool{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;
+  }
+  .tool[aria-pressed="true"]{background:var(--primary-dark);color:#fff;border-color:var(--primary-dark)}
+  .count{font-weight:700;color:var(--teal);white-space:nowrap}
+  .audiorow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:9px;background:var(--soft-teal);border:1.5px solid #a9d8de;border-radius:16px;padding:8px 10px}
+  .audio-main{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .rate[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:#fff}
+  .reading-status{font-weight:700;color:var(--primary-dark)}
+  .reading-status .dot{display:none;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:6px;vertical-align:baseline}
+  .reading-status.on .dot{display:inline-block;animation:pulse 1.1s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.reading-status.on .dot{animation:none}}
+
+  /* ---------- Sections ---------- */
+  section.lesson{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:1.6rem 1.5rem;margin:22px 0 0;box-shadow:var(--shadow);scroll-margin-top:190px}
+  section.lesson[hidden]{display:none}
+  .part-tag{display:inline-block;background:var(--soft-blue);color:var(--primary-dark);font-weight:800;font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;padding:3px 13px;border-radius:999px}
+  section.lesson h2{font-size:1.65rem;line-height:1.35;margin:.55rem 0 .6rem;color:var(--primary-dark);font-weight:900}
+  section.lesson h3{font-size:1.22rem;margin:1.5rem 0 .45rem;color:var(--ink);font-weight:800}
+  section.lesson p{margin:.55rem 0}
+  section.lesson ul,section.lesson ol{margin:.5rem 0;padding-left:1.45rem}
+  section.lesson li{margin:.35rem 0}
+  .lead{font-size:1.1rem;color:var(--ink-soft)}
+  .anchor{
+    margin:1.3rem 0 0;background:linear-gradient(120deg,#123a8f,#0b7285);color:#fff;
+    border-radius:16px;padding:1rem 1.25rem;font-size:1.12rem;font-weight:700;line-height:1.6;
+  }
+  .anchor span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#ffd43b;font-weight:800;margin-bottom:.25rem}
+  .callout{border-radius:16px;padding:.95rem 1.15rem;margin:1rem 0;border:1.5px solid}
+  .callout p{margin:.3rem 0}
+  .callout.warn{background:var(--soft-coral);border-color:#f3b49c}
+  .callout.tip{background:var(--soft-amber);border-color:#ecd28a}
+  .callout.safe{background:var(--soft-teal);border-color:#a9d8de}
+  .callout strong.head{display:block;margin-bottom:.2rem}
+
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0}
+  .level{border:2px solid var(--line);border-radius:var(--radius);padding:1.05rem 1.1rem;background:#fff}
+  .level .lv{font-size:.8rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+  .level h3{margin:.25rem 0 .4rem;font-size:1.18rem}
+  .level p,.level li{font-size:.97rem;line-height:1.62}
+  .level ul{padding-left:1.2rem}
+  .level.l1{border-color:#a9c2f5}.level.l1 .lv{color:var(--primary)}
+  .level.l2{border-color:#7fc6cf}.level.l2 .lv{color:var(--teal)}
+  .level.l3{border-color:#f3a98c}.level.l3 .lv{color:var(--coral)}
+  .level .sign{margin-top:.6rem;background:var(--bg);border-radius:12px;padding:.55rem .8rem;font-size:.93rem}
+
+  .risen{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:1rem 0}
+  .risen .cell{border-radius:var(--radius);padding:1rem;color:#fff}
+  .risen .letter{font-size:2rem;font-weight:900;line-height:1}
+  section.lesson .risen .cell h3{color:#fff;margin:.35rem 0 .3rem;font-size:1.05rem}
+  .risen p{margin:0;font-size:.93rem;line-height:1.58;color:#ffffff}
+  .risen .r{background:#1d4ed8}.risen .i{background:#0b7285}.risen .s{background:#1e7a34}
+  .risen .e{background:#8f5e08}.risen .n{background:#bf3d0c}
+
+  .compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:1rem 0}
+  .compare .box{border-radius:var(--radius);padding:1rem 1.1rem;border:2px solid}
+  .compare .weak{border-color:#f3b49c;background:var(--soft-coral)}
+  .compare .strong{border-color:#8fd0a5;background:#eafaf0}
+  .compare h3{margin-top:0}
+  .compare p{font-size:.98rem}
+
+  /* ---------- Prompt cards ---------- */
+  .group-title{margin:1.8rem 0 .2rem;font-size:1.3rem;color:var(--teal);font-weight:900}
+  .group-sub{margin:0 0 .4rem;color:var(--ink-soft);font-size:.97rem}
+  .prompt-card{border:2px solid var(--line);border-radius:var(--radius);margin:14px 0;overflow:hidden;background:#fff}
+  .prompt-card[hidden]{display:none}
+  .prompt-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;background:var(--soft-blue);padding:.7rem 1rem}
+  .prompt-head h4{margin:0;font-size:1.05rem;color:var(--primary-dark);font-weight:800}
+  .prompt-head .no{background:var(--primary);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:800;margin-right:8px;white-space:nowrap}
+  .copy-btn{background:var(--teal);color:#fff;border:none;border-radius:999px;padding:8px 18px;font-size:14px;font-weight:800;white-space:nowrap}
+  .copy-btn.done{background:#1e7a34}
+  .prompt-body{padding:1rem 1.15rem;font-size:1rem;line-height:1.72}
+  .prompt-body p{margin:.45rem 0}
+  .tag{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;height:1.7em;border-radius:8px;color:#fff;font-weight:900;font-size:.9em;margin-right:.45em;vertical-align:-.35em;padding:0 .3em}
+  .tag.r{background:#1d4ed8}.tag.i{background:#0b7285}.tag.s{background:#1e7a34}
+  .tag.e{background:#8f5e08}.tag.n{background:#bf3d0c}
+  mark.fill{background:var(--fill);color:var(--fill-ink);font-weight:700;border-radius:6px;padding:0 .3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .prompt-note{padding:0 1.15rem 1rem;color:var(--ink-soft);font-size:.94rem}
+  .prompt-note p{margin:0}
+  .reading-now{outline:3px solid var(--coral);outline-offset:3px;border-radius:12px}
+
+  .checklist{list-style:none;padding-left:0}
+  .checklist li{padding:.45rem 0 .45rem 2.1rem;position:relative;border-bottom:1px dashed var(--line)}
+  .checklist li:last-child{border-bottom:none}
+  .checklist li::before{content:"✓";position:absolute;left:0;top:.4rem;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .steps{counter-reset:step;list-style:none;padding-left:0}
+  .steps>li{counter-increment:step;padding:.5rem 0 .5rem 3rem;position:relative}
+  .steps>li::before{content:counter(step);position:absolute;left:0;top:.45rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--primary);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+  footer{margin:30px 0 0;text-align:center;color:var(--ink-soft);font-size:.95rem}
+  footer .name{font-weight:800;color:var(--primary-dark);font-size:1.05rem}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,20px);background:var(--ink);color:#fff;font-weight:700;font-size:15px;
+    padding:12px 22px;border-radius:24px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .top-btn{
+    position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:48px;height:48px;border-radius:50%;border:none;background:var(--primary);color:#fff;
+    font-size:20px;font-weight:900;box-shadow:var(--shadow);z-index:60;
+  }
+  @media (max-width:640px){
+    .toolbar{position:static}
+    .tab{padding:6px 12px;font-size:13.5px}
+    section.lesson{scroll-margin-top:16px}
+  }
+  @media (max-width:560px){
+    .cover{padding:1.5rem 1.15rem 1.4rem}
+    .cover h1{font-size:1.72rem}
+    section.lesson{padding:1.25rem 1.05rem}
+    section.lesson h2{font-size:1.42rem}
+    .prompt-head{flex-direction:column;align-items:flex-start}
+    .copy-btn{width:100%}
+  }
+  .print-banner{display:none}
+  body.print-mode{background:#fff}
+  body.print-mode .print-banner{
+    display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    position:sticky;top:0;z-index:70;background:#fff6dd;border:2px solid #ecd28a;border-radius:16px;
+    padding:12px 16px;margin:14px 0 0;font-size:15px;line-height:1.55;
+  }
+  body.print-mode .toolbar,body.print-mode .goals,body.print-mode .toc,
+  body.print-mode .copy-btn,body.print-mode .cover-actions,body.print-mode .top-btn{display:none !important}
+  body.print-mode section.lesson{box-shadow:none}
+  @media print{
+    .toolbar,.top-btn,.toast,.copy-btn,.cover-actions,.print-banner{display:none !important}
+    body{background:#fff;font-size:12pt}
+    .wrap{max-width:none;padding:0}
+    .cover{background:#fff;color:#000;box-shadow:none;border:2px solid #000}
+    .cover .sub,.cover .meta{color:#000}
+    .cover .kicker{background:#fff;border:1.5px solid #000;color:#000}
+    section.lesson{box-shadow:none;border:1px solid #999;break-inside:avoid-page}
+    section.lesson[hidden]{display:block !important}
+    .prompt-card[hidden]{display:block !important}
+    .anchor{background:#fff;color:#000;border:2px solid #000}
+    .anchor span{color:#000}
+    .risen .cell{background:#fff;color:#000;border:1.5px solid #000}
+    .risen h3,.risen p{color:#000}
+    mark.fill{background:#ffe58a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="print-banner" role="note">
+    <span><strong>Chế độ in / PDF:</strong> trên máy tính bấm <strong>Ctrl + P</strong> rồi chọn “Lưu thành PDF”; trên điện thoại mở menu trình duyệt → <strong>In</strong> hoặc <strong>Chia sẻ → In</strong>. Trang đã hiện đầy đủ cả 6 phần, bỏ thanh công cụ.</span>
+    <button class="tool" type="button" id="print-exit">Thoát chế độ in</button>
+  </div>
+
+  <!-- ================= COVER ================= -->
+  <header class="cover" id="trang-bia">
+    <svg class="motif" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <g stroke="#ffffff" stroke-width="1.6" fill="none">
+        <path d="M100 100 L40 45 M100 100 L160 40 M100 100 L170 130 M100 100 L55 160 M100 100 L100 25 M40 45 L100 25 L160 40 M55 160 L170 130"/>
+      </g>
+      <g fill="#ffd43b">
+        <circle cx="100" cy="100" r="13"/><circle cx="40" cy="45" r="8"/><circle cx="160" cy="40" r="8"/>
+        <circle cx="170" cy="130" r="8"/><circle cx="55" cy="160" r="8"/><circle cx="100" cy="25" r="7"/>
+      </g>
+    </svg>
+    <span class="kicker">Giáo án thực hành</span>
+    <h1>Bộ não thứ hai với Gemini &amp; ChatGPT</h1>
+    <p class="sub">Giao việc chuẩn xác bằng công thức <strong>RISEN</strong> — để AI nhớ đúng việc của mình, làm đúng ý mình, và trả kết quả dùng được ngay trong đời sống, công việc, học thi và làm nội dung.</p>
+    <p class="meta">Người soạn: <strong>Myhuong Phan</strong> · Ngày 28/12/2026 · Dành cho học viên người lớn, học qua Zoom hoặc tự học</p>
+    <div class="cover-actions">
+      <button class="btn coral" type="button" id="cover-listen">▶ Nghe giới thiệu</button>
+      <button class="btn ghost" type="button" data-goto="phan-1">Bắt đầu Phần 1</button>
+    </div>
+  </header>
+
+  <div class="goals" aria-label="Mục tiêu bài học">
+    <div class="goal"><span class="num">1</span><h3>Hiểu đúng 3 cấp độ</h3><p>Biết mình đang dùng AI ở cấp nào và cần làm gì để lên cấp tiếp theo.</p></div>
+    <div class="goal"><span class="num">2</span><h3>Giao việc bằng RISEN</h3><p>Viết một câu lệnh đủ 5 phần R – I – S – E – N trong dưới 3 phút.</p></div>
+    <div class="goal"><span class="num">3</span><h3>Có bộ mẫu dùng ngay</h3><p>12 câu lệnh mẫu cho soạn bài, học thi Life, viết Facebook, lên kế hoạch, kiểm chứng.</p></div>
+  </div>
+
+  <nav class="toc" aria-label="Mục lục giáo án">
+    <h2>Mục lục</h2>
+    <ol>
+      <li><a href="#phan-1" data-goto="phan-1">Phần 1 — Ba cấp độ dùng AI: từ hỏi đáp đến bộ não thứ hai</a></li>
+      <li><a href="#phan-2" data-goto="phan-2">Phần 2 — Bắt mạch để AI hiểu mình: hồ sơ cá nhân hóa và bảo mật</a></li>
+      <li><a href="#phan-3" data-goto="phan-3">Phần 3 — Công thức RISEN: giao việc chuẩn xác trong 5 dòng</a></li>
+      <li><a href="#phan-4" data-goto="phan-4">Phần 4 — Thư viện 12 câu lệnh mẫu (sao chép, điền chỗ vàng, gửi)</a></li>
+      <li><a href="#phan-5" data-goto="phan-5">Phần 5 — Bài tập thực hành trong buổi và thử thách 7 ngày</a></li>
+      <li><a href="#phan-6" data-goto="phan-6">Phần 6 — Tổng kết, câu neo và việc làm ngay hôm nay</a></li>
+    </ol>
+    <p class="note">Cách dùng trang này: bấm tab để mở từng phần, dùng ô tìm nhanh để lọc câu lệnh, bấm <strong>A++</strong> để chữ thật lớn khi trình chiếu, và bấm <strong>Nghe từ đầu</strong> để nghe đọc toàn bài. Chỗ tô vàng <mark class="fill">[như thế này]</mark> là chỗ mình tự điền thông tin của mình vào.</p>
+  </nav>
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar" id="toolbar">
+    <div class="tabs" role="tablist" aria-label="Các phần của giáo án">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-tab="all">Tất cả</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-1">Phần 1: 3 cấp độ</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-2">Phần 2: Hồ sơ &amp; bảo mật</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-3">Phần 3: RISEN</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-4">Phần 4: Câu lệnh mẫu</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-5">Phần 5: Thực hành</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="phan-6">Phần 6: Câu neo</button>
+    </div>
+    <div class="toolrow">
+      <div class="searchbox">
+        <input type="search" id="search" placeholder="Tìm nhanh câu lệnh: soạn bài, học thi, facebook…" aria-label="Tìm nhanh câu lệnh" />
+        <button class="tool" type="button" id="search-clear" hidden>Xóa</button>
+      </div>
+      <span class="count" id="search-count" aria-live="polite"></span>
+      <button class="tool font-btn" type="button" data-scale="0.92" aria-pressed="false" aria-label="Chữ nhỏ hơn">A-</button>
+      <button class="tool font-btn" type="button" data-scale="1" aria-pressed="true" aria-label="Chữ thường">A</button>
+      <button class="tool font-btn" type="button" data-scale="1.16" aria-pressed="false" aria-label="Chữ lớn">A+</button>
+      <button class="tool font-btn" type="button" data-scale="1.34" aria-pressed="false" aria-label="Chữ rất lớn">A++</button>
+      <button class="tool" type="button" id="fullscreen-btn">⛶ Toàn màn hình</button>
+      <button class="tool" type="button" id="print-btn">🖨 In / PDF</button>
+    </div>
+    <div class="audiorow" aria-label="Nghe đọc giáo án">
+      <button class="tool audio-main" type="button" id="listen-btn">▶ Nghe từ đầu</button>
+      <button class="tool" type="button" id="pause-btn" disabled>⏸ Tạm dừng</button>
+      <button class="tool" type="button" id="stop-btn" disabled>⏹ Dừng</button>
+      <button class="tool rate" type="button" data-rate="0.85" aria-pressed="false">0.85x</button>
+      <button class="tool rate" type="button" data-rate="1" aria-pressed="true">1.0x</button>
+      <button class="tool rate" type="button" data-rate="1.15" aria-pressed="false">1.15x</button>
+      <button class="tool rate" type="button" data-rate="1.3" aria-pressed="false">1.3x</button>
+      <span class="reading-status" id="reading-status" aria-live="polite"><span class="dot"></span><span id="reading-text">Chưa nghe</span></span>
+    </div>
+  </div>
+
+  <!-- ================= PHẦN 1 ================= -->
+  <section class="lesson" id="phan-1" data-title="Phần 1 — Ba cấp độ dùng AI">
+    <span class="part-tag">Phần 1 · Khoảng 15 phút</span>
+    <h2>Ba cấp độ dùng AI: từ hỏi đáp đến bộ não thứ hai</h2>
+    <p class="lead" data-read>“Bộ não thứ hai” không phải là một ứng dụng thần kỳ. Đó là cách mình tổ chức AI thành một người trợ lý nhớ việc: AI giữ thông tin nền, giữ các mẫu câu lệnh, giữ quy trình lặp lại — còn mình giữ quyết định cuối cùng. Cùng một Gemini hay ChatGPT, cách giao việc khác nhau sẽ cho kết quả khác nhau một trời một vực.</p>
+
+    <div class="levels">
+      <div class="level l1">
+        <span class="lv">Cấp độ 1</span>
+        <h3>Hỏi đáp — AI như cuốn từ điển</h3>
+        <p data-read>Mình hỏi một câu ngắn, AI trả lời một đoạn chung chung. Mỗi lần mở cuộc trò chuyện mới là AI “quên” hết, mình phải giải thích lại từ đầu.</p>
+        <ul>
+          <li>Ví dụ: “Viết cho tôi một bài Facebook hay.”</li>
+          <li>Kết quả: đọc được nhưng không giống giọng mình, sửa rất lâu.</li>
+        </ul>
+        <p class="sign"><strong>Dấu hiệu đang ở cấp 1:</strong> câu lệnh chỉ có một dòng và không nhắc gì về bản thân mình.</p>
+      </div>
+      <div class="level l2">
+        <span class="lv">Cấp độ 2</span>
+        <h3>Giao việc — AI như trợ lý</h3>
+        <p data-read>Mình giao việc có vai trò, có bước đi, có tiêu chuẩn kết quả — chính là công thức RISEN ở Phần 3. AI làm theo đúng khuôn, mình chỉ cần kiểm tra và chỉnh nhẹ.</p>
+        <ul>
+          <li>Ví dụ: giao viết bài kèm người đọc, độ dài, giọng văn, điều cấm kỵ.</li>
+          <li>Kết quả: dùng được ngay khoảng 80%, tiết kiệm hơn nửa thời gian.</li>
+        </ul>
+        <p class="sign"><strong>Dấu hiệu lên cấp 2:</strong> trước khi gửi, mình tự hỏi “AI đã biết đủ chưa?”.</p>
+      </div>
+      <div class="level l3">
+        <span class="lv">Cấp độ 3</span>
+        <h3>Hệ thống — bộ não thứ hai</h3>
+        <p data-read>Mình có hồ sơ cá nhân hóa, có thư viện câu lệnh mẫu, có quy trình cố định cho việc lặp lại hằng tuần, và có bước kiểm chứng trước khi dùng. AI trở thành một đội ngũ nhỏ làm việc theo nề nếp của mình.</p>
+        <ul>
+          <li>Ví dụ: mỗi tuần dùng đúng một mẫu lên kế hoạch, một mẫu viết bài, một mẫu kiểm chứng.</li>
+          <li>Kết quả: chất lượng ổn định, không phụ thuộc cảm hứng hôm đó.</li>
+        </ul>
+        <p class="sign"><strong>Dấu hiệu lên cấp 3:</strong> việc quen thuộc không còn phải nghĩ lại cách giao.</p>
+      </div>
+    </div>
+
+    <h3>Vì sao nhiều người kẹt ở cấp độ 1?</h3>
+    <p data-read>Không phải vì AI dở, mà vì câu lệnh thiếu ba thứ: AI không biết mình là ai, không biết kết quả tốt trông như thế nào, và không biết điều gì tuyệt đối phải tránh. Thiếu ba thứ đó, AI buộc phải đoán — mà đoán thì thường ra văn mẫu chung chung, đọc nghe “rất AI”, không dùng được cho việc thật.</p>
+    <p data-read>Tin tốt là lên cấp không cần học công nghệ mới. Chỉ cần hai thói quen: một, cho AI biết hồ sơ của mình một lần cho đàng hoàng; hai, giao việc theo khuôn RISEN. Hai thói quen đó là toàn bộ nội dung của buổi học này.</p>
+
+    <div class="callout tip">
+      <strong class="head">Câu hỏi mở đầu buổi học (2 phút)</strong>
+      <p data-read>Hãy tự chấm mình đang ở cấp độ mấy, và nhớ lại một lần AI trả kết quả làm mình thất vọng nhất. Lát nữa, ở Phần 5, mình sẽ lấy chính việc đó ra giao lại bằng RISEN để thấy sự khác biệt.</p>
+    </div>
+
+    <p class="anchor"><span>Câu neo Phần 1</span>AI không đọc được ý nghĩ của tôi. Tôi giao việc rõ đến đâu, AI làm đúng đến đó.</p>
+  </section>
+
+  <!-- ================= PHẦN 2 ================= -->
+  <section class="lesson" id="phan-2" data-title="Phần 2 — Bắt mạch AI hiểu mình, hồ sơ cá nhân hóa và bảo mật">
+    <span class="part-tag">Phần 2 · Khoảng 20 phút</span>
+    <h2>Bắt mạch để AI hiểu mình: hồ sơ cá nhân hóa và bảo mật</h2>
+    <p class="lead" data-read>Trước khi giao việc lớn, hãy “bắt mạch” một lần: cho AI biết mình là ai, đang hướng tới điều gì, thích được trả lời ra sao. Từ đó mọi câu lệnh sau đều ngắn hơn mà đúng hơn, vì nền đã có sẵn.</p>
+
+    <h3>Năm câu hỏi bắt mạch</h3>
+    <ol>
+      <li data-read><strong>Tôi là ai?</strong> Nghề nghiệp, vai trò hiện tại, kinh nghiệm đáng kể nhất — chỉ những điều liên quan đến việc sẽ giao.</li>
+      <li data-read><strong>Tôi đang hướng tới đâu?</strong> Mục tiêu 3 đến 12 tháng tới, viết thành câu cụ thể, có con số nếu được.</li>
+      <li data-read><strong>Giọng của tôi thế nào?</strong> Ấm áp hay thẳng thắn, ngắn gọn hay sâu lắng, dùng tiếng Việt hay song ngữ.</li>
+      <li data-read><strong>Giới hạn của tôi là gì?</strong> Thời gian mỗi ngày, sức khỏe, điều không muốn làm, điều tuyệt đối tránh.</li>
+      <li data-read><strong>Tôi thích nhận kết quả dạng nào?</strong> Bảng, danh sách bước, đoạn văn sẵn sàng đăng, hay câu hỏi trắc nghiệm.</li>
+    </ol>
+
+    <h3>Hồ sơ cá nhân hóa gồm những gì?</h3>
+    <p data-read>Hồ sơ tốt chỉ dài khoảng một trang, gồm sáu mục: vai trò và kinh nghiệm; mục tiêu hiện tại; người mình phục vụ hoặc người đọc của mình; giọng văn và từ ngữ ưa thích; giới hạn và điều cấm kỵ; định dạng kết quả ưa thích. Viết một lần, lưu lại, dán vào đầu cuộc trò chuyện mới hoặc lưu trong phần cài đặt cá nhân hóa của Gemini và ChatGPT nếu tài khoản của mình có tính năng đó.</p>
+    <p data-read>Quan trọng: hồ sơ là bản tóm tắt để làm việc, không phải lý lịch đầy đủ. Chỉ ghi điều giúp AI làm đúng việc. Điều gì không giúp ích cho công việc thì không cần đưa vào.</p>
+
+    <div class="callout warn">
+      <strong class="head">Bảo mật — bốn điều tuyệt đối không dán vào AI</strong>
+      <p data-read>Một, mật khẩu và mã xác thực. Hai, số tài khoản, số thẻ, giấy tờ tùy thân. Ba, địa chỉ nhà riêng và thông tin riêng tư của người khác. Bốn, tài liệu nội bộ chưa được phép chia sẻ. Khi cần nhắc đến khách hàng hay người thân trong câu lệnh, hãy thay tên thật bằng ký hiệu như [Khách A] hoặc [Người thân 1]. Trước khi bấm gửi, dành năm giây lướt lại câu lệnh một lượt — thói quen nhỏ này bảo vệ mình lâu dài.</p>
+    </div>
+
+    <div class="callout safe">
+      <strong class="head">Nguyên tắc vàng</strong>
+      <p data-read>Chia sẻ đủ để AI hiểu việc, không chia sẻ thừa để lộ đời tư. AI là trợ lý giỏi, nhưng quyết định và trách nhiệm cuối cùng luôn là của mình — nhất là với tiền bạc, sức khỏe và pháp lý, hãy kiểm chứng lại với nguồn chính thức hoặc người có chuyên môn.</p>
+    </div>
+
+    <p data-read>Dưới đây là câu lệnh mẫu đầu tiên của thư viện: nhờ AI phỏng vấn ngược lại mình để dựng hồ sơ. Cách này nhẹ nhàng hơn tự viết, vì AI hỏi từng câu, mình chỉ trả lời ngắn.</p>
+
+    <article class="prompt-card" data-search="ho so ca nhan hoa bat mach phong van gioi thieu ban than profile">
+      <div class="prompt-head">
+        <h4><span class="no">Mẫu 01</span>Dựng hồ sơ cá nhân hóa bằng phỏng vấn ngược</h4>
+        <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+      </div>
+      <div class="prompt-body" data-read>
+        <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là chuyên gia tổ chức công việc, giỏi biến thông tin rời rạc thành hồ sơ làm việc gọn gàng cho một người bận rộn.</p>
+        <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Phỏng vấn tôi để dựng “hồ sơ cá nhân hóa” dùng lâu dài với AI, phục vụ các việc: <mark class="fill">[soạn bài giảng / học thi / viết nội dung / lên kế hoạch]</mark>.</p>
+        <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Hỏi tôi từng câu một, tổng cộng tối đa 8 câu, chờ tôi trả lời rồi mới hỏi tiếp. 2) Khi đủ thông tin, tổng hợp thành hồ sơ một trang gồm: vai trò, mục tiêu, người tôi phục vụ, giọng văn, giới hạn, định dạng kết quả ưa thích. 3) Cuối hồ sơ, viết thêm một đoạn “lời dặn mặc định” ngắn để tôi dán vào mọi cuộc trò chuyện mới.</p>
+        <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Hồ sơ đọc trong 1 phút là hiểu tôi, dùng được ngay, không thừa chữ.</p>
+        <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không hỏi mật khẩu, số tài khoản, địa chỉ nhà hay thông tin riêng tư của người khác. Chỗ nào tôi chưa trả lời, để trống và ghi “chưa có”, tuyệt đối không tự bịa.</p>
+      </div>
+      <div class="prompt-note"><p>Cách dùng: dán vào Gemini hoặc ChatGPT, trả lời từng câu bằng giọng nói nếu ngại gõ. Xong, lưu hồ sơ vào ghi chú điện thoại để dùng lại.</p></div>
+    </article>
+
+    <p class="anchor"><span>Câu neo Phần 2</span>Cho AI biết đủ để hiểu việc — giữ lại đủ để an toàn cho mình.</p>
+  </section>
+
+  <!-- ================= PHẦN 3 ================= -->
+  <section class="lesson" id="phan-3" data-title="Phần 3 — Công thức RISEN">
+    <span class="part-tag">Phần 3 · Khoảng 20 phút</span>
+    <h2>Công thức RISEN: giao việc chuẩn xác trong 5 dòng</h2>
+    <p class="lead" data-read>RISEN là khuôn năm dòng cho một câu lệnh hoàn chỉnh. Mỗi dòng trả lời một câu hỏi mà AI luôn cần biết. Thiếu dòng nào, AI phải đoán phần đó — và đó thường là chỗ kết quả lệch ý nhất.</p>
+
+    <div class="risen">
+      <div class="cell r"><div class="letter">R</div><h3>Role — Vai trò</h3><p data-read>AI đóng vai ai? Một vai cụ thể kéo theo vốn từ và cách nghĩ đúng nghề. “Bạn là giáo viên giàu kinh nghiệm dạy người lớn” khác hẳn “bạn là trợ lý”.</p></div>
+      <div class="cell i"><div class="letter">I</div><h3>Instructions — Nhiệm vụ</h3><p data-read>Làm việc gì, cho ai, về chủ đề nào? Một câu lệnh chỉ nên có một nhiệm vụ chính, viết thành động từ rõ ràng: soạn, tóm tắt, luyện, kiểm tra.</p></div>
+      <div class="cell s"><div class="letter">S</div><h3>Steps — Các bước</h3><p data-read>Làm theo trình tự nào? Chia bước giúp AI không bỏ sót và giúp mình kiểm tra được từng chặng. Việc càng lớn, bước càng cần rõ.</p></div>
+      <div class="cell e"><div class="letter">E</div><h3>End goal — Kết quả đích</h3><p data-read>Kết quả tốt trông như thế nào? Độ dài, định dạng, giọng văn, tiêu chuẩn “dùng được ngay”. Đây là dòng nhiều người bỏ quên nhất.</p></div>
+      <div class="cell n"><div class="letter">N</div><h3>Narrowing — Giới hạn</h3><p data-read>Điều gì phải tránh? Không bịa số liệu, không dùng từ cấm kỵ, không quá dài, hỏi lại khi thiếu thông tin. Giới hạn rõ thì kết quả sạch.</p></div>
+    </div>
+
+    <h3>Cùng một việc, hai cách giao</h3>
+    <div class="compare">
+      <div class="box weak">
+        <h3>Cách giao yếu</h3>
+        <p data-read>“Viết cho tôi một bài Facebook về lòng biết ơn, hay hay một chút.”</p>
+        <p data-read>AI không biết người đọc là ai, giọng thế nào, dài bao nhiêu, tránh điều gì. Kết quả thường là văn mẫu sáo rỗng, sửa gần như viết lại.</p>
+      </div>
+      <div class="box strong">
+        <h3>Cách giao bằng RISEN</h3>
+        <p data-read>Vai trò: người viết nội dung sâu lắng cho phụ nữ trưởng thành. Nhiệm vụ: viết bài về lòng biết ơn từ câu chuyện thật tôi kể dưới đây. Các bước: mở bằng một khoảnh khắc cụ thể, rút ra một bài học, kết bằng câu hỏi mở. Kết quả đích: 250 đến 350 chữ, giọng ấm, đăng được ngay. Giới hạn: không sáo ngữ, không bịa chi tiết ngoài câu chuyện tôi đưa.</p>
+        <p data-read>Kết quả bám sát giọng mình, thường chỉ cần chỉnh vài chữ.</p>
+      </div>
+    </div>
+
+    <h3>Bốn lỗi thường gặp và cách sửa nhanh</h3>
+    <ul>
+      <li data-read><strong>Giao ba việc trong một câu lệnh.</strong> Sửa: tách thành ba lần giao, mỗi lần một nhiệm vụ chính.</li>
+      <li data-read><strong>Không nói kết quả đích.</strong> Sửa: thêm một dòng “kết quả tốt là…” kèm độ dài và định dạng.</li>
+      <li data-read><strong>Quên giới hạn.</strong> Sửa: luôn có dòng N, tối thiểu là “không tự bịa thông tin; thiếu thì hỏi lại tôi”.</li>
+      <li data-read><strong>Nhận kết quả đầu tiên là dùng luôn.</strong> Sửa: yêu cầu AI tự kiểm tra lại theo tiêu chuẩn ở dòng E trước khi mình duyệt.</li>
+    </ul>
+
+    <h3>Kiểm tra 30 giây trước khi bấm gửi</h3>
+    <ul class="checklist">
+      <li data-read>Đã có vai trò cụ thể chưa, hay vẫn là “trợ lý” chung chung?</li>
+      <li data-read>Nhiệm vụ có một động từ chính rõ ràng chưa?</li>
+      <li data-read>Các bước có đúng thứ tự mình muốn không?</li>
+      <li data-read>Kết quả đích có độ dài, định dạng, giọng văn chưa?</li>
+      <li data-read>Giới hạn đã gồm điều cấm kỵ và câu “thiếu thông tin thì hỏi lại” chưa?</li>
+      <li data-read>Trong câu lệnh có thông tin riêng tư nào cần thay bằng ký hiệu không?</li>
+    </ul>
+
+    <p class="anchor"><span>Câu neo Phần 3</span>Rõ vai trò, rõ nhiệm vụ, rõ bước đi, rõ đích đến, rõ giới hạn — AI làm đúng ngay lần đầu.</p>
+  </section>
+
+  <!-- ================= PHẦN 4 ================= -->
+  <section class="lesson" id="phan-4" data-title="Phần 4 — Thư viện câu lệnh mẫu">
+    <span class="part-tag">Phần 4 · Khoảng 20 phút</span>
+    <h2>Thư viện câu lệnh mẫu: sao chép, điền chỗ vàng, gửi</h2>
+    <p class="lead" data-read>Mười một mẫu dưới đây, cộng với Mẫu 01 ở Phần 2, là bộ khởi đầu đủ dùng cho soạn bài, học thi, làm nội dung, lên kế hoạch và kiểm chứng. Cách dùng rất đơn giản: bấm Sao chép câu lệnh, dán vào Gemini hoặc ChatGPT, thay các chỗ tô vàng bằng thông tin của mình, rồi gửi. Dùng ô tìm nhanh ở thanh công cụ để lọc mẫu theo nhu cầu.</p>
+
+    <div class="prompt-group">
+      <h3 class="group-title">Nhóm A — Soạn bài và giảng dạy</h3>
+      <p class="group-sub">Cho buổi chia sẻ, lớp học nhỏ, hoặc bài nói chuyện với cộng đồng.</p>
+
+      <article class="prompt-card" data-search="soan bai giang giao an zoom chia se day hoc thuyet trinh">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 02</span>Soạn bài giảng 45–60 phút cho học viên người lớn</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là chuyên gia thiết kế bài giảng cho học viên người lớn, giỏi biến chủ đề khó thành bài học dễ hiểu, có thực hành ngay trong buổi.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Soạn giáo án chủ đề <mark class="fill">[tên chủ đề]</mark> cho <mark class="fill">[đối tượng học viên]</mark>, thời lượng <mark class="fill">[45 / 60 / 90]</mark> phút, dạy qua <mark class="fill">[Zoom / trực tiếp]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Mục lục và mục tiêu bài học viết thành 3 điều học viên làm được sau buổi. 2) Chia bài thành các phần, mỗi phần ghi rõ số phút, ý chính, ví dụ đời sống, một câu hỏi tương tác. 3) Một bài tập thực hành ngay trong buổi và một bài tập về nhà nhẹ nhàng. 4) Câu neo chốt bài.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Giáo án trình bày rõ ràng, người dạy nhìn vào là dạy được, ngôn ngữ gần gũi, không thuật ngữ khó.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không bịa số liệu hay trích dẫn. Chỗ cần ví dụ thật của tôi, để trống ký hiệu <mark class="fill">[ví dụ của tôi]</mark> để tôi tự điền.</p>
+        </div>
+        <div class="prompt-note"><p>Mẹo: sau khi có giáo án, dùng Mẫu 03 để rút thành bản tóm tắt một trang gửi học viên.</p></div>
+      </article>
+
+      <article class="prompt-card" data-search="tom tat mot trang handout tai lieu phat hoc vien slide">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 03</span>Rút tài liệu thành bản tóm tắt một trang</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là biên tập viên giỏi chắt lọc, giữ ý cốt lõi và bỏ mọi chữ thừa.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Tóm tắt tài liệu tôi dán dưới đây thành bản một trang cho <mark class="fill">[học viên / khách hàng / chính tôi]</mark> đọc trong 3 phút.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Ba ý quan trọng nhất. 2) Các bước hành động cụ thể theo thứ tự. 3) Điều cần tránh. 4) Một câu chốt dễ nhớ.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Tối đa 350 chữ, gạch đầu dòng ngắn, chữ rõ ý, in ra dán tường cũng đọc được.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Chỉ dùng thông tin trong tài liệu tôi đưa, không thêm kiến thức ngoài. Ý nào tài liệu nói chưa rõ, ghi “cần kiểm chứng”.</p>
+          <p>Tài liệu: <mark class="fill">[dán tài liệu vào đây]</mark></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="prompt-group">
+      <h3 class="group-title">Nhóm B — Học thi Life và luyện tiếng Anh</h3>
+      <p class="group-sub">Học chậm mà chắc: hiểu khái niệm trước, luyện tình huống sau, luôn có giải thích vì sao đáp án sai là sai.</p>
+
+      <article class="prompt-card" data-search="hoc thi life giai thich khai niem tu vung bao hiem nhan tho texas">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 04</span>Học thi Life: giải thích một khái niệm cho thật hiểu</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là giáo viên luyện thi Life Insurance ở Texas, kiên nhẫn với học viên người lớn học bằng tiếng Anh thứ hai.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Giải thích khái niệm <mark class="fill">[tên khái niệm, ví dụ: beneficiary, owner, insured]</mark> để tôi hiểu sâu và nhớ lâu.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Định nghĩa tiếng Anh chuẩn của đề thi, kèm dịch tiếng Việt sát nghĩa. 2) Một ví dụ đời sống có tên người cụ thể. 3) Từ khóa nhận diện trong câu hỏi thi. 4) Điểm hay nhầm với khái niệm gần giống. 5) Một câu hỏi kiểm tra ngắn, chờ tôi trả lời rồi mới nhận xét.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Ngắn, rõ, mỗi phần vài dòng; đọc xong tôi tự nói lại được bằng lời của mình.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Chỉ dạy đúng khái niệm này, không lan sang chủ đề khác. Nếu quy định có thể thay đổi theo thời gian, nhắc tôi kiểm chứng với tài liệu chính thức.</p>
+        </div>
+      </article>
+
+      <article class="prompt-card" data-search="luyen de thi life cau hoi tinh huong trac nghiem dap an">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 05</span>Học thi Life: luyện câu hỏi tình huống</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là người ra đề luyện thi Life Insurance, chuyên viết câu hỏi tình huống sát dạng đề thật.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Luyện với tôi chủ đề <mark class="fill">[chủ đề, ví dụ: các loại hợp đồng term và whole life]</mark>, từng câu một.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Ra một câu hỏi tình huống tiếng Anh với 4 đáp án A, B, C, D, kèm dịch tiếng Việt. 2) Chờ tôi chọn. 3) Nhận xét: đáp án đúng vì sao đúng, từng đáp án sai vì sao sai, từ khóa quyết định trong đề. 4) Hỏi tôi sẵn sàng câu tiếp theo chưa.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Mỗi lượt một câu, giải thích ngắn gọn, tôi hiểu được cách đề “gài” đáp án nhiễu.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không tiết lộ đáp án trước khi tôi chọn. Không dùng từ “luôn luôn” hay “không bao giờ” trong đáp án đúng trừ khi đó là quy định tuyệt đối, và khi đó giải thích rõ.</p>
+        </div>
+      </article>
+
+      <article class="prompt-card" data-search="tieng anh giao tiep luyen noi dich cau doi song">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 06</span>Luyện tiếng Anh giao tiếp hằng ngày</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là bạn luyện nói tiếng Anh thân thiện, sửa lỗi nhẹ nhàng cho người học trình độ cơ bản đến trung cấp.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Luyện hội thoại với tôi về tình huống <mark class="fill">[đi khám / gọi điện đặt lịch / nói chuyện với khách]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Đưa 5 câu mẫu thông dụng nhất của tình huống, kèm nghĩa tiếng Việt. 2) Đóng vai người đối diện, hỏi tôi từng câu ngắn. 3) Mỗi câu tôi trả lời, sửa nhẹ một lỗi quan trọng nhất rồi cho tôi nói lại.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Câu ngắn, dễ nói, dùng được ngay ngoài đời; cuối buổi tóm tắt 5 câu tôi đã nói tốt.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không sửa quá một lỗi trong một lượt. Không dùng từ khó khi có từ đơn giản thay thế.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="prompt-group">
+      <h3 class="group-title">Nhóm C — Viết nội dung</h3>
+      <p class="group-sub">Giữ giọng thật của mình: AI giúp sắp xếp và gọt giũa, câu chuyện vẫn là của mình.</p>
+
+      <article class="prompt-card" data-search="viet bai facebook noi dung sau lang giong van dang bai">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 07</span>Viết bài Facebook sâu lắng, đúng giọng mình</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là người biên tập nội dung, giỏi giữ nguyên giọng thật của tác giả, chỉ giúp bài viết mạch lạc và chạm cảm xúc hơn.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Viết bài Facebook từ ý tưởng và câu chuyện thật của tôi dưới đây, cho người đọc là <mark class="fill">[phụ nữ trưởng thành / học viên / bạn bè cùng trang lứa]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Mở bằng một khoảnh khắc cụ thể, không mở bằng khẩu hiệu. 2) Kể ngắn gọn điều đã xảy ra. 3) Rút ra một bài học duy nhất. 4) Kết bằng một câu hỏi mở mời người đọc chia sẻ.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> <mark class="fill">[250–350]</mark> chữ, giọng <mark class="fill">[ấm áp, thẳng thắn, không sến]</mark>, đăng được ngay không cần sửa nhiều.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không bịa chi tiết ngoài câu chuyện tôi kể. Không dùng sáo ngữ kiểu “cuộc sống là hành trình”. Không nhắc thông tin riêng tư của người khác.</p>
+          <p>Câu chuyện của tôi: <mark class="fill">[kể ngắn gọn câu chuyện thật]</mark></p>
+        </div>
+      </article>
+
+      <article class="prompt-card" data-search="kich ban reel video ngan youtube tiktok noi dung">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 08</span>Kịch bản video ngắn 45–60 giây</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là biên kịch video ngắn, giỏi giữ người xem trong 3 giây đầu và kết thúc có điểm nhấn.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Viết kịch bản video <mark class="fill">[45 / 60]</mark> giây về <mark class="fill">[chủ đề]</mark>, đăng trên <mark class="fill">[Facebook Reel / YouTube / TikTok]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Câu mở đầu gây tò mò trong 3 giây. 2) Ba ý chính, mỗi ý một câu ngắn. 3) Câu chốt và lời mời nhẹ nhàng ở cuối. 4) Gợi ý chữ hiện trên màn hình cho từng đoạn.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Kịch bản chia theo giây, đọc lên vừa đúng thời lượng, lời thoại tự nhiên như nói chuyện.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không hứa hẹn quá đà, không giật tít sai sự thật. Tổng lời thoại không quá <mark class="fill">[130]</mark> chữ.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="prompt-group">
+      <h3 class="group-title">Nhóm D — Lên kế hoạch đời sống và công việc</h3>
+      <p class="group-sub">Kế hoạch tốt là kế hoạch vừa sức: ít việc chính, rõ thứ tự, có chỗ cho nghỉ ngơi.</p>
+
+      <article class="prompt-card" data-search="len ke hoach tuan cong viec suc khoe hoc tap lich">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 09</span>Lên kế hoạch tuần vừa sức</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là trợ lý sắp xếp lịch, hiểu người bận rộn cần kế hoạch thực tế chứ không phải lịch kín mít.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Lên kế hoạch tuần từ <mark class="fill">[ngày bắt đầu]</mark> đến <mark class="fill">[ngày kết thúc]</mark> dựa trên các việc tôi liệt kê dưới đây.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Chọn tối đa 3 việc quan trọng nhất của tuần và giải thích vì sao. 2) Phân bổ từng ngày, mỗi ngày một việc chính. 3) Chừa thời gian nghỉ và thời gian dự phòng. 4) Cuối bảng, ghi điều có thể hoãn sang tuần sau mà không sao.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Bảng theo ngày, nhìn một lượt là biết hôm nay làm gì; tổng khối lượng vừa sức, không ngày nào quá tải.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không xếp việc nặng vào <mark class="fill">[thời điểm tôi cần nghỉ, ví dụ: tối muộn]</mark>. Việc nào thiếu thông tin, hỏi lại tôi thay vì tự quyết.</p>
+          <p>Danh sách việc của tôi: <mark class="fill">[liệt kê các việc, lịch cố định, việc muốn làm]</mark></p>
+        </div>
+      </article>
+
+      <article class="prompt-card" data-search="ke hoach ngay ban mot viec chinh uu tien sap xep">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 10</span>Ngày bận: chọn một việc chính và sắp xếp phần còn lại</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là cố vấn quản lý năng lượng, tin rằng một ngày tốt là ngày xong việc quan trọng nhất, không phải xong nhiều việc nhất.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Giúp tôi sắp xếp ngày <mark class="fill">[hôm nay / ngày cụ thể]</mark> với các việc dưới đây và quỹ thời gian thật của tôi là <mark class="fill">[số giờ rảnh]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Đề xuất một việc chính duy nhất của ngày, kèm lý do. 2) Xếp các việc còn lại thành: làm nhanh dưới 10 phút, hoãn được, bỏ được. 3) Gợi ý thứ tự làm theo mức năng lượng trong ngày.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Danh sách ngắn, rõ thứ tự; đọc xong tôi biết bắt đầu từ đâu trong 1 phút.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không khuyên tôi làm việc quá sức hay bỏ bữa, bỏ nghỉ. Nếu danh sách việc vượt quá thời gian, nói thẳng việc nào nên hoãn.</p>
+          <p>Các việc của tôi: <mark class="fill">[liệt kê]</mark></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="prompt-group">
+      <h3 class="group-title">Nhóm E — Kiểm chứng chất lượng</h3>
+      <p class="group-sub">Bước này biến AI từ “người làm nhanh” thành “đội ngũ đáng tin”: luôn có một lượt soát lại trước khi dùng.</p>
+
+      <article class="prompt-card" data-search="kiem chung chat luong phan bien soat loi ban nhap kiem tra">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 11</span>Kiểm chứng và phản biện bản nháp trước khi dùng</h4>
+        <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là biên tập viên khó tính nhưng công tâm, nhiệm vụ là tìm lỗi trước khi người ngoài nhìn thấy.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Soát bản nháp dưới đây, dự định dùng cho <mark class="fill">[đăng Facebook / gửi học viên / gửi khách hàng]</mark>.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Chỉ ra chỗ chưa rõ, chỗ lặp ý, chỗ có thể gây hiểu lầm. 2) Đánh dấu mọi con số, ngày tháng, khẳng định cần kiểm chứng nguồn. 3) Đề xuất bản sửa hoàn chỉnh, giữ nguyên giọng của tôi. 4) Chấm điểm sẵn sàng sử dụng theo thang 10, kèm lý do.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Danh sách lỗi cụ thể theo từng đoạn, bản sửa sạch, tôi quyết định đăng hay chưa trong 2 phút.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Không tự thêm thông tin mới vào bản sửa. Không khen xã giao; chỉ nói điều giúp bản nháp tốt hơn.</p>
+          <p>Bản nháp: <mark class="fill">[dán bản nháp vào đây]</mark></p>
+        </div>
+      </article>
+
+      <article class="prompt-card" data-search="tom tat tai lieu dai viec can lam quyet dinh ghi chu hop">
+        <div class="prompt-head">
+          <h4><span class="no">Mẫu 12</span>Biến tài liệu dài thành việc cần làm</h4>
+          <button class="copy-btn" type="button">Sao chép câu lệnh</button>
+        </div>
+        <div class="prompt-body" data-read>
+          <p><span class="tag r">R</span><strong>Vai trò:</strong> Bạn là thư ký giỏi, chuyên biến ghi chép dài thành danh sách hành động rõ người, rõ việc, rõ hạn.</p>
+          <p><span class="tag i">I</span><strong>Nhiệm vụ:</strong> Đọc nội dung tôi dán dưới đây và rút ra phần tôi cần hành động.</p>
+          <p><span class="tag s">S</span><strong>Các bước:</strong> 1) Tóm tắt nội dung chính trong 5 dòng. 2) Liệt kê việc cần làm: việc gì, ai làm, hạn khi nào. 3) Quyết định đã chốt và điều còn đang chờ. 4) Câu hỏi tôi nên hỏi lại để làm rõ.</p>
+          <p><span class="tag e">E</span><strong>Kết quả mong muốn:</strong> Đọc trong 2 phút là nắm hết; việc của tôi tách riêng, không lẫn việc của người khác.</p>
+          <p><span class="tag n">N</span><strong>Giới hạn:</strong> Chỗ nào nội dung không nói rõ hạn hay người phụ trách, ghi “chưa rõ”, không tự suy đoán.</p>
+          <p>Nội dung: <mark class="fill">[dán ghi chép / tài liệu vào đây]</mark></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout tip">
+      <strong class="head">Tự tạo mẫu của riêng mình</strong>
+      <p data-read>Mỗi khi một câu lệnh cho kết quả tốt, hãy lưu lại nguyên văn kèm một dòng ghi chú “dùng khi nào”. Sau một tháng, mình sẽ có thư viện riêng đúng việc của mình — đó chính là bộ não thứ hai đang hình thành. Mẫu nào dùng ba lần đều tốt thì giữ; mẫu nào phải sửa nhiều thì viết lại dòng E và dòng N cho chặt hơn.</p>
+    </div>
+
+    <p class="anchor"><span>Câu neo Phần 4</span>Không giao việc từ trang giấy trắng nữa — luôn bắt đầu từ một mẫu đã tốt.</p>
+  </section>
+
+  <!-- ================= PHẦN 5 ================= -->
+  <section class="lesson" id="phan-5" data-title="Phần 5 — Bài tập thực hành">
+    <span class="part-tag">Phần 5 · Khoảng 15 phút</span>
+    <h2>Bài tập thực hành: làm ngay trong buổi, dùng tiếp 7 ngày</h2>
+    <p class="lead" data-read>Học giao việc cho AI cũng như học nấu ăn: nghe giảng chỉ là một phần, tay phải làm thật mới nhớ. Ba bài tập dưới đây làm ngay trong buổi, mỗi bài khoảng năm phút.</p>
+
+    <h3>Ba bài tập trong buổi</h3>
+    <ol class="steps">
+      <li data-read><strong>Bài 1 — Bắt mạch.</strong> Sao chép Mẫu 01, dán vào Gemini hoặc ChatGPT, trả lời các câu hỏi phỏng vấn. Mục tiêu: ra được bản hồ sơ một trang, lưu vào điện thoại trước khi buổi học kết thúc.</li>
+      <li data-read><strong>Bài 2 — Giao lại việc từng thất vọng.</strong> Lấy việc ở Phần 1 mà AI từng làm chưa đạt, viết lại câu lệnh đủ năm dòng RISEN rồi gửi. So sánh hai kết quả và ghi lại dòng nào tạo khác biệt lớn nhất.</li>
+      <li data-read><strong>Bài 3 — Kiểm chứng chéo.</strong> Lấy kết quả Bài 2, đưa sang công cụ còn lại (đang dùng Gemini thì sang ChatGPT và ngược lại) kèm Mẫu 11 để soát lỗi. Nhận xét xem bản sửa có tốt hơn thật không.</li>
+    </ol>
+
+    <h3>Thử thách 7 ngày sau buổi học</h3>
+    <ul>
+      <li data-read><strong>Ngày 1–2:</strong> mỗi ngày giao một việc thật bằng một mẫu trong thư viện, không tự viết câu lệnh từ đầu.</li>
+      <li data-read><strong>Ngày 3–4:</strong> tự viết một câu lệnh RISEN cho việc chưa có mẫu, kiểm tra 30 giây trước khi gửi.</li>
+      <li data-read><strong>Ngày 5–6:</strong> thêm bước kiểm chứng Mẫu 11 cho mọi kết quả sắp đăng hoặc gửi đi.</li>
+      <li data-read><strong>Ngày 7:</strong> rà lại các câu lệnh đã dùng, lưu ba mẫu tốt nhất thành thư viện riêng, xóa mẫu không dùng.</li>
+    </ul>
+
+    <h3>Tự chấm sau 7 ngày</h3>
+    <ul class="checklist">
+      <li data-read>Tôi có hồ sơ cá nhân hóa lưu sẵn và dùng lại được trong 10 giây.</li>
+      <li data-read>Tôi viết được câu lệnh đủ năm dòng RISEN mà không cần nhìn mẫu.</li>
+      <li data-read>Tôi có ít nhất ba mẫu riêng đã dùng tốt trong việc thật.</li>
+      <li data-read>Tôi không còn dán thông tin riêng tư vào AI; tên thật đã thay bằng ký hiệu.</li>
+      <li data-read>Kết quả quan trọng nào tôi cũng cho soát lại một lượt trước khi dùng.</li>
+    </ul>
+    <p data-read>Đạt bốn trên năm mục là đã vững cấp độ 2 và đang bước vào cấp độ 3. Chưa đạt mục nào thì luyện tiếp đúng mục đó thêm một tuần — không cần học thêm công cụ mới.</p>
+
+    <p class="anchor"><span>Câu neo Phần 5</span>Một câu lệnh tốt dùng lại mười lần quý hơn mười câu lệnh viết vội.</p>
+  </section>
+
+  <!-- ================= PHẦN 6 ================= -->
+  <section class="lesson" id="phan-6" data-title="Phần 6 — Tổng kết và câu neo">
+    <span class="part-tag">Phần 6 · Khoảng 5 phút</span>
+    <h2>Tổng kết: bộ não thứ hai bắt đầu từ hôm nay</h2>
+    <p class="lead" data-read>Toàn bộ buổi học gói trong ba ý. Một, AI làm đúng theo mức rõ ràng của câu lệnh, không theo mức kỳ vọng trong đầu mình. Hai, hồ sơ cá nhân hóa và khuôn RISEN là hai thói quen đưa mình từ hỏi đáp lên giao việc, rồi lên hệ thống. Ba, kiểm chứng là bước không được bỏ, nhất là với nội dung sắp công khai và thông tin quan trọng.</p>
+
+    <h3>Việc làm ngay hôm nay (chọn một)</h3>
+    <ol>
+      <li data-read>Dựng hồ sơ cá nhân hóa bằng Mẫu 01 và lưu vào điện thoại.</li>
+      <li data-read>Chọn một mẫu trong thư viện, dùng cho một việc thật đang chờ trên bàn.</li>
+      <li data-read>Viết câu lệnh RISEN đầu tiên cho việc quan trọng nhất tuần này.</li>
+    </ol>
+    <p data-read>Chỉ một việc thôi, làm cho xong hôm nay. Bộ não thứ hai không xây trong một ngày, nhưng nó bắt đầu từ một câu lệnh giao đúng cách đầu tiên.</p>
+
+    <p class="anchor"><span>Câu neo của buổi học</span>Tôi không làm việc một mình nữa. Tôi giao việc rõ ràng, AI làm việc chăm chỉ, và tôi giữ quyết định cuối cùng.</p>
+  </section>
+
+  <footer>
+    <p class="name">Myhuong Phan</p>
+    <p>Giáo án “Bộ não thứ hai với Gemini &amp; ChatGPT — giao việc chuẩn xác bằng công thức RISEN” · 28/12/2026</p>
+    <p>Học để tự do hơn: rõ việc, nhẹ đầu, vững tay quyết định.</p>
+  </footer>
+</div>
+
+<button class="top-btn" type="button" id="top-btn" aria-label="Về đầu trang">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    if (toastTimer) { clearTimeout(toastTimer); }
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
+  }
+
+  /* ---------- Tabs ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.lesson"));
+  function activateTab(id, scroll) {
+    tabs.forEach(function (t) {
+      t.setAttribute("aria-selected", t.getAttribute("data-tab") === id ? "true" : "false");
+    });
+    sections.forEach(function (s) {
+      s.hidden = !(id === "all" || s.id === id);
+    });
+    if (scroll && id !== "all") {
+      var target = document.getElementById(id);
+      if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    }
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { activateTab(t.getAttribute("data-tab"), true); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function (el) {
+    el.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      activateTab(el.getAttribute("data-goto"), true);
+    });
+  });
+
+  /* ---------- Font size ---------- */
+  var fontBtns = Array.prototype.slice.call(document.querySelectorAll(".font-btn"));
+  fontBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.documentElement.style.setProperty("--scale", btn.getAttribute("data-scale"));
+      fontBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      toast("Cỡ chữ: " + btn.textContent);
+    });
+  });
+
+  /* ---------- Fullscreen & print ---------- */
+  document.getElementById("fullscreen-btn").addEventListener("click", function () {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      var p = document.documentElement.requestFullscreen();
+      if (p && p.catch) { p.catch(function () { toast("Trình duyệt này không cho toàn màn hình"); }); }
+    } else {
+      toast("Trình duyệt này không cho toàn màn hình");
+    }
+  });
+  var printBtn = document.getElementById("print-btn");
+  printBtn.addEventListener("click", function () {
+    activateTab("all", false);
+    document.body.classList.add("print-mode");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    toast("Đã vào chế độ in — bấm Ctrl + P hoặc menu trình duyệt → In");
+  });
+  document.getElementById("print-exit").addEventListener("click", function () {
+    document.body.classList.remove("print-mode");
+    toast("Đã thoát chế độ in");
+  });
+
+  /* ---------- Search prompts ---------- */
+  var searchInput = document.getElementById("search");
+  var searchClear = document.getElementById("search-clear");
+  var searchCount = document.getElementById("search-count");
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".prompt-card"));
+  function normalize(str) {
+    return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+  }
+  function applySearch() {
+    var q = normalize(searchInput.value.trim());
+    searchClear.hidden = q.length === 0;
+    if (!q) {
+      cards.forEach(function (c) { c.hidden = false; });
+      searchCount.textContent = cards.length + "/" + cards.length + " mẫu";
+      return;
+    }
+    activateTab("all", false);
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hay = normalize((c.getAttribute("data-search") || "") + " " + c.textContent);
+      var match = q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+      c.hidden = !match;
+      if (match) { shown++; }
+    });
+    searchCount.textContent = shown + "/" + cards.length + " mẫu";
+    if (shown === 0) { toast("Không tìm thấy mẫu nào — thử từ khác, ví dụ: soạn bài, học thi, kế hoạch"); }
+  }
+  searchInput.addEventListener("input", applySearch);
+  searchClear.addEventListener("click", function () {
+    searchInput.value = "";
+    applySearch();
+    searchInput.focus();
+  });
+  applySearch();
+
+  /* ---------- Copy prompt ---------- */
+  function copyText(text, btn) {
+    function done() {
+      var old = btn.textContent;
+      btn.textContent = "✓ Đã sao chép";
+      btn.classList.add("done");
+      toast("Đã sao chép — dán vào Gemini hoặc ChatGPT, điền chỗ tô vàng rồi gửi");
+      setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 2200);
+    }
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (e) { toast("Chưa sao chép được — hãy giữ và chọn thủ công đoạn câu lệnh"); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  }
+  cards.forEach(function (card) {
+    var btn = card.querySelector(".copy-btn");
+    var body = card.querySelector(".prompt-body");
+    if (!btn || !body) { return; }
+    btn.addEventListener("click", function () {
+      var lines = Array.prototype.slice.call(body.querySelectorAll("p")).map(function (p) {
+        return p.textContent.replace(/\s+/g, " ").trim();
+      });
+      copyText(lines.join("\n"), btn);
+    });
+  });
+
+  /* ---------- Read aloud (speechSynthesis) ---------- */
+  var listenBtn = document.getElementById("listen-btn");
+  var pauseBtn = document.getElementById("pause-btn");
+  var stopBtn = document.getElementById("stop-btn");
+  var statusEl = document.getElementById("reading-status");
+  var statusText = document.getElementById("reading-text");
+  var rateBtns = Array.prototype.slice.call(document.querySelectorAll(".rate"));
+  var rate = 1;
+  var chunks = [];
+  var chunkIndex = 0;
+  var speaking = false;
+  var paused = false;
+  var generation = 0;
+  var chunkStartedAt = 0;
+  var fastChunks = 0;
+
+  function setStatus(text, on) {
+    statusText.textContent = text;
+    statusEl.classList.toggle("on", !!on);
+  }
+  function pickVoice() {
+    if (!window.speechSynthesis) { return null; }
+    var voices = window.speechSynthesis.getVoices() || [];
+    for (var i = 0; i < voices.length; i++) {
+      if (/^vi/i.test(voices[i].lang)) { return voices[i]; }
+    }
+    return null;
+  }
+  if (window.speechSynthesis && window.speechSynthesis.onvoiceschanged !== undefined) {
+    window.speechSynthesis.onvoiceschanged = function () { pickVoice(); };
+  }
+
+  function buildChunks() {
+    var list = [];
+    var coverTitle = document.querySelector(".cover h1");
+    var coverSub = document.querySelector(".cover .sub");
+    if (coverTitle) { list.push({ el: coverTitle, title: "Trang bìa", text: coverTitle.textContent }); }
+    if (coverSub) { list.push({ el: coverSub, title: "Trang bìa", text: coverSub.textContent }); }
+    sections.forEach(function (sec) {
+      var title = sec.getAttribute("data-title") || sec.id;
+      var h2 = sec.querySelector("h2");
+      if (h2) { list.push({ el: h2, title: title, text: h2.textContent }); }
+      Array.prototype.forEach.call(sec.querySelectorAll("[data-read]"), function (el) {
+        var text = el.textContent.replace(/\s+/g, " ").trim();
+        if (!text) { return; }
+        var parts = text.match(/[^.!?…]+[.!?…]*/g) || [text];
+        var buf = "";
+        parts.forEach(function (part) {
+          if ((buf + " " + part).length > 240 && buf) {
+            list.push({ el: el, title: title, text: buf.trim() });
+            buf = part;
+          } else {
+            buf = buf ? buf + " " + part : part;
+          }
+        });
+        if (buf.trim()) { list.push({ el: el, title: title, text: buf.trim() }); }
+      });
+    });
+    return list;
+  }
+
+  function clearHighlight() {
+    Array.prototype.forEach.call(document.querySelectorAll(".reading-now"), function (el) {
+      el.classList.remove("reading-now");
+    });
+  }
+  function finishReading(message) {
+    speaking = false;
+    paused = false;
+    clearHighlight();
+    pauseBtn.disabled = true;
+    stopBtn.disabled = true;
+    pauseBtn.textContent = "⏸ Tạm dừng";
+    listenBtn.textContent = "▶ Nghe từ đầu";
+    setStatus(message || "Chưa nghe", false);
+  }
+
+  function speakChunk(gen) {
+    if (gen !== generation || !speaking) { return; }
+    if (chunkIndex >= chunks.length) {
+      finishReading("Đã đọc xong toàn bài");
+      toast("Đã nghe xong toàn bộ giáo án");
+      return;
+    }
+    var chunk = chunks[chunkIndex];
+    clearHighlight();
+    if (chunk.el) {
+      chunk.el.classList.add("reading-now");
+      var sec = chunk.el.closest ? chunk.el.closest("section.lesson") : null;
+      if (sec && sec.hidden) { activateTab("all", false); }
+      chunk.el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    setStatus("Đang đọc: " + chunk.title, true);
+    var utter = new SpeechSynthesisUtterance(chunk.text);
+    utter.lang = "vi-VN";
+    utter.rate = rate;
+    var voice = pickVoice();
+    if (voice) { utter.voice = voice; }
+    utter.onend = function () {
+      if (gen !== generation || !speaking || paused) { return; }
+      if (Date.now() - chunkStartedAt < 250) { fastChunks++; } else { fastChunks = 0; }
+      if (fastChunks >= 3) {
+        generation++;
+        window.speechSynthesis.cancel();
+        finishReading("Thiết bị chưa đọc được");
+        toast("Thiết bị này chưa có giọng đọc tiếng Việt — hãy thử trình duyệt hoặc máy khác");
+        return;
+      }
+      chunkIndex++;
+      speakChunk(gen);
+    };
+    utter.onerror = function (ev) {
+      if (gen !== generation) { return; }
+      if (ev && (ev.error === "interrupted" || ev.error === "canceled")) { return; }
+      chunkIndex++;
+      speakChunk(gen);
+    };
+    chunkStartedAt = Date.now();
+    window.speechSynthesis.speak(utter);
+  }
+
+  function startReading() {
+    if (!window.speechSynthesis) {
+      toast("Thiết bị này chưa hỗ trợ nghe đọc — hãy thử trình duyệt khác");
+      return;
+    }
+    generation++;
+    window.speechSynthesis.cancel();
+    activateTab("all", false);
+    chunks = buildChunks();
+    fastChunks = 0;
+    chunkIndex = 0;
+    speaking = true;
+    paused = false;
+    pauseBtn.disabled = false;
+    stopBtn.disabled = false;
+    pauseBtn.textContent = "⏸ Tạm dừng";
+    listenBtn.textContent = "↺ Nghe lại từ đầu";
+    speakChunk(generation);
+  }
+
+  listenBtn.addEventListener("click", startReading);
+  document.getElementById("cover-listen").addEventListener("click", function () {
+    document.getElementById("toolbar").scrollIntoView({ behavior: "smooth" });
+    startReading();
+  });
+  pauseBtn.addEventListener("click", function () {
+    if (!speaking || !window.speechSynthesis) { return; }
+    if (paused) {
+      paused = false;
+      window.speechSynthesis.resume();
+      pauseBtn.textContent = "⏸ Tạm dừng";
+      setStatus("Đang đọc: " + (chunks[chunkIndex] ? chunks[chunkIndex].title : ""), true);
+    } else {
+      paused = true;
+      window.speechSynthesis.pause();
+      pauseBtn.textContent = "▶ Nghe tiếp";
+      setStatus("Đang tạm dừng", false);
+    }
+  });
+  stopBtn.addEventListener("click", function () {
+    generation++;
+    if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+    finishReading("Đã dừng");
+  });
+  rateBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      rate = parseFloat(btn.getAttribute("data-rate"));
+      rateBtns.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+      toast("Tốc độ đọc: " + btn.textContent);
+      if (speaking && !paused && window.speechSynthesis) {
+        generation++;
+        window.speechSynthesis.cancel();
+        speakChunk(generation);
+      }
+    });
+  });
+  window.addEventListener("beforeunload", function () {
+    if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+  });
+
+  /* ---------- Back to top ---------- */
+  document.getElementById("top-btn").addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
